@@ -19,33 +19,37 @@
 
 ## 빠른 시작
 
-### 1. 배포 파일을 받고 확인하기
+### 1. 압축을 풀기 전에 배포 파일 확인하기
 
-릴리스는 **Windows x64와 Node.js v24.15.0**에서 확인했습니다. Git은 선택 사항입니다. CLI 확인에는 Codex나 Unity가 필요하지 않습니다.
+신뢰할 수 있는 [2.9.1 릴리스](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1)에서 받으세요. 릴리스는 **Windows x64와 Node.js v24.15.0**에서 확인했습니다. 아래 CLI 확인에는 Git, Codex, Unity가 필요하지 않습니다.
 
-1. [AInvil-2.9.1.zip](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-2.9.1.zip)과 [SHA256SUMS.txt](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/SHA256SUMS.txt)를 받습니다. 압축을 풀기 전에 해시를 대조하세요.
+[AInvil-2.9.1.zip](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-2.9.1.zip)과 [SHA256SUMS.txt](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/SHA256SUMS.txt)를 같은 폴더에 받습니다. 그 폴더에서 PowerShell을 열고 실행하세요.
 
-   ```powershell
-   Get-FileHash .\AInvil-2.9.1.zip -Algorithm SHA256
-   ```
+```powershell
+$expected = @(Get-Content -LiteralPath .\SHA256SUMS.txt | Where-Object {
+  $_ -match '^[0-9a-fA-F]{64}\s+AInvil-2\.9\.1\.zip$'
+})
+if ($expected.Count -ne 1) { throw 'Expected one AInvil-2.9.1.zip checksum' }
+$actual = (Get-FileHash -LiteralPath .\AInvil-2.9.1.zip -Algorithm SHA256).Hash
+if ($actual -ne ($expected[0] -split '\s+')[0]) { throw 'SHA-256 mismatch. Do not extract.' }
+'Checksum matches: AInvil-2.9.1.zip'
+```
 
-2. 새 폴더에 압축을 풀고 해당 폴더에서 아래 명령을 실행합니다.
+해시가 일치하면 지정된 ZIP을 새 폴더에 풉니다. 압축을 푼 폴더의 최상위에서 PowerShell을 열고 실행하세요.
 
-   ```powershell
-   node .\plugins\ainvil\cli\ainvil-cli.mjs --version
-   node .\plugins\ainvil\cli\ainvil-cli.mjs help
-   ```
+```powershell
+node .\plugins\ainvil\cli\ainvil-cli.mjs --version
+node .\plugins\ainvil\cli\ainvil-cli.mjs help
+```
 
-   버전이 `2.9.1`로 표시되는지 확인합니다. 이 명령은 압축을 푼 CLI만 확인하며, 호스트에서 로딩한 플러그인의 버전을 확인하는 명령은 아닙니다. SHA-256 대조에는 GitHub가 자동 생성한 소스 ZIP이 아니라 이름이 지정된 릴리스 파일을 사용하세요.
+버전 명령은 `"name":"ainvil"`과 `"version":"2.9.1"`이 담긴 JSON을 반환합니다. 이 명령은 압축을 푼 CLI만 확인하며, 실제 Codex 세션이 어떤 플러그인을 읽었는지는 확인하지 않습니다. 위 체크섬은 GitHub가 자동 생성한 소스 압축 파일에 적용되지 않습니다.
 
-### 2. Codex에서 스킬 사용하기
+### 2. Codex에서 2.9.1 스킬 사용하기
 
-ChatGPT 데스크톱 앱의 Codex처럼 로컬 플러그인을 지원하는 호스트에서 [로컬 마켓 등록 안내](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)를 따릅니다.
+로컬 플러그인을 지원하는 Codex 호스트에서 **신뢰하는 시험용 저장소**를 엽니다. **압축을 푼 2.9.1 ZIP**의 `plugins/ainvil` 폴더를 통째로 시험용 저장소의 `plugins/ainvil`에 복사하세요. 해당 저장소의 `.agents/plugins/marketplace.json`에서 `source.path`는 명세 파일이 있는 폴더가 아니라 **저장소 루트**를 기준으로 지정합니다. [OpenAI 로컬 마켓 등록 안내](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)를 참고하세요.
 
 <details>
-<summary><b>예시: 별도 저장소에 로컬 마켓 등록하기</b></summary>
-
-**압축을 푼 2.9.1 패키지**의 `plugins/ainvil` 폴더 전체를 신뢰하는 시험용 저장소의 `plugins/ainvil`에 복사합니다. 해당 저장소의 `.agents/plugins/marketplace.json`에 아래처럼 등록합니다. 파일이 있다면 덮어쓰지 말고 기존 목록에 항목을 추가하세요.
+<summary><b>마켓 설정 파일 예시</b></summary>
 
 ```json
 {
@@ -59,31 +63,21 @@ ChatGPT 데스크톱 앱의 Codex처럼 로컬 플러그인을 지원하는 호�
 }
 ```
 
-데스크톱 앱을 다시 열어 로컬 항목을 활성화합니다. 시험하려는 복사본은 한 곳에만 등록하고 **2.9.1**과 스킬이 표시되는지 확인하세요. 호스트의 플러그인 캐시를 직접 덮어쓰거나 이 저장소 루트에 있는 구버전 설치기를 실행하지 마세요. 마켓에 표시되는 것만으로 MCP나 Editor 연결이 확인되지는 않습니다.
+파일이 이미 있다면 덮어쓰지 말고 항목만 추가하세요. AInvil 등록은 사용할 복사본 한 곳만 유지합니다. 호스트의 플러그인 캐시를 직접 덮어쓰거나 저장소 루트의 구버전 설치기를 실행하지 마세요.
 
 </details>
 
-처음에는 쓰기 권한 없이 게임 기획서 검토를 요청해 보세요.
+데스크톱 앱을 완전히 종료한 뒤 다시 실행합니다. 플러그인 디렉터리에서 로컬 **ainvil-local** 마켓을 선택해 **ainvil**을 설치하거나 활성화하세요. 시험용 저장소에서 새 Codex 채팅을 시작해 **2.9.1**과 아래의 스킬 9개가 보이는지 확인합니다. 구버전의 스킬 4개만 보이면 캐시를 건드리기 전에 선택된 마켓과 플러그인 경로부터 확인하세요.
 
-> 파일을 수정하지 말고 이 기획서를 검토해 줘. 언제나 같은 행동이 유리해 보이는 선택지를 하나 찾아서 반례를 보여 주거나, 판단에 필요한 정보가 무엇인지 알려 줘.
+플러그인에 등록된 MCP 서버는 두 개입니다. **`ainvil-platform`**은 플랫폼 도구 3개를, **`unity-bridge`**는 Editor 도구 정의 55개를 노출합니다. 플러그인이 목록에 보이는 것만으로 실제 연결을 확인할 수는 없습니다. Unity를 실행하지 않고 먼저 [공개 상태 전략 분석 예제](docs/readme/FIRST_RUN.ko.md#unity-없이-전략-탐색-시험하기)를 시도해 보세요.
 
 ### 3. 필요할 때만 Unity 연결하기
 
-1. 압축을 푼 패키지의 `plugins/ainvil/unity-package/Packages/com.codex.unity-bridge` 폴더를 **새 Unity 프로젝트 또는 복제본**의 `Packages` 아래에 복사합니다. [별도 Bridge ZIP](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-Bridge-2.9.1.zip)에는 동일한 Bridge가 들어 있으므로 둘 다 설치할 필요는 없습니다. 패키지에 명시된 최소 버전은 Unity 2021.3입니다. 실제 활성 Bridge의 읽기 검증은 **6000.6.8f1**에서 했으며 모든 중간 버전을 시험한 것은 아닙니다.
-2. 컴파일이 끝나면 대상 Editor에서 **Tools → Codex Unity Bridge → Start Server**를 선택합니다. 기본 주소는 내 PC의 `http://127.0.0.1:17777/rpc`입니다. 그 포트에 Editor 하나만 연결하세요.
-3. 수정을 맡기기 전에 Codex에 프로젝트, 현재 씬, 컴파일 상태 조회를 요청합니다. 반환된 경로와 씬이 대상 복제본과 일치하는지 확인하세요. Node 서버는 플러그인의 `.mcp.json`에 따라 플러그인 루트에서 실행됩니다. 이 저장소 루트의 구버전 설정은 사용하지 않습니다. 다른 Editor가 응답하거나 Bridge 항목이 중복되면 중단하고 어떤 항목이 실제 로딩됐는지 확인하세요.
+1. 압축을 푼 패키지의 `plugins/ainvil/unity-package/Packages`에 있는 `com.codex.unity-bridge` 폴더를 **신규 또는 복제 Unity 프로젝트**의 `Packages` 아래에 복사합니다. 패키지 파일의 위치는 `Packages/com.codex.unity-bridge/package.json`입니다. [별도 Bridge ZIP](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-Bridge-2.9.1.zip)은 동일 구현을 담고 있으므로 둘 중 하나만 사용하세요. 프로젝트에 기존 Bridge가 있다면 버전과 호환 조건을 확인하기 전에는 교체하지 마세요.
+2. 컴파일이 끝나면 대상 Editor의 **Tools → Codex Unity Bridge → Start Server**를 선택합니다. 기본 주소는 `http://127.0.0.1:17777/rpc`입니다. 그 포트는 대상 Editor 하나만 사용하도록 합니다.
+3. **수정 없이** `unity_get_status`와 `unity_compile_status`를 조회해 달라고 요청합니다. 응답의 프로젝트 경로, 씬, 컴파일 상태가 맞는지 확인하세요. 다른 프로젝트 또는 Bridge에서 응답했다면 쓰기 작업을 허용하지 마세요. 마치면 **Stop Server**를 사용합니다.
 
-<details>
-<summary><b>선택 사항: Editor에 직접 상태 조회하기</b></summary>
-
-```powershell
-$response = Invoke-RestMethod -Uri 'http://127.0.0.1:17777/rpc' -Method Post -ContentType 'application/json' -Body '{"method":"unity_get_status","params":{}}'
-$response.result | Select-Object projectPath, activeScene, unityVersion, isCompiling
-```
-
-`projectPath`는 대상 프로젝트의 `Assets` 폴더를 가리켜야 합니다. HTTP 응답은 로컬 Editor의 응답 여부만 확인하며 MCP 전송 방식이나 실제 호스트 플러그인의 로딩 여부까지 확인하지는 않습니다. 작업을 마치면 **Stop Server**로 종료합니다. 이 로컬 검사에는 방화벽 설정 변경이나 외부 접속 허용이 필요하지 않습니다.
-
-</details>
+Unity Bridge **0.7.0** 패키지에 명시된 최소 버전은 **Unity 2021.3**이며, 활성 Bridge의 실제 읽기 연동은 **Unity 6000.6.8f1**에서 검증했습니다. 이전 전용 입력 시험은 **Input System 1.20.1** 구성으로 수행했으며 모든 입력 방식을 검증한 것은 아닙니다. Editor에 직접 상태를 조회하거나 전송, 포트, 버전 문제를 확인하려면 [호환성 및 문제 해결 안내](docs/readme/FIRST_RUN.ko.md#unity-호환성과-연결-확인)를 참고하세요.
 
 ## 요청 예시
 
@@ -149,11 +143,11 @@ flowchart TB
 | **실험 단계** | 특정 호스트와 프로젝트에서의 모델 주도 수정·빌드·재플레이, 독립 검토, 체크포인트 재개. |
 | **아직 미지원** | 네이티브 모델 연결, 클라우드 에이전트 자동 연결, 모든 입력 방식 지원, 임의 프로젝트의 자동 재개, 범용 완전 자율 게임 제작. |
 
-전략 분석 호출의 독립 검산은 2.9.0에서 했으며 2.9.1 전환 후 새로 반복하지 않았습니다. 응답한 플랫폼 MCP 프로세스와 실행 스크립트 경로의 직접 연결 및 최종 활성 설치에서의 롤백은 미검증입니다. 실제 모델 토큰 절감 또는 통계적 성능 향상을 주장하지 않습니다.
+전략 분석 호출의 독립 검산은 활성 2.9.0 환경에서 진행했고, 2.9.1 전환 후 활성 설치에서는 반복하지 않았습니다. 이와 별도로 [전략 분석 예제](docs/readme/FIRST_RUN.ko.md#unity-없이-전략-탐색-시험하기)는 공개 2.9.1 스냅샷에서 Codex나 Unity 실행 없이 검증했습니다. 응답한 플랫폼 MCP 프로세스와 실행 스크립트 경로의 직접 연결 및 최종 활성 설치에서의 롤백은 미검증입니다. 실제 모델 토큰 절감 또는 통계적 성능 향상을 주장하지 않습니다.
 
 ## 문서
 
-[릴리스 및 다운로드](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) · [2.9.1 소스](releases/2.9.1) · [2.9.1 스킬](releases/2.9.1/plugins/ainvil/skills) · [2.9.1 MCP 설정](releases/2.9.1/plugins/ainvil/.mcp.json) · [이전 버전 검증 자료](docs/ainvil/VALIDATION.md)
+[릴리스 및 다운로드](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) · [2.9.1 소스](releases/2.9.1) · [2.9.1 스킬](releases/2.9.1/plugins/ainvil/skills) · [2.9.1 MCP 설정](releases/2.9.1/plugins/ainvil/.mcp.json) · [첫 실행 및 문제 해결](docs/readme/FIRST_RUN.ko.md) · [이전 버전 검증 자료](docs/ainvil/VALIDATION.md)
 
 다음 개선 후보는 간단한 작업의 절차 축소, 문맥 선택 효율, 셰이더·소스 탐색, 독립 검토 연결, 입력·실행 환경 호환성 확대, 재현 가능한 평가입니다.
 

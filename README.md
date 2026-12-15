@@ -19,33 +19,37 @@ Does a forecast change the best move? Did the button respond, or did the input r
 
 ## Quick start
 
-### 1. Download and check the package
+### 1. Check the download before extracting
 
-The release was checked on **Windows x64 with Node.js v24.15.0**. Git is optional. You do not need Codex or Unity to check the CLI.
+Use a trusted [2.9.1 release](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) download. The release was checked on **Windows x64 with Node.js v24.15.0**. Git, Codex and Unity are not needed for this CLI check.
 
-1. Download [AInvil-2.9.1.zip](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-2.9.1.zip) and [SHA256SUMS.txt](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/SHA256SUMS.txt). Compare the hash before extracting:
+Download [AInvil-2.9.1.zip](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-2.9.1.zip) and [SHA256SUMS.txt](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/SHA256SUMS.txt) to the same folder. In PowerShell, from that folder:
 
-   ```powershell
-   Get-FileHash .\AInvil-2.9.1.zip -Algorithm SHA256
-   ```
+```powershell
+$expected = @(Get-Content -LiteralPath .\SHA256SUMS.txt | Where-Object {
+  $_ -match '^[0-9a-fA-F]{64}\s+AInvil-2\.9\.1\.zip$'
+})
+if ($expected.Count -ne 1) { throw 'Expected one AInvil-2.9.1.zip checksum' }
+$actual = (Get-FileHash -LiteralPath .\AInvil-2.9.1.zip -Algorithm SHA256).Hash
+if ($actual -ne ($expected[0] -split '\s+')[0]) { throw 'SHA-256 mismatch. Do not extract.' }
+'Checksum matches: AInvil-2.9.1.zip'
+```
 
-2. Extract to a new folder. From its root, run:
+If the check passes, extract the named ZIP into a new folder. Open PowerShell in its root and run:
 
-   ```powershell
-   node .\plugins\ainvil\cli\ainvil-cli.mjs --version
-   node .\plugins\ainvil\cli\ainvil-cli.mjs help
-   ```
+```powershell
+node .\plugins\ainvil\cli\ainvil-cli.mjs --version
+node .\plugins\ainvil\cli\ainvil-cli.mjs help
+```
 
-   The version output should identify AInvil `2.9.1`. This checks the extracted CLI, not which plugin your host loaded. Use the named release asset rather than GitHub's automatically generated source ZIP for the checksummed package.
+The version command returns JSON with `"name":"ainvil"` and `"version":"2.9.1"`. This checks the CLI files you extracted, not the plugin loaded by any Codex session. The checksum is not for GitHub's automatically generated source archive.
 
-### 2. Use the skills in Codex
+### 2. Use the 2.9.1 skills in Codex
 
-Use a Codex host that supports local plugins, such as Codex in the ChatGPT desktop app. Follow the [local marketplace setup](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually).
+Use a Codex host with local plugin support. Start in a **trusted test repository** and copy the intact `plugins/ainvil` directory **from the extracted ZIP** to `plugins/ainvil` in that test repository. In the test repository's `.agents/plugins/marketplace.json`, set `source.path` relative to the **repository root**, not the directory containing the marketplace file. Follow [OpenAI's local marketplace setup](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually).
 
 <details>
-<summary><b>Example: a separate repository-scoped marketplace</b></summary>
-
-Copy the intact `plugins/ainvil` directory **from the extracted 2.9.1 package** into `plugins/ainvil` in a trusted test repository. Add the following to that repository's `.agents/plugins/marketplace.json`, or merge the entry if a marketplace file already exists.
+<summary><b>Example marketplace file</b></summary>
 
 ```json
 {
@@ -59,31 +63,21 @@ Copy the intact `plugins/ainvil` directory **from the extracted 2.9.1 package** 
 }
 ```
 
-Reopen the desktop app and enable the local entry. Use a single registration for the copy you intend to test. Verify the **2.9.1** version and visible skills before proceeding. Do not overwrite the host's plugin cache or run the legacy installers at the root of this repository. Showing up in the marketplace does not verify MCP or a live Editor connection.
+Merge the entry if the marketplace file already exists. Keep a single intended registration for AInvil. Do not overwrite the host's plugin cache or run the old root installers.
 
 </details>
 
-Try a design-only request without granting write access:
+Fully quit and restart the desktop app. In the Plugins directory, choose the local **ainvil-local** marketplace and install or enable **ainvil**. Start a fresh Codex chat in the trusted test repository. Check for **2.9.1** and the nine skills below. If you see the old four-skill list, check which marketplace and plugin copy are selected rather than editing the cache.
 
-> Review my game design document without editing it. Identify one choice where the same action always seems best. Give me a counterexample or tell me what information is missing.
+The plugin configures two MCP servers: **`ainvil-platform`** exposes three platform tools and **`unity-bridge`** exposes 55 Editor tool definitions. Plugin discovery is not a live connection. For a first test without running Unity, try the [fully public strategy example](docs/readme/FIRST_RUN.md#try-strategy-search-without-unity).
 
 ### 3. Connect Unity only when you need it
 
-1. In a **new or copied** Unity project, embed `plugins/ainvil/unity-package/Packages/com.codex.unity-bridge` from the extracted package under the project's `Packages` directory. The [separate Bridge ZIP](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-Bridge-2.9.1.zip) contains the same Bridge; do not install both. Its package declares Unity 2021.3 as the minimum. The active Bridge read test was on Unity **6000.6.8f1**, not on every version between the two.
-2. After compilation finishes, choose **Tools → Codex Unity Bridge → Start Server** in the intended Editor. The default endpoint is local: `http://127.0.0.1:17777/rpc`. Run only one Editor listener on that port.
-3. Ask Codex to read the project, active scene and compilation state before letting it make changes. Check the returned project path and scene against the intended copy. The plugin's `.mcp.json` starts the Node servers from the plugin root; the root-level legacy configuration in this repository is not used. If the wrong Editor answers or two Bridge entries compete, stop and check which ones are loaded before retrying.
+1. In a **new or copied** Unity project, copy `com.codex.unity-bridge` from the extracted package's `plugins/ainvil/unity-package/Packages` into the project's `Packages` directory. The package file should be at `Packages/com.codex.unity-bridge/package.json`. The [separate Bridge ZIP](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-Bridge-2.9.1.zip) contains the same implementation; use one source, not both. Do not replace a pre-existing project package without checking its version and compatibility.
+2. After compilation finishes, choose **Tools → Codex Unity Bridge → Start Server** in the intended Editor. The default listener is `http://127.0.0.1:17777/rpc`. Run one intended Editor listener on that port.
+3. Ask Codex for `unity_get_status` and `unity_compile_status` with **no changes**. Check the returned project path, scene and compile state. If the wrong project or Bridge answers, stop before allowing writes. Use **Stop Server** when finished.
 
-<details>
-<summary><b>Optional: check the Editor endpoint directly</b></summary>
-
-```powershell
-$response = Invoke-RestMethod -Uri 'http://127.0.0.1:17777/rpc' -Method Post -ContentType 'application/json' -Body '{"method":"unity_get_status","params":{}}'
-$response.result | Select-Object projectPath, activeScene, unityVersion, isCompiling
-```
-
-`projectPath` should point to the intended project's `Assets` folder. The HTTP result checks the local Editor endpoint, not the MCP transport or which host plugin is loaded. When finished, use **Stop Server**. No firewall changes or non-local listener are needed for this local check.
-
-</details>
+Unity Bridge **0.7.0** declares **Unity 2021.3** as its package minimum; the active read connection was verified on **Unity 6000.6.8f1**. An earlier dedicated input fixture used **Input System 1.20.1**, not every input path. See the [compatibility and troubleshooting guide](docs/readme/FIRST_RUN.md#unity-compatibility-and-connections) to check the Editor endpoint independently and diagnose transport, port or version mismatches.
 
 ## Example requests
 
@@ -149,11 +143,11 @@ This is a map of responsibilities, not a mandatory sequence. Dotted paths requir
 | **Experimental** | Model-led edit, build and replay cycles, independent review, and checkpoint continuation with specific hosts and projects. |
 | **Not yet supported** | Native model/automatic cloud-agent connections, universal input, automatic continuation in arbitrary projects, or general fully autonomous game production. |
 
-Strategy calls were independently checked on 2.9.0 and not repeated after the 2.9.1 switch. Direct linkage from the responding platform MCP process to its script path and rollback of the final active installation were not verified. No measured model token savings or statistically established model performance gains are claimed.
+Strategy calls were independently checked in the active 2.9.0 setup, not rerun in the active installation after switching to 2.9.1. The [toy strategy example](docs/readme/FIRST_RUN.md#try-strategy-search-without-unity) was run separately against the published 2.9.1 snapshot, without Codex or Unity. Direct linkage from the responding platform MCP process to its script path and rollback of the final active installation were not verified. No measured model token savings or statistically established model performance gains are claimed.
 
 ## Documentation
 
-[Release and downloads](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) · [2.9.1 source](releases/2.9.1) · [2.9.1 skills](releases/2.9.1/plugins/ainvil/skills) · [2.9.1 MCP configuration](releases/2.9.1/plugins/ainvil/.mcp.json) · [Earlier validation notes](docs/ainvil/VALIDATION.md)
+[Release and downloads](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) · [2.9.1 source](releases/2.9.1) · [2.9.1 skills](releases/2.9.1/plugins/ainvil/skills) · [2.9.1 MCP configuration](releases/2.9.1/plugins/ainvil/.mcp.json) · [First run and troubleshooting](docs/readme/FIRST_RUN.md) · [Earlier validation notes](docs/ainvil/VALIDATION.md)
 
 Potential next steps include lighter workflows and more selective context, shader and source discovery, independent review, broader input and runtime compatibility, and reproducible evaluation.
 
