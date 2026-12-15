@@ -3,45 +3,30 @@
 <p align="center"><strong>Design the mechanic. Test the decision. Check it in Unity.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1"><img alt="Release v2.9.1" src="https://img.shields.io/badge/Release-v2.9.1-2563eb"></a>
-  <a href="#quick-start"><img alt="Codex local plugin" src="https://img.shields.io/badge/Codex-local_plugin-334155"></a>
-  <a href="docs/readme/FIRST_RUN.md#unity-compatibility-and-connections"><img alt="Unity Bridge 0.7.0" src="https://img.shields.io/badge/Unity_Bridge-0.7.0-334155"></a>
-  <a href="#what-was-verified"><img alt="MCP over stdio" src="https://img.shields.io/badge/MCP-stdio-334155"></a>
-</p>
-
-<p align="center">
   <a href="README.ko.md">한국어</a> ·
   <a href="https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1">Download 2.9.1</a> ·
-  <a href="#see-it-in-action">Showcase</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#what-you-can-do">Workflows</a> ·
   <a href="docs/readme/INSTALL.md">Install guide</a>
 </p>
 
-
-**AInvil is a Codex toolkit for game design, strategy analysis and Unity development.** Ask whether a mechanic creates a real choice, try a change in a project copy, then check what the game actually did. Start with a design question; connect Unity when you need the Editor.
-
-> **Try it first:** “Without editing files, tell me whether this repair-shop rule always makes the same choice best. Give me a counterexample or one playtest.”
+AInvil is a Codex toolkit for game developers. Review game rules, compare strategies, and check what actually happened in Unity. Connect the Editor only when your task needs it.
 
 ## See it in action
 
-### Unity · Can the player actually get there?
+### Does the forecast change the best move?
 
-| First layout: spawn view | Second layout: after looking around |
-|:---:|:---:|
-| ![First-person view from spawn looking into a narrow passage](plugins/ainvil/reports/visual_review/screenshots/procedural_1226226135_spawn_initial.png) | ![Open room with yellow markers in view](plugins/ainvil/reports/visual_review/screenshots/procedural_1296144439_after_mouse_look.png) |
+Try this in Codex with AInvil enabled:
 
-In the earlier **[Dungeon Recovery case study](docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md)**, all three recovery targets were reachable on each of three fixed seeds. These real Unity captures are from **different generated layouts**, not a before/after pair or a 2.9.1 regression. A route can exist and still be hard for a new player to spot.
+```text
+Use AInvil's strategy tool without editing any files. Dry and rainy weather
+are equally likely. The player sees an accurate forecast before choosing.
+Opening wins only in dry weather; covering wins only in rain. The game ends
+after that choice. Compare always opening with choosing based on the
+forecast. Give exact win probabilities and one losing case. Say whether
+this came from a tool call or a manual calculation.
+```
 
-### Strategy · Is the forecast worth showing?
-
-> Dry or wet, each equally likely. Opening wins in dry weather; covering wins in wet weather. The forecast is visible before the choice.
-
-| Always open | Respond to the forecast |
-|:---:|:---:|
-| **1/2** chance to win | **1/1** chance to win |
-
-The published **2.9.1 strategy tool** reproduced these exact results on a five-state graph without launching Unity. [Try the same example](docs/readme/FIRST_RUN.md#try-strategy-search-without-unity). It checks the declared rules, not whether real players understand or enjoy the choice.
+**Actual 2.9.1 result: always open → 1/2; follow the forecast → 1/1.** Rain is the losing case for always opening. The published strategy tool reproduced this on a five-state example without launching Unity. [Run the same example](docs/readme/FIRST_RUN.md#try-strategy-search-without-unity).
 
 ## Quick start
 
@@ -58,13 +43,12 @@ Checked on **Windows x64 / Node.js v24.15.0**. The [2.9.1 release](https://githu
 
 ## What you can do
 
-| Workflow | Start with a request like this |
-|---|---|
-| **Design and systems** | “Review this GDD without editing it. Which choice is always best? Find a counterexample or propose a playtest.” |
-| **Balance and strategy** | “Compare a fixed action sequence with a policy that uses only what the player can see. Show an exact losing branch if there is one.” |
-| **Unity production** | “In this scene copy, add a cooldown to the switch. Leave scoring alone. Save, reopen and check the value.” |
-| **Playability and presentation** | “The click was sent but the button didn't react. Trace input, UI and game state separately.” Or: “Can a new player tell from this capture why production stopped?” |
-| **3D and pixel art** | “Compare this prop in Blender and Unity at gameplay distance.” Or: “Check pixel-art import and UI scale before redrawing these blurry icons.” |
+| Task | What to provide or ask | What you get |
+|---|---|---|
+| **Design review** | A draft GDD or rule. Ask which choice is always best. | Assumptions, a counterexample if found, or a playtest to try. No Unity Editor needed. |
+| **Strategy and balance** | Game states, actions, odds, and what the player can see. | Policy-by-policy win chances and any losing branch found. Exact results require a supported finite-state model. |
+| **Unity development** | A connected scene copy and a scoped request, such as “add a switch cooldown without changing scoring.” | The approved edit and checks like saving, reopening, and reading the value back. A Bridge connection and write permission are required. |
+| **Input and visuals** | A reproducible click, a captured screen, or a prop to review at gameplay distance. | Separate input, UI and game-state checks, or a visual review grounded in the capture. Live input support depends on the project. |
 
 **How the pieces fit:** Codex chooses the work, the [skills](releases/2.9.1/plugins/ainvil/skills) supply relevant expertise, and the task contract can specify permissions and evidence. The [plugin configuration](releases/2.9.1/plugins/ainvil/.mcp.json) connects two MCP servers: `ainvil-platform` for automation, context and bounded strategy search; `unity-bridge` for local Editor operations. A simple design review does not need a running Editor or a production pipeline.
 
@@ -84,20 +68,9 @@ The knowledge catalog has **65 entries**, including optional references and veri
 
 ## What was verified
 
-| Check | Evidence |
-|---|---|
-| **2.9.1 in Codex** | The active plugin matched its **432-file** manifest, and all **nine skills** were selected. |
-| **Platform and Bridge tool discovery** | In a standalone test of the published snapshot, the platform listed **three** tools and the Bridge listed **55** using both `Content-Length` and newline-delimited JSON-RPC. This did not launch Unity. |
-| **Live Unity read connection** | The installed Bridge queried project and compile status in an isolated **Unity 6000.6.8f1** project. The package declares 2021.3 as the minimum; other versions were not all tested. |
+**Live Unity check.** The installed 2.9.1 Bridge queried project and compile status in an isolated **Unity 6000.6.8f1** project and reported **0 compile errors**. This was a read check, not a scene edit, fresh compilation, or playtest. [Try the read-only checks](docs/readme/INSTALL.md#3-connect-a-unity-project-copy).
 
-<details>
-<summary><strong>Limits and conditions</strong></summary>
-
-- Editor changes require the correct project, the right Bridge and explicit permission. The **55 definitions** are not 55 live operation tests. Earlier virtual-input work was scoped to an **Input System 1.20.1** fixture, not universal input.
-- The earlier active strategy tool call was verified on 2.9.0. The 2.9.1 example above ran against standalone platform MCP, not the active Codex installation. Direct process-to-script attribution for the active platform MCP and rollback of the final active installation were not verified.
-- Model-led edit, build, replay and checkpoint continuation were explored with specific hosts and projects. The default release does not provide native model linkage, automatic cloud-agent dispatch, general automatic resume or universal autonomous game production. No measured token savings or statistically established model-performance gain is claimed.
-
-</details>
+[2.9.1 verification details and limits](docs/readme/VERIFICATION.md) · [Earlier Dungeon Recovery case study](docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md)
 
 ## Documentation
 
