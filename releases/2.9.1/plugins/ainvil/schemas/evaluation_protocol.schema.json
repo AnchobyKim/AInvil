@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Sealed validation campaign protocol",
+  "type": "object", "required": ["schemaVersion", "protocolId", "comparisonAxis", "treatments", "baselineTreatment", "fixedFactors", "coldWarmDefinitions", "rubric", "tasks"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" }, "protocolId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+    "comparisonAxis": { "enum": ["platformVersion", "uiWorkflow", "retrieval"] },
+    "treatments": { "type": "array", "minItems": 2, "maxItems": 8, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" } }, "baselineTreatment": { "type": "string" },
+    "fixedFactors": { "type": "object", "minProperties": 1 }, "coldWarmDefinitions": { "type": "object", "minProperties": 1 }, "rubric": { "type": "object", "minProperties": 1 },
+    "tasks": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "type": "object", "required": ["id", "objective", "acceptanceIds"], "properties": { "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" }, "objective": { "type": "string", "minLength": 1 }, "acceptanceIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^AC-[A-Za-z0-9-]+$" } } } } }
+  }, "$comment": "Campaign binds platform source archive, actual later design bytes, initial subject source, measured conditions and protocol hash. Reset and measurement provenance require actual host evidence."
+}

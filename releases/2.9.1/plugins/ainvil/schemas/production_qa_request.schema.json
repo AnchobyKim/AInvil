@@ -1,0 +1,684 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil production QA request",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["action","parameters"],
+      "properties": {"action":{"const":"design-sample-assess"},"parameters":{"$ref":"#/$defs/pairedSamples"}},
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["action","parameters"],
+      "properties": {"action":{"const":"production-qa-route"},"parameters":{"$ref":"#/$defs/route"}},
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["action","parameters"],
+      "properties": {"action":{"const":"qa-content-verify"},"parameters":{"$ref":"#/$defs/content"}},
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["action","parameters"],
+      "properties": {"action":{"const":"design-exact-balance"},"parameters":{"$ref":"#/$defs/balance"}},
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["action","parameters"],
+      "properties": {"action":{"const":"qa-face-verify"},"parameters":{"$ref":"#/$defs/faceAsset"}},
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["action","parameters"],
+      "properties": {"action":{"const":"qa-pixel-verify"},"parameters":{"$ref":"#/$defs/pixel"}},
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["action","parameters"],
+      "properties": {"action":{"const":"qa-platform-verify"},"parameters":{"$ref":"#/$defs/platform"}},
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["action","parameters"],
+      "properties": {"action":{"const":"qa-content-draft"},"parameters":{"$ref":"#/$defs/contentDraft"}},
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "pairedSamples": {
+      "type": "object",
+      "required": ["pairs","valueBounds"],
+      "properties": {
+        "pairs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 25000,
+          "items": {
+            "type": "object",
+            "required": ["id","baseline","candidate"],
+            "properties": {"id":{"$ref":"#/$defs/id"},"baseline":{"type":"number"},"candidate":{"type":"number"}}
+          }
+        },
+        "valueBounds": {"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}},
+        "confidence": {"type":"number","minimum":0.5,"maximum":0.999999},
+        "targetHalfWidth": {"type":"number","exclusiveMinimum":0},
+        "checkpoints": {"type":"array","maxItems":32,"items":{"type":"integer","minimum":2}}
+      }
+    },
+    "id": {"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"},
+    "rect": {
+      "type": "object",
+      "required": ["x","y","width","height"],
+      "properties": {
+        "x": {"type":"number"},
+        "y": {"type":"number"},
+        "width": {"type":"number"},
+        "height": {"type":"number"}
+      }
+    },
+    "color": {"type":"string","pattern":"^[a-fA-F0-9]{8}$"},
+    "raster": {
+      "type": "object",
+      "required": ["width","height","rgba"],
+      "properties": {
+        "width": {"type":"integer","minimum":1,"maximum":4096},
+        "height": {"type":"integer","minimum":1,"maximum":4096},
+        "rgba": {"type":"string","contentEncoding":"base64"}
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["id","kind","payload"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "kind": {"$ref":"#/$defs/id"},
+        "payload": {"type":"object"},
+        "contentId": {"$ref":"#/$defs/id"},
+        "parentId": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]}
+      }
+    },
+    "trace": {
+      "type": "object",
+      "required": ["seed","initialState","steps"],
+      "properties": {
+        "seed": {"$ref":"#/$defs/seed"},
+        "initialState": {"type":"object"},
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["command","events","rng","state"],
+            "properties": {
+              "command": {},
+              "events": {"type":"array","items":{"$ref":"#/$defs/event"},"minItems":0,"maxItems":4096},
+              "rng": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["position","stream","value"],
+                  "properties": {
+                    "position": {"type":"integer","minimum":1,"maximum":9007199254740991},
+                    "stream": {"$ref":"#/$defs/id"},
+                    "value": {}
+                  }
+                },
+                "minItems": 0,
+                "maxItems": 4096
+              },
+              "state": {"type":"object"}
+            }
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        }
+      }
+    },
+    "face": {
+      "type": "object",
+      "required": ["id","display","vertices","normal","center","pose","supportFaceId"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "display": {"type":"string","minLength":1},
+        "vertices": {
+          "type": "array",
+          "items": {"type":"integer","minimum":0,"maximum":4095},
+          "minItems": 3,
+          "maxItems": 128
+        },
+        "normal": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},
+        "center": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},
+        "pose": {"type":"array","items":{"type":"number"},"minItems":4,"maxItems":4},
+        "supportFaceId": {"$ref":"#/$defs/id"},
+        "mark": {
+          "type": "object",
+          "required": ["position","up"],
+          "properties": {
+            "position": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},
+            "up": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3}
+          }
+        },
+        "readNormalWorld": {"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}}
+      }
+    },
+    "matrixKey": {
+      "type": "object",
+      "required": ["id","origin","platform","locale","input","width","height"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "origin": {"enum":["fixture","editor","device"]},
+        "platform": {"$ref":"#/$defs/id"},
+        "locale": {"$ref":"#/$defs/id"},
+        "input": {"$ref":"#/$defs/id"},
+        "width": {"type":"integer","minimum":1,"maximum":32768},
+        "height": {"type":"integer","minimum":1,"maximum":32768},
+        "parityInputHash": {"type":"string","pattern":"^[a-f0-9]{64}$"}
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["task"],
+      "properties": {
+        "task": {
+          "type": "object",
+          "required": ["intent"],
+          "properties": {
+            "intent": {"$ref":"#/$defs/id"},
+            "requirementIds": {"type":"array","items":{"$ref":"#/$defs/id"}},
+            "acceptanceIds": {"type":"array","items":{"$ref":"#/$defs/id"}},
+            "sourceVersion": {"$ref":"#/$defs/id"},
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["kind","ref","sourceVersion"],
+                "properties": {
+                  "kind": {"$ref":"#/$defs/id"},
+                  "ref": {"type":"string","minLength":1},
+                  "sourceVersion": {"$ref":"#/$defs/id"}
+                }
+              },
+              "minItems": 0,
+              "maxItems": 32
+            }
+          }
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "required": ["content","cases"],
+      "properties": {
+        "content": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "references": {"type":"array","items":{"$ref":"#/$defs/id"}},
+              "calls": {"type":"array","items":{"$ref":"#/$defs/id"}}
+            }
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "maxDepth": {"type":"integer","minimum":1,"maximum":256},
+        "requiredModes": {
+          "type": "array",
+          "items": {"enum":["golden","repeat","restored","reference"]},
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id","seed","initialState","commands","contentIds","acceptanceIds","traces"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "seed": {"$ref":"#/$defs/seed"},
+              "initialState": {"type":"object"},
+              "initialRngCount": {"type":"integer","minimum":0,"maximum":9007199254740991},
+              "commands": {"type":"array","items":{},"minItems":1,"maxItems":1024},
+              "contentIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":1000},
+              "acceptanceIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":64},
+              "traces": {
+                "type": "object",
+                "required": [],
+                "properties": {
+                  "actual": {"$ref":"#/$defs/trace"},
+                  "golden": {"$ref":"#/$defs/trace"},
+                  "repeat": {"$ref":"#/$defs/trace"},
+                  "reference": {"$ref":"#/$defs/trace"},
+                  "restored": {
+                    "allOf": [
+                      {"$ref":"#/$defs/trace"},
+                      {
+                        "type": "object",
+                        "required": ["resumedAfter","checkpointState","checkpointRngCount"],
+                        "properties": {
+                          "resumedAfter": {"type":"integer","minimum":0,"maximum":1023},
+                          "checkpointState": {"type":"object"},
+                          "checkpointRngCount": {"type":"integer","minimum":0,"maximum":9007199254740991}
+                        }
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        }
+      }
+    },
+    "balance": {
+      "type": "object",
+      "required": ["states","scenarios","horizon","horizonScore"],
+      "properties": {
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "terminalScore": {"$ref":"#/$defs/canonicalInteger"},
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id","outcomes"],
+                  "properties": {
+                    "id": {"$ref":"#/$defs/id"},
+                    "outcomes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["to","weight"],
+                        "properties": {
+                          "to": {"$ref":"#/$defs/id"},
+                          "weight": {"type":"integer","minimum":1,"maximum":1000000},
+                          "rewards": {"type":"object","additionalProperties":{"$ref":"#/$defs/canonicalInteger"}}
+                        }
+                      },
+                      "minItems": 1,
+                      "maxItems": 256
+                    }
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 32
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id","start"],
+            "properties": {"id":{"$ref":"#/$defs/id"},"start":{"$ref":"#/$defs/id"}}
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "horizon": {"type":"integer","minimum":0,"maximum":128},
+        "horizonScore": {"$ref":"#/$defs/canonicalInteger"},
+        "policyKind": {"enum":["fixed","full-information-upper-bound"]},
+        "objective": {"enum":["expected-terminal-score","probability-at-least"]},
+        "policy": {"type":"object","additionalProperties":{"$ref":"#/$defs/id"}},
+        "threshold": {
+          "oneOf": [{"type":"number"},{"type":"string","maxLength":513,"pattern":"^(?:0|-?[1-9][0-9]*)$"}]
+        },
+        "rewardMetrics": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"maxItems":16},
+        "maxOperations": {"type":"integer","minimum":1,"maximum":1000000}
+      }
+    },
+    "faceAsset": {
+      "type": "object",
+      "required": ["assetId","coordinateSpace","vertices","faces"],
+      "properties": {
+        "assetId": {"$ref":"#/$defs/id"},
+        "coordinateSpace": {"$ref":"#/$defs/id"},
+        "vertices": {
+          "type": "array",
+          "items": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},
+          "minItems": 4,
+          "maxItems": 4096
+        },
+        "faces": {"type":"array","items":{"$ref":"#/$defs/face"},"minItems":4,"maxItems":512},
+        "distanceTolerance": {"type":"number"},
+        "angleTolerance": {"type":"number"},
+        "previousFaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id","display","normal","center"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "display": {"type":"string","minLength":1},
+              "normal": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},
+              "center": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3}
+            }
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "centerOfMass": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},
+        "requireSettlements": {"type":"boolean"},
+        "symmetries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id","rotation","pairs"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "rotation": {"type":"array","items":{"type":"number"},"minItems":4,"maxItems":4},
+              "center": {"type":"array","items":{"type":"number"},"minItems":3,"maxItems":3},
+              "pairs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id","to"],
+                  "properties": {"id":{"$ref":"#/$defs/id"},"to":{"$ref":"#/$defs/id"}}
+                },
+                "minItems": 4,
+                "maxItems": 512
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 96
+        },
+        "settlements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id","targetFaceId","samples"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "targetFaceId": {"$ref":"#/$defs/id"},
+              "samples": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["time","rotation","reportedFaceId","display"],
+                  "properties": {
+                    "time": {"type":"number"},
+                    "rotation": {"type":"array","items":{"type":"number"},"minItems":4,"maxItems":4},
+                    "reportedFaceId": {"$ref":"#/$defs/id"},
+                    "display": {"type":"string","minLength":1}
+                  }
+                },
+                "minItems": 2,
+                "maxItems": 1024
+              }
+            }
+          },
+          "minItems": 0,
+          "maxItems": 1024
+        },
+        "readConvention": {"enum":["top","support","pose"]}
+      }
+    },
+    "pixel": {
+      "type": "object",
+      "required": ["logical","scale"],
+      "properties": {
+        "logical": {"$ref":"#/$defs/raster"},
+        "presented": {"$ref":"#/$defs/raster"},
+        "scale": {"type":"integer","minimum":1,"maximum":16},
+        "origin": {
+          "type": "array",
+          "items": {"type":"integer","minimum":0,"maximum":4096},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "nearest": {"type":"boolean"},
+        "palette": {"type":"array","items":{"$ref":"#/$defs/color"},"minItems":1,"maxItems":1024},
+        "outlineProbes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id","x","y","direction","outside","outline","inside","thickness"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "x": {"type":"integer","minimum":0,"maximum":4095},
+              "y": {"type":"integer","minimum":0,"maximum":4095},
+              "direction": {"enum":["up","down","left","right"]},
+              "outside": {"$ref":"#/$defs/color"},
+              "outline": {"$ref":"#/$defs/color"},
+              "inside": {"$ref":"#/$defs/color"},
+              "thickness": {"type":"integer","minimum":1,"maximum":32}
+            }
+          },
+          "minItems": 0,
+          "maxItems": 1024
+        },
+        "pattern": {
+          "type": "object",
+          "required": ["box","tile"],
+          "properties": {
+            "box": {"$ref":"#/$defs/rect"},
+            "tile": {
+              "type": "array",
+              "items": {"type":"array","items":{"$ref":"#/$defs/color"},"minItems":1,"maxItems":16},
+              "minItems": 1,
+              "maxItems": 16
+            }
+          }
+        },
+        "stability": {"type":"array","items":{"$ref":"#/$defs/imageComparison"},"minItems":0,"maxItems":12},
+        "comparisons": {"type":"array","items":{"$ref":"#/$defs/imageComparison"},"minItems":0,"maxItems":8},
+        "glyphProbes": {
+          "type": "array",
+          "maxItems": 1024,
+          "items": {
+            "type": "object",
+            "required": ["id","box","foreground","background","minContrast","minPixels"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "box": {"$ref":"#/$defs/rect"},
+              "foreground": {"$ref":"#/$defs/color"},
+              "background": {"$ref":"#/$defs/color"},
+              "minContrast": {"type":"number","minimum":1,"maximum":21},
+              "minPixels": {"type":"integer","minimum":1,"maximum":4194304}
+            }
+          }
+        }
+      }
+    },
+    "imageComparison": {
+      "type": "object",
+      "required": ["id","frame","box"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "frame": {"$ref":"#/$defs/raster"},
+        "box": {"$ref":"#/$defs/rect"},
+        "candidateBox": {"$ref":"#/$defs/rect"},
+        "maxChanged": {"type":"integer","minimum":0,"maximum":4194304}
+      }
+    },
+    "platform": {
+      "type": "object",
+      "required": ["expected","observations"],
+      "properties": {
+        "expected": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {"$ref":"#/$defs/matrixKey"},
+              {
+                "type": "object",
+                "required": [],
+                "properties": {
+                  "controls": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["id"],
+                      "properties": {
+                        "id": {"$ref":"#/$defs/id"},
+                        "safe": {"type":"boolean"},
+                        "minHit": {"type":"number"},
+                        "checkText": {"type":"boolean"},
+                        "overlapGroup": {"$ref":"#/$defs/id"}
+                      }
+                    },
+                    "minItems": 0,
+                    "maxItems": 512
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["id","channel"],
+                      "properties": {"id":{"$ref":"#/$defs/id"},"channel":{"$ref":"#/$defs/id"}}
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "budgets": {"type":"object","additionalProperties":{"type":"number"}},
+                  "parityGroup": {"$ref":"#/$defs/id"}
+                }
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {"$ref":"#/$defs/matrixKey"},
+              {
+                "type": "object",
+                "required": ["evidenceRef","safeArea"],
+                "properties": {
+                  "evidenceRef": {"type":"string","minLength":1},
+                  "safeArea": {"$ref":"#/$defs/rect"},
+                  "controls": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["id","bounds"],
+                      "properties": {"id":{"$ref":"#/$defs/id"},"bounds":{"$ref":"#/$defs/rect"},"textFits":{"type":"boolean"}}
+                    },
+                    "minItems": 0,
+                    "maxItems": 512
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["id","channel","passed"],
+                      "properties": {"id":{"$ref":"#/$defs/id"},"channel":{"$ref":"#/$defs/id"},"passed":{"type":"boolean"}}
+                    },
+                    "minItems": 0,
+                    "maxItems": 128
+                  },
+                  "metrics": {"type":"object","additionalProperties":{"type":"number"}},
+                  "parity": {"type":"object","required":["state","rng"],"properties":{"state":{},"rng":{}}}
+                }
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 256
+        }
+      }
+    },
+    "canonicalInteger": {
+      "oneOf": [
+        {"type":"integer","minimum":-9007199254740991,"maximum":9007199254740991},
+        {"type":"string","maxLength":513,"pattern":"^(?:0|-?[1-9][0-9]*)$"}
+      ]
+    },
+    "seed": {"oneOf":[{"type":"integer","minimum":0,"maximum":9007199254740991},{"$ref":"#/$defs/id"}]},
+    "contentDraft": {
+      "type": "object",
+      "required": ["content","cases"],
+      "properties": {
+        "content": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "references": {"type":"array","items":{"$ref":"#/$defs/id"}},
+              "calls": {"type":"array","items":{"$ref":"#/$defs/id"}}
+            }
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "maxDepth": {"type":"integer","minimum":1,"maximum":256},
+        "requiredModes": {
+          "type": "array",
+          "items": {"enum":["golden","repeat","restored","reference"]},
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id","seed","initialState","contentIds","acceptanceIds","expected"],
+            "properties": {
+              "id": {"$ref":"#/$defs/id"},
+              "seed": {"$ref":"#/$defs/seed"},
+              "initialState": {"type":"object"},
+              "initialRngCount": {"type":"integer","minimum":0,"maximum":9007199254740991},
+              "contentIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":1000},
+              "acceptanceIds": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":64},
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["command","events","rng","state"],
+                  "properties": {
+                    "command": {},
+                    "events": {"type":"array","items":{"$ref":"#/$defs/event"},"minItems":0,"maxItems":4096},
+                    "rng": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["position","stream","value"],
+                        "properties": {
+                          "position": {"type":"integer","minimum":1,"maximum":9007199254740991},
+                          "stream": {"$ref":"#/$defs/id"},
+                          "value": {}
+                        }
+                      },
+                      "minItems": 0,
+                      "maxItems": 4096
+                    },
+                    "state": {"type":"object"}
+                  }
+                },
+                "minItems": 1,
+                "maxItems": 1024
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        }
+      }
+    }
+  }
+}

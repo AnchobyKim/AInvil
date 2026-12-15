@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "replace-with-project-input-scenario",
+  "track": "PlayerInput",
+  "requirementIds": ["REQ-REPLACE"],
+  "acceptanceIds": ["AC-REPLACE"],
+  "timeoutMs": 30000,
+  "stallMs": 3000,
+  "pollMs": 50,
+  "observations": [
+    {
+      "name": "consumed", "role": "ProductionInput",
+      "probe": { "type": "debugStateJson", "target": "/Player", "component": "ProjectOwnedInputProbe", "methodName": "GetValidationState" },
+      "valuePath": "consumptionCount"
+    },
+    {
+      "name": "recovered", "role": "Gameplay",
+      "probe": { "type": "debugStateJson", "target": "/Job", "component": "ProjectOwnedGameplayProbe", "methodName": "GetValidationState" },
+      "valuePath": "recoveredCount"
+    }
+  ],
+  "steps": [
+    {
+      "id": "recover", "action": { "type": "keyDown", "key": "E" },
+      "consumption": [{ "observation": "consumed", "operator": "deltaGte", "value": 1 }],
+      "effects": [{ "observation": "recovered", "operator": "deltaGte", "value": 1 }]
+    }
+  ]
+}

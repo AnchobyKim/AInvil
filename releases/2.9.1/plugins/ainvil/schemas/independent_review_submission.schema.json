@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil read-only independent review submission",
+  "type": "object",
+  "required": ["packetHash", "reviewer", "verdict", "summary", "findings"],
+  "properties": {
+    "packetHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "reviewer": {"type": "object", "required": ["id", "sessionId"], "properties": {"id": {"type": "string", "minLength": 1}, "sessionId": {"type": "string", "minLength": 1}, "model": {"type": "string"}}},
+    "verdict": {"enum": ["NoFindings", "Findings", "Inconclusive"]}, "summary": {"type": "string", "minLength": 1},
+    "claimedMode": {"enum": ["Self", "ContextSeparated", "Human", "Unknown"]},
+    "findings": {"type": "array", "maxItems": 100, "items": {"type": "object", "required": ["title", "severity", "evidenceRefs", "reproduction", "proposedAction"], "properties": {
+      "title": {"type": "string", "minLength": 1}, "severity": {"enum": ["Critical", "High", "Medium", "Low"]},
+      "evidenceRefs": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "reproduction": {"type": "string", "minLength": 1}, "proposedAction": {"type": "string", "minLength": 1}
+    }}},
+    "runtimeVerified": {"const": false}, "productApproved": {"const": false}, "sourceModified": {"const": false}
+  },
+  "$comment": "Caller claimedMode is only a declaration. Only trusted host adapter attestation, separate from model output, establishes ContextSeparated/Human context. Judgment independence remains NotEstablished. Verdict is not owner acceptance. Evidence refs must belong to the hashed packet."
+}

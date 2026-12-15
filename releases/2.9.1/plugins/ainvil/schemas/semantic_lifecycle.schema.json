@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil semantic lifecycle durable state",
+  "type": "object",
+  "required": ["schemaVersion", "projectRoot", "sessions", "jobs", "staleMetadata", "observedFiles"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectRoot": { "type": "string", "minLength": 1 },
+    "sessions": { "type": "array", "items": {
+      "type": "object", "required": ["workId", "status", "requirementIds", "startedAt", "baseline", "baselineSymbols", "completedAt"],
+      "properties": {
+        "workId": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["InProgress", "NeedsSemanticUpdates", "Complete"] },
+        "requirementIds": { "$ref": "#/$defs/requirements" },
+        "startedAt": { "type": "string" }, "completedAt": { "type": ["string", "null"] },
+        "baseline": { "$ref": "#/$defs/hashes" },
+        "baselineSymbols": { "type": "array", "items": { "type": "string" } }
+      }, "additionalProperties": false
+    } },
+    "jobs": { "type": "array", "items": {
+      "type": "object", "required": ["jobId", "symbolId", "file", "sourceHash", "requirementIds", "workIds", "status", "createdAt", "claimant", "leaseUntil"],
+      "properties": {
+        "jobId": { "type": "string", "pattern": "^SEM-[a-f0-9]{24}$" },
+        "symbolId": { "type": "string" }, "file": { "type": "string" }, "name": { "type": "string" },
+        "sourceHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "requirementIds": { "$ref": "#/$defs/requirements" },
+        "workIds": { "type": "array", "items": { "type": "string" } },
+        "status": { "enum": ["Pending", "Claimed", "NeedsRequirements", "Complete", "Superseded", "Removed"] },
+        "createdAt": { "type": "string" }, "completedAt": { "type": "string" }, "recordId": { "type": "string" },
+        "claimant": { "type": ["string", "null"] }, "leaseUntil": { "type": ["string", "null"] }
+      }, "additionalProperties": false
+    } },
+    "staleMetadata": { "type": "array", "items": {
+      "type": "object", "required": ["id", "symbolId", "file", "sourceHash", "status"],
+      "properties": { "id": { "type": "string" }, "symbolId": { "type": "string" }, "file": { "type": "string" }, "sourceHash": { "type": "string" }, "status": { "enum": ["Stale", "Removed"] } },
+      "additionalProperties": false
+    } },
+    "observedFiles": { "$ref": "#/$defs/hashes" },
+    "refreshedAt": { "type": "string" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "requirements": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^REQ-[A-Za-z0-9-]+$" } },
+    "hashes": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" } }
+  }
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AInvil Dynamic UI Creator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <div><strong>AInvil UI Creator</strong><small id="document-name">Untitled UI</small></div>
+    </div>
+    <div class="toolbar" role="toolbar" aria-label="Document actions">
+      <button id="new-document" class="secondary">New</button>
+      <button id="import-json" class="secondary">Import JSON</button>
+      <button id="export-json">Export JSON</button>
+      <button id="export-markdown" class="secondary">Export Spec</button>
+      <button id="open-design" class="secondary">Design system</button>
+      <button id="toggle-preview" class="accent" aria-pressed="false">Preview</button>
+      <input id="file-input" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar left-sidebar">
+      <section>
+        <div class="section-heading"><h2>Screens</h2><button id="add-screen" title="Add screen">+</button></div>
+        <div id="screen-list" class="stack-list"></div>
+      </section>
+
+      <section>
+        <div class="section-heading"><h2>Elements</h2></div>
+        <div id="palette" class="palette">
+          <button data-add-type="Panel">Panel</button>
+          <button data-add-type="Text">Text</button>
+          <button data-add-type="Button">Button</button>
+          <button data-add-type="Image">Image</button>
+          <button data-add-type="Toggle">Toggle</button>
+          <button data-add-type="Slider">Slider</button>
+          <button data-add-type="InputField">Input</button>
+          <button data-add-type="Dropdown">Dropdown</button>
+          <button data-add-type="ScrollView">Scroll</button>
+        </div>
+      </section>
+
+      <section class="layers-section">
+        <div class="section-heading"><h2>Layers</h2></div>
+        <div id="layer-list" class="stack-list layer-list"></div>
+      </section>
+    </aside>
+
+    <section class="stage-shell" aria-label="UI editing stage">
+      <div class="stage-toolbar">
+        <span id="mode-label">Edit mode</span>
+        <label>Device <select id="device-preset"><option value="reference">Reference</option><option value="1920x1080">Desktop 16:9</option><option value="1280x1024">Desktop 5:4</option><option value="1080x1920">Phone portrait</option><option value="1920x1080-safe">Phone landscape (safe)</option></select></label>
+        <label class="check compact"><input id="show-safe-area" type="checkbox" checked>Safe area</label>
+        <label>Zoom <input id="zoom" type="range" min="20" max="100" value="50"><output id="zoom-value">50%</output></label>
+        <span id="selection-summary">Nothing selected</span>
+      </div>
+      <div id="stage" class="stage">
+        <div id="artboard" class="artboard" tabindex="0" aria-label="UI artboard"></div>
+      </div>
+      <div id="status" class="status" role="status">Ready</div>
+    </section>
+
+    <aside class="sidebar inspector">
+      <div class="section-heading"><h2>Inspector</h2></div>
+      <form id="inspector-form" autocomplete="off">
+        <fieldset id="document-fields">
+          <legend>Document</legend>
+          <label>Name<input data-document-field="name" type="text"></label>
+          <div class="field-row">
+            <label>Width<input data-target-field="width" type="number" min="320"></label>
+            <label>Height<input data-target-field="height" type="number" min="240"></label>
+          </div>
+          <div class="field-row four">
+            <label>Safe L<input data-safe-field="left" type="number" min="0"></label>
+            <label>Safe R<input data-safe-field="right" type="number" min="0"></label>
+            <label>Safe T<input data-safe-field="top" type="number" min="0"></label>
+            <label>Safe B<input data-safe-field="bottom" type="number" min="0"></label>
+          </div>
+        </fieldset>
+
+        <fieldset id="element-fields" disabled>
+          <legend>Selected element</legend>
+          <label>Stable ID<input data-field="id" type="text" readonly title="IDs are stable synchronization identities; duplicate to create a new element."></label>
+          <label>Name<input data-field="name" type="text"></label>
+          <div class="field-row">
+            <label>Type<select data-field="type"><option>Panel</option><option>Image</option><option>Text</option><option>Button</option><option>Toggle</option><option>Slider</option><option>InputField</option><option>Dropdown</option><option>ScrollView</option></select></label>
+            <label>Parent<select data-field="parentId"></select></label>
+          </div>
+          <div class="field-row four">
+            <label>X<input data-rect-field="x" type="number"></label>
+            <label>Y<input data-rect-field="y" type="number"></label>
+            <label>W<input data-rect-field="width" type="number" min="8"></label>
+            <label>H<input data-rect-field="height" type="number" min="8"></label>
+          </div>
+          <div class="field-row">
+            <label>Layer<input data-field="zIndex" type="number"></label>
+            <label class="check"><input data-field="visible" type="checkbox">Visible</label>
+            <label class="check"><input data-field="interactable" type="checkbox">Interactable</label>
+          </div>
+          <div class="field-row">
+            <label>Anchor preset<select data-responsive-field="anchorPreset"><option>TopLeft</option><option>Top</option><option>TopRight</option><option>Left</option><option>Center</option><option>Right</option><option>BottomLeft</option><option>Bottom</option><option>BottomRight</option><option>StretchHorizontal</option><option>StretchVertical</option><option>StretchAll</option></select></label>
+            <label class="check"><input data-responsive-field="constrainToSafeArea" type="checkbox">Safe area</label>
+          </div>
+          <label>Text<input data-content-field="text" type="text"></label>
+          <div class="field-row four">
+            <label>Value<input data-content-field="value" type="number" step="0.01"></label>
+            <label>Min<input data-content-field="min" type="number" step="0.01"></label>
+            <label>Max<input data-content-field="max" type="number" step="0.01"></label>
+            <label class="check"><input data-content-field="checked" type="checkbox">On</label>
+          </div>
+          <div class="field-row">
+            <label>Background<input data-style-field="backgroundColor" type="color"></label>
+            <label>Text color<input data-style-field="textColor" type="color"></label>
+          </div>
+          <div class="field-row">
+            <label>Font size<input data-style-field="fontSize" type="number" min="6" max="240"></label>
+            <label>Opacity<input data-style-field="opacity" type="number" min="0" max="1" step="0.05"></label>
+          </div>
+          <label>Trigger<select data-interaction-field="trigger"><option>None</option><option>Click</option><option>ValueChanged</option><option>EndEdit</option><option>Submit</option></select></label>
+          <label>Action<select data-interaction-field="action"><option>None</option><option>Navigate</option><option>ToggleVisibility</option><option>SetVisible</option><option>SetHidden</option><option>SetText</option><option>SetValue</option><option>SetInteractable</option></select></label>
+          <label>Target screen<select data-interaction-field="targetScreenId"></select></label>
+          <label>Target element<select data-interaction-field="targetElementId"></select></label>
+          <label>Value<input data-interaction-field="value" type="text"></label>
+          <div class="inspector-actions">
+            <button id="duplicate-element" type="button" class="secondary">Duplicate</button>
+            <button id="layer-down" type="button" class="secondary">Layer down</button>
+            <button id="layer-up" type="button" class="secondary">Layer up</button>
+            <button id="delete-element" type="button" class="danger">Delete</button>
+          </div>
+        </fieldset>
+      </form>
+    </aside>
+  </main>
+
+  <dialog id="design-dialog" aria-labelledby="design-dialog-title">
+    <div class="design-dialog-head"><div><h2 id="design-dialog-title">Project design system</h2><p>Tokens, component states and source changes for this document.</p></div><button id="close-design" class="secondary" type="button">Close</button></div>
+    <div class="design-actions"><button id="create-design" class="secondary">Create from document</button><button id="apply-design">Apply design rules</button><button id="export-design" class="secondary">Export authoring bundle</button><button id="export-unity-design" class="secondary">Export Unity request</button><label>Preview state<select id="design-preview-state"><option>normal</option><option>hover</option><option>pressed</option><option>focused</option><option>selected</option><option>disabled</option></select></label></div>
+    <div class="design-editors"><label>Design system JSON<textarea id="design-system-json" spellcheck="false" aria-describedby="design-help"></textarea></label><label>Bindings and states JSON<textarea id="design-sidecar-json" spellcheck="false"></textarea></label></div>
+    <p id="design-help">Declare type/value tokens, components with normal/hover/pressed/focused/selected/disabled state bindings, and Sprite/Font/Material assets. Values remain project-specific. Asset existence is checked in Unity.</p>
+    <output id="design-report" class="design-report" aria-live="polite">No design system loaded.</output>
+    <details class="merge-section"><summary>Unity round-trip changes</summary><p>Paste a Unity export. Capture a base only after the displayed authoring layout has actually been synchronized.</p><label><input id="confirm-synchronized" type="checkbox"> I synchronized this layout with Unity</label><div class="design-actions"><button id="capture-ui-base" class="secondary">Capture synchronized base</button><button id="plan-ui-merge">Compare Unity export</button><button id="apply-ui-merge" disabled>Apply resolved changes</button></div><label>Unity export JSON<textarea id="unity-export-json" spellcheck="false"></textarea></label><div id="ui-merge-conflicts"></div></details>
+  </dialog>
+  <script src="contracts.js"></script>
+  <script src="app.js"></script>
+  <script src="data-tools.js"></script>
+</body>
+</html>

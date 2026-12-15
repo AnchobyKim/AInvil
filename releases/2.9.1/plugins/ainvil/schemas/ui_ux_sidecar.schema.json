@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ui_ux_sidecar",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "documentId": {
+      "type": "string"
+    },
+    "elements": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "none",
+              "primaryAction",
+              "secondaryAction",
+              "resource",
+              "itemSlot",
+              "detail",
+              "navigation",
+              "help"
+            ]
+          },
+          "contentRole": {
+            "enum": [
+              "none",
+              "actionLabel",
+              "value",
+              "explanation",
+              "consequence",
+              "optionalHelp"
+            ]
+          },
+          "group": {
+            "type": "string"
+          },
+          "actionRef": {
+            "type": "string"
+          },
+          "patternRef": {
+            "type": "string"
+          },
+          "expectedFeedback": {
+            "type": "string"
+          },
+          "optionalHelpRef": {
+            "type": "string"
+          },
+          "exceptionReason": {
+            "type": "string"
+          },
+          "requiredStates": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "normal",
+                "hover",
+                "pressed",
+                "focused",
+                "selected",
+                "disabled"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "allowedOverlap": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "documentId",
+    "elements"
+  ]
+}

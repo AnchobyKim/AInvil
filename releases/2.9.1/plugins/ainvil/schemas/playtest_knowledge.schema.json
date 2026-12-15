@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Version-bound playtest knowledge store",
+  "type": "object",
+  "required": ["schemaVersion", "projectRoot", "entries"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectRoot": { "type": "string", "minLength": 1 },
+    "entries": { "type": "array", "items": {
+      "type": "object", "required": ["id", "scenarioId", "outcome", "sourceVersion", "sourceFiles", "verified", "facts", "procedures", "failure", "limitations"],
+      "properties": {
+        "id": { "type": "string" }, "scenarioId": { "type": "string" },
+        "outcome": { "enum": ["Passed", "Failed", "Blocked", "Inconclusive"] },
+        "sourceVersion": { "type": ["string", "null"] }, "sourceFiles": { "type": "object" },
+        "verified": { "type": "boolean" }, "facts": { "type": "array" },
+        "procedures": { "type": "array", "items": { "type": "object", "required": ["kind", "name", "content", "contentHash", "status", "requiresReview", "provenance"],
+          "properties": { "kind": { "enum": ["ActionSpec", "ControllerSource"] }, "status": { "enum": ["ObservedSuccessful", "AuthoredUnverified"] }, "requiresReview": { "const": true }, "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } } },
+        "failure": { "type": ["object", "null"] }, "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    } }
+  }
+}

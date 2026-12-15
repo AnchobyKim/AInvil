@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil bounded specialist result",
+  "type": "object",
+  "required": ["packetHash", "profileId", "sourceVersion", "requirementIds", "acceptanceIds", "outputs", "assumptions", "evidenceRefs", "openQuestions"],
+  "properties": {
+    "packetHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "profileId": {"enum": ["game-systems", "game-feel", "qa-root-cause"]},
+    "sourceVersion": {"type": ["string", "null"]},
+    "requirementIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^REQ-[A-Za-z0-9-]+$"}},
+    "acceptanceIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^AC-[A-Za-z0-9-]+$"}},
+    "outputs": {"type": "object", "minProperties": 1},
+    "assumptions": {"type": "array"}, "evidenceRefs": {"type": "array", "items": {"type": "string"}}, "openQuestions": {"type": "array"},
+    "confirmedIntentChanged": {"const": false}, "runtimeVerified": {"const": false}, "independentReviewVerified": {"const": false}
+  },
+  "$comment": "Runtime validation compares packet/source/traceability identity and requires each profile-specific output. Document Review checks completeness, not truth or runtime."
+}

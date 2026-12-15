@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicit measured experiment trial result",
+  "type": "object",
+  "required": ["outcome", "sourceVersion", "conditionsHash", "measurementKind", "artifactRefs"],
+  "properties": {
+    "outcome": { "enum": ["Succeeded", "Failed", "Blocked", "Inconclusive"] },
+    "sourceVersion": { "type": ["string", "null"] }, "conditionsHash": { "type": ["string", "null"] },
+    "measurementKind": { "enum": ["Manual", "Instrumented", "Fixture"] },
+    "artifactRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "metrics": { "type": "object", "additionalProperties": false,
+      "properties": {
+        "inputTokens": { "$ref": "#/$defs/count" }, "outputTokens": { "$ref": "#/$defs/count" },
+        "cachedInputTokens": { "$ref": "#/$defs/count" }, "interventions": { "$ref": "#/$defs/count" },
+        "defects": { "$ref": "#/$defs/count" }, "reworkCount": { "$ref": "#/$defs/count" },
+        "falsePasses": { "$ref": "#/$defs/count" }, "falseFailures": { "$ref": "#/$defs/count" },
+        "missedDependencyImpacts": { "$ref": "#/$defs/count" }, "compileFailures": { "$ref": "#/$defs/count" },
+        "acceptancePassed": { "$ref": "#/$defs/count" }, "acceptanceTotal": { "$ref": "#/$defs/count" },
+        "indexingMs": { "$ref": "#/$defs/measurement" }, "retrievalMs": { "$ref": "#/$defs/measurement" },
+        "necessaryFileRecall": { "allOf": [{ "$ref": "#/$defs/measurement" }, { "properties": { "value": { "maximum": 1 } } }] },
+        "costUsd": { "$ref": "#/$defs/measurement" }, "elapsedMs": { "$ref": "#/$defs/measurement" }
+      }
+    },
+    "playability": { "type": "object", "required": ["score", "scaleMax", "rubricRef", "reviewerId"],
+      "properties": { "score": { "type": "number", "minimum": 0 }, "scaleMax": { "type": "number", "exclusiveMinimum": 0 }, "rubricRef": { "type": "string", "minLength": 1 }, "reviewerId": { "type": "string", "minLength": 1 } } }
+  },
+  "$defs": {
+    "measurement": { "type": "object", "required": ["value", "sourceRef"], "properties": { "value": { "type": "number", "minimum": 0 }, "sourceRef": { "type": "string", "minLength": 1 } } },
+    "count": { "allOf": [{ "$ref": "#/$defs/measurement" }, { "properties": { "value": { "type": "integer" } } }] }
+  }
+}

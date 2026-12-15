@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil specialist route and prepare request",
+  "type": "object",
+  "properties": {
+    "profileId": {"enum": ["game-systems", "game-feel", "qa-root-cause"]},
+    "task": {"type": "object", "properties": {
+      "objective": {"type": "string", "minLength": 1},
+      "impact": {"$ref": "#/$defs/level"}, "dependency": {"$ref": "#/$defs/level"},
+      "risk": {"$ref": "#/$defs/level"}, "uncertainty": {"$ref": "#/$defs/level"},
+      "owner": {"enum": ["GDD", "Unity", "Input"]},
+      "specialists": {"type": "array", "uniqueItems": true, "items": {"enum": ["game-systems", "game-feel", "qa-root-cause"]}},
+      "requirementIds": {"type": "array", "items": {"type": "string", "pattern": "^REQ-[A-Za-z0-9-]+$"}},
+      "acceptanceIds": {"type": "array", "items": {"type": "string", "pattern": "^AC-[A-Za-z0-9-]+$"}}
+    }},
+    "budget": {"type": "object", "properties": {
+      "maxProfiles": {"type": "integer", "minimum": 0, "maximum": 3},
+      "maxContextChars": {"type": "integer", "minimum": 0, "maximum": 300000},
+      "maxOutputChars": {"type": "integer", "minimum": 0, "maximum": 300000}
+    }},
+    "requiredContext": {"type": "array", "items": {"type": "object", "required": ["ref"], "properties": {
+      "ref": {"type": "string", "minLength": 1}, "content": {"type": "string"}, "kind": {"type": "string"}
+    }}}
+  },
+  "$defs": {"level": {"enum": ["low", "medium", "high", "very-high", "unknown"]}},
+  "$comment": "Runtime prepare requires objective, nonempty REQ/AC IDs, and actual required context with ConfirmedIntent and AcceptanceCriteria kinds. Character allowances are planning estimates, not measured model tokens or spending authorization. Strict policy floors cannot be reduced by budget."
+}

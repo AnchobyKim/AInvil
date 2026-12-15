@@ -1,0 +1,10 @@
+{
+  "name": "Codex.UnityBridge.InputSystem",
+  "rootNamespace": "Codex.UnityBridge.InputSystem",
+  "references": ["Unity.InputSystem"],
+  "autoReferenced": true,
+  "defineConstraints": ["AINVIL_INPUT_SYSTEM"],
+  "versionDefines": [
+    { "name": "com.unity.inputsystem", "expression": "1.0.0", "define": "AINVIL_INPUT_SYSTEM" }
+  ]
+}

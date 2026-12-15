@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil selective specialist review record",
+  "type": "object",
+  "required": ["schemaVersion", "reviewId", "projectRoot", "requirementIds", "sourceVersion", "revision", "status", "selection", "modules", "findings", "events"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" }, "reviewId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+    "projectRoot": { "type": "string" }, "sourceVersion": { "type": "string", "minLength": 1 }, "revision": { "type": "integer", "minimum": 1 },
+    "requirementIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^REQ-[A-Za-z0-9-]+$" } },
+    "status": { "enum": ["AwaitingReview", "NeedsReviewSplit", "NeedsChanges", "Reviewed"] },
+    "selection": { "type": "object" }, "modules": { "type": "array", "items": { "type": "object" } },
+    "findings": { "type": "array", "items": {
+      "type": "object", "required": ["id", "moduleId", "title", "status", "taskId", "sourceVersion"],
+      "properties": { "id": { "type": "string" }, "moduleId": { "type": "string" }, "title": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["Open", "TaskLinked", "Implemented", "Revalidated"] }, "taskId": { "type": ["string", "null"] }, "sourceVersion": { "type": "string" },
+        "implementationSourceVersion": { "type": "string" }, "changedArtifacts": { "type": "array" }, "revalidation": { "type": "object" } }
+    } },
+    "events": { "type": "array", "items": { "type": "object" } }
+  },
+  "$comment": "Runtime enforces revisions, scoped current-source stored evidence and real artifact hashes. A review is not independently authenticated runtime or aesthetic proof."
+}

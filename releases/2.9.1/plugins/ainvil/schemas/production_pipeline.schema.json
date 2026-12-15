@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil production plan",
+  "type": "object",
+  "required": ["objective", "requirementIds", "stages"],
+  "properties": {
+    "integrated": { "$ref": "integrated_execution.schema.json" },
+    "objective": { "type": "string", "minLength": 1 },
+    "requirementIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^REQ-[A-Za-z0-9-]+$" } },
+    "acceptanceIds": { "type": "array", "items": { "type": "string", "pattern": "^AC-[A-Za-z0-9-]+$" } },
+    "requireIndependentReview": { "type": "boolean" },
+    "policy": { "type": "object" },
+    "task": { "type": "object" },
+    "stages": { "type": "array", "minItems": 1, "maxItems": 100, "items": {
+      "type": "object", "required": ["id", "type", "dependsOn"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$" },
+        "type": { "enum": ["Design", "Implement", "Semantic", "Graph", "Compile", "Playtest", "Visual", "Review", "Release"] },
+        "dependsOn": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "instructions": { "type": "string" }, "spec": { "type": "object" }, "requestId": { "type": "string" },
+        "requirePlayerInput": { "type": "boolean" },
+        "requireIndependentReview": { "type": "boolean" }, "requireSpecialists": { "type": "boolean" },
+        "acceptanceIds": { "type": "array", "items": { "type": "string", "pattern": "^AC-[A-Za-z0-9-]+$" } },
+        "task": { "type": "object" }, "specialistBudget": { "type": "object" }, "specialistContextBudget": { "type": "object" },
+        "outputs": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["root", "path"], "properties": { "root": { "enum": ["project", "workspace"] }, "path": { "type": "string", "minLength": 1 } } } }
+      }
+    } }
+  },
+  "$comment": "Runtime validateProductionPlan additionally enforces path safety, unique IDs, topological dependencies, required gates and resolved risk/input/visual policy."
+}

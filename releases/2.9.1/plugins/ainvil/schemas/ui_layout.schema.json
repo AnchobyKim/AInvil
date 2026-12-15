@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ainvil.local/schemas/ui_layout.schema.json",
+  "title": "AInvil UI Layout",
+  "type": "object",
+  "required": ["schemaVersion", "documentId", "name", "target", "screens"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "enum": ["1.0.0", "1.1.0"] },
+    "documentId": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "featureIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] },
+    "requirementIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] },
+    "taskIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] },
+    "acceptanceIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] },
+    "target": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 320, "maximum": 8192 },
+        "height": { "type": "integer", "minimum": 240, "maximum": 8192 },
+        "scaleMode": { "enum": ["ScaleWithScreenSize", "ConstantPixelSize"], "default": "ScaleWithScreenSize" },
+        "matchWidthOrHeight": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },
+        "uiFramework": { "enum": ["uGUI", "uGUI-TMP"], "default": "uGUI-TMP" },
+        "safeAreaInsets": { "$ref": "#/$defs/insets" }
+      }
+    },
+    "initialScreenId": { "type": "string" },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/screen" }
+    }
+  },
+  "$defs": {
+    "screen": {
+      "type": "object",
+      "required": ["id", "name", "kind", "elements"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["Screen", "Overlay", "Modal"] },
+        "unityScene": { "type": "string", "default": "" },
+        "backgroundColor": { "$ref": "#/$defs/color" },
+        "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": ["id", "name", "type", "rect"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["Panel", "Image", "Text", "Button", "Toggle", "Slider", "InputField", "Dropdown", "ScrollView"] },
+        "parentId": { "type": ["string", "null"], "default": null },
+        "zIndex": { "type": "integer", "default": 0 },
+        "visible": { "type": "boolean", "default": true },
+        "interactable": { "type": "boolean", "default": true },
+        "rect": { "$ref": "#/$defs/rect" },
+        "responsive": { "$ref": "#/$defs/responsive" },
+        "style": { "$ref": "#/$defs/style" },
+        "content": { "$ref": "#/$defs/content" },
+        "interaction": { "$ref": "#/$defs/interaction" },
+        "requirementIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] },
+        "acceptanceIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "default": [] }
+      }
+    },
+    "rect": {
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number", "minimum": 8 },
+        "height": { "type": "number", "minimum": 8 },
+        "anchorMin": { "$ref": "#/$defs/vector2" },
+        "anchorMax": { "$ref": "#/$defs/vector2" },
+        "pivot": { "$ref": "#/$defs/vector2" }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "backgroundColor": { "$ref": "#/$defs/color" },
+        "textColor": { "$ref": "#/$defs/color" },
+        "fontSize": { "type": "number", "minimum": 6, "maximum": 240 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "borderRadius": { "type": "number", "minimum": 0, "maximum": 256 },
+        "spriteAssetPath": { "type": "string" }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string" },
+        "checked": { "type": "boolean" },
+        "value": { "type": "number" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "options": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trigger": { "enum": ["None", "Click", "ValueChanged", "EndEdit", "Submit"], "default": "None" },
+        "action": { "enum": ["None", "Navigate", "ToggleVisibility", "SetVisible", "SetHidden", "SetText", "SetValue", "SetInteractable"], "default": "None" },
+        "targetScreenId": { "type": "string" },
+        "targetElementId": { "type": "string" },
+        "value": { "type": ["string", "boolean", "number", "null"] }
+      }
+    },
+    "responsive": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "anchorPreset": { "enum": ["TopLeft", "Top", "TopRight", "Left", "Center", "Right", "BottomLeft", "Bottom", "BottomRight", "StretchHorizontal", "StretchVertical", "StretchAll"], "default": "TopLeft" },
+        "constrainToSafeArea": { "type": "boolean", "default": false }
+      }
+    },
+    "insets": {
+      "type": "object",
+      "required": ["left", "right", "top", "bottom"],
+      "additionalProperties": false,
+      "properties": {
+        "left": { "type": "number", "minimum": 0 },
+        "right": { "type": "number", "minimum": 0 },
+        "top": { "type": "number", "minimum": 0 },
+        "bottom": { "type": "number", "minimum": 0 }
+      }
+    },
+    "vector2": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$" }
+  }
+}

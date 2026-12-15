@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ui_design_profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "Confirmed",
+            "Proposed"
+          ]
+        }
+      },
+      "required": [
+        "ref",
+        "revision",
+        "status"
+      ]
+    },
+    "genre": {
+      "type": "string"
+    },
+    "input": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "pointer",
+          "keyboard",
+          "gamepad",
+          "touch"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "minFontSize": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "maxExplanationLength": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "spacingStep": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "game": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "game",
+          "url",
+          "reason"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion"
+  ]
+}

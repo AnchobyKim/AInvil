@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ainvil.local/schemas/production_handoff.schema.json",
+  "title": "AInvil production handoff",
+  "type": "object", "additionalProperties": false,
+  "required": ["objective", "currentOwner", "nextOwner", "featureIds", "requirementIds", "taskIds", "acceptanceIds", "relevantDocuments", "expectedOutputs", "reviewIds", "openQuestions", "risks", "validationLevel", "confidence"],
+  "properties": {
+    "objective": { "type": "string", "minLength": 1 },
+    "currentOwner": { "$ref": "#/$defs/owner" }, "nextOwner": { "$ref": "#/$defs/owner" },
+    "featureIds": { "$ref": "#/$defs/nonemptyStrings" }, "requirementIds": { "$ref": "#/$defs/nonemptyStrings" },
+    "taskIds": { "$ref": "#/$defs/nonemptyStrings" }, "acceptanceIds": { "$ref": "#/$defs/nonemptyStrings" },
+    "relevantDocuments": { "$ref": "#/$defs/nonemptyStrings" }, "expectedOutputs": { "$ref": "#/$defs/nonemptyStrings" },
+    "reviewIds": { "$ref": "#/$defs/strings" }, "openQuestions": { "$ref": "#/$defs/strings" },
+    "risks": { "$ref": "#/$defs/strings" }, "evidenceRefs": { "$ref": "#/$defs/strings" },
+    "validationLevel": { "enum": ["Not Checked", "Document Review", "Static Analysis", "Unity Inspection", "Compile Verified", "Play Mode Verified", "Runtime Tested", "Visual Verified", "User Confirmed"] },
+    "confidence": { "enum": ["High", "Medium", "Low"] }
+  },
+  "$defs": {
+    "owner": { "enum": ["Director Layer", "Orchestrator", "GDD Agent", "Unity Agent", "Input Agent", "User"] },
+    "strings": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "nonemptyStrings": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+  }
+}

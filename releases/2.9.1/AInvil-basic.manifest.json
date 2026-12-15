@@ -1,0 +1,2183 @@
+{
+  "version": "2.9.1",
+  "kind": "basic",
+  "scope": "all except self",
+  "files": [
+    {
+      "path": "Quickstart.ko.md",
+      "bytes": 6748,
+      "sha256": "f22ec59fc492ba149c0ffadb39ff48b187515f323c7e30382909ac11b9953aa0"
+    },
+    {
+      "path": "SOURCE-FREEZE.json",
+      "bytes": 82487,
+      "sha256": "8ab24eb76a7c1455ac82b4766be8514b637e9cd9acf5e96b8fcb8fdc281a2299"
+    },
+    {
+      "path": "plugins/ainvil/.codex-plugin/plugin.json",
+      "bytes": 2452,
+      "sha256": "de86b3f7f3942051e94ba90c4fd7b5abc3b93b547c1dc78479d4564d2d34f3ae"
+    },
+    {
+      "path": "plugins/ainvil/.mcp.json",
+      "bytes": 548,
+      "sha256": "8bf19169c5ea5561159454bcf857fb999d80083ce0ab5e568bfcab59797fce84"
+    },
+    {
+      "path": "plugins/ainvil/README.md",
+      "bytes": 6748,
+      "sha256": "f22ec59fc492ba149c0ffadb39ff48b187515f323c7e30382909ac11b9953aa0"
+    },
+    {
+      "path": "plugins/ainvil/cli/ainvil-cli.mjs",
+      "bytes": 53186,
+      "sha256": "2c6d7689da458d00a588f75386456aca84a91f35da56e2b4d1e930b5f8087dae"
+    },
+    {
+      "path": "plugins/ainvil/core/README.md",
+      "bytes": 121,
+      "sha256": "59212c48ec74152400b4cf6a39bf457fe1ec0784860a99d918adf28bd8ee15b1"
+    },
+    {
+      "path": "plugins/ainvil/core/ainvil-paths.mjs",
+      "bytes": 3940,
+      "sha256": "999dd9210c7bf7ab97ca0173116d80ab30c2cd8c8bd7195d5271cf412aaf1649"
+    },
+    {
+      "path": "plugins/ainvil/core/artifact-checks.mjs",
+      "bytes": 3079,
+      "sha256": "9a8bc2448c7d0218df3055298129cb01d1bbb456ab156213013067edae15ee01"
+    },
+    {
+      "path": "plugins/ainvil/core/artifact-io.mjs",
+      "bytes": 1744,
+      "sha256": "09f37309d7676e40da7c272dd6f2d6a3dd4f80973bc54fd43650f9b28c29a6da"
+    },
+    {
+      "path": "plugins/ainvil/core/artifact-transitions.mjs",
+      "bytes": 3672,
+      "sha256": "d12d4f1cc3759eebd761cb5520d7c3bf1fcddc2a4c83b0975e083e5c4a081879"
+    },
+    {
+      "path": "plugins/ainvil/core/automation.mjs",
+      "bytes": 26281,
+      "sha256": "f9cb4b7ccbc19e02e07a2f8c2fcacb835d72147e043a887cf1ec495462614a82"
+    },
+    {
+      "path": "plugins/ainvil/core/benchmark-report.mjs",
+      "bytes": 9525,
+      "sha256": "26af48493f09f25d6cff8a221dad184bbf669e90ff8327169230f5933f6f250b"
+    },
+    {
+      "path": "plugins/ainvil/core/bridge-watchdog.mjs",
+      "bytes": 9566,
+      "sha256": "02983bee769ae24a738d87bf47c783d65eebf47f00494c86c38bbb384f6d4ec1"
+    },
+    {
+      "path": "plugins/ainvil/core/capability-registry.mjs",
+      "bytes": 9863,
+      "sha256": "fc1cccf550a71fb52e11668ff67bfa917e710f4c8d5169fb93ecdfd50c49f09f"
+    },
+    {
+      "path": "plugins/ainvil/core/codex-review-host.mjs",
+      "bytes": 6182,
+      "sha256": "c7f0514e2bca99e1e5d12563b064946146b4fbbb1835bd0b23deffe1466fd77d"
+    },
+    {
+      "path": "plugins/ainvil/core/content-pipeline.mjs",
+      "bytes": 50053,
+      "sha256": "0ee6258d3efd130fa4af4bc0cd773eedb3b49ad1c556140a0e395da69f9cf075"
+    },
+    {
+      "path": "plugins/ainvil/core/context-planner.mjs",
+      "bytes": 16131,
+      "sha256": "98c9ed6fc0dba4834ca9349d01eb0564244f3955ade4792082840022057d8d92"
+    },
+    {
+      "path": "plugins/ainvil/core/cross-platform-qa.mjs",
+      "bytes": 6756,
+      "sha256": "4ed1f476a3317cd34a1f30755d1e5895aca5d75f61a10dd0d8bf22f0b65419b0"
+    },
+    {
+      "path": "plugins/ainvil/core/data-retention.mjs",
+      "bytes": 3681,
+      "sha256": "0d5fb4dd63bb464594422bf2e32633526f9189aa2864b390a27e268773a8dc93"
+    },
+    {
+      "path": "plugins/ainvil/core/design-analysis.mjs",
+      "bytes": 37379,
+      "sha256": "f11b85bb42a1728ec9c112bfb3a266f4e8cc91b30986c963810ff50c888d1956"
+    },
+    {
+      "path": "plugins/ainvil/core/deterministic-content-qa.mjs",
+      "bytes": 9652,
+      "sha256": "03155f9fa40e6a5efb569adf617c8578cbf357d224ff04e59ab9a04c0e3d8b4a"
+    },
+    {
+      "path": "plugins/ainvil/core/discovery-diagnostics.mjs",
+      "bytes": 11162,
+      "sha256": "b6238e7dd338655147955a4354cc04f375922e97383a3170be57a2259735676e"
+    },
+    {
+      "path": "plugins/ainvil/core/discovery-playtest.mjs",
+      "bytes": 53226,
+      "sha256": "5a1a2bf52a251c01dded6128dc41b549e3449e08f5bd22c3431d5d2a4751d188"
+    },
+    {
+      "path": "plugins/ainvil/core/evidence-lifecycle.mjs",
+      "bytes": 5225,
+      "sha256": "0837cab73279c9e25a987ee2fb8b346a1531315e0d200e69d9fa25d5d1ee4487"
+    },
+    {
+      "path": "plugins/ainvil/core/exact-balance.mjs",
+      "bytes": 9157,
+      "sha256": "a770aa9bb25c4b64bbe258e953adc1187bad2982189dea1ff63b5b287f2d3801"
+    },
+    {
+      "path": "plugins/ainvil/core/execution-contract.mjs",
+      "bytes": 13439,
+      "sha256": "8692a0fdbcb15bc47995c3cf4b60ecfee99185e91953b8add780c4d828ffab7d"
+    },
+    {
+      "path": "plugins/ainvil/core/experiment-runner.mjs",
+      "bytes": 17430,
+      "sha256": "73f380a15898e393e8a1554b06a983cd6b5a65ab73cbb3f712dea3238ed5ab74"
+    },
+    {
+      "path": "plugins/ainvil/core/face-asset-qa.mjs",
+      "bytes": 11975,
+      "sha256": "2943dd1622c01f9f4b0be34d2a46022acbeb13db140ef9a10c7d4dac0264e4bc"
+    },
+    {
+      "path": "plugins/ainvil/core/game-release-security.mjs",
+      "bytes": 10344,
+      "sha256": "13c4cda2f0984ca42363bad262439e018e8b0764eeb2ec477c0757faf6da7654"
+    },
+    {
+      "path": "plugins/ainvil/core/goal-playtest.mjs",
+      "bytes": 15111,
+      "sha256": "c132a3762c008a1981f270fa59ab472b7fb08365d57b3c604b0d3feec3dce58d"
+    },
+    {
+      "path": "plugins/ainvil/core/improvement-loop.mjs",
+      "bytes": 30536,
+      "sha256": "572146b4fcf4e96f3be486cb19b21ec77d885feb206ac6af0535f0cceee16697"
+    },
+    {
+      "path": "plugins/ainvil/core/independent-review.mjs",
+      "bytes": 19130,
+      "sha256": "53e071ad92fbd442e83aac18bfc1b890197db56c6a42e35ae6c5d29f238b3883"
+    },
+    {
+      "path": "plugins/ainvil/core/index-roslyn.mjs",
+      "bytes": 7236,
+      "sha256": "72bcbca4a1e4e3c9974c97c19760c8b8aaab6618b1f85621a2ef1471b9c1fae1"
+    },
+    {
+      "path": "plugins/ainvil/core/index-store.mjs",
+      "bytes": 12118,
+      "sha256": "e496263fd1d30f99c69f4103f7bf1b9f749ddc96935d847024649f553368d67b"
+    },
+    {
+      "path": "plugins/ainvil/core/knowledge-catalog.mjs",
+      "bytes": 26868,
+      "sha256": "8cc477b502bc31c5ad365a780554a4501b2603d138e5438b4e28c975ef6769a1"
+    },
+    {
+      "path": "plugins/ainvil/core/loaders.mjs",
+      "bytes": 3596,
+      "sha256": "0e3b477c138ad630bfaa3696480a0d5f3fa374ae3a0946fb3e423e2a78df4a13"
+    },
+    {
+      "path": "plugins/ainvil/core/model-led.mjs",
+      "bytes": 27939,
+      "sha256": "f3fcb984a623b277ff5261c997918724cafc57df24499582100330217c1326db"
+    },
+    {
+      "path": "plugins/ainvil/core/paired-sample-assessment.mjs",
+      "bytes": 2037,
+      "sha256": "fcd3045e05c88b3e1115b14b6f3f9c1b68adae0230dc9445655ab5c1ce243120"
+    },
+    {
+      "path": "plugins/ainvil/core/phase1-observation.mjs",
+      "bytes": 6187,
+      "sha256": "c7e822b7c57a804310f1cafe43050493b3c8d97f3318a9dc9cfa35a61909ca9e"
+    },
+    {
+      "path": "plugins/ainvil/core/phase2-context.mjs",
+      "bytes": 10628,
+      "sha256": "99b7546f8a1ac5d8b4489cf498495059b7d221720c4a64db47dea8f17c1ef5ac"
+    },
+    {
+      "path": "plugins/ainvil/core/phase2-policy.mjs",
+      "bytes": 9716,
+      "sha256": "9aa381b502ac08ab164a861a2bed5023fcaab235339637f2da09a3bc570a5c78"
+    },
+    {
+      "path": "plugins/ainvil/core/phase3-catalog.json",
+      "bytes": 28855,
+      "sha256": "4084f6078d319123150e3ed9548f5fa16ce8ce3cd30b6020952a3b8fbba84e98"
+    },
+    {
+      "path": "plugins/ainvil/core/phase3-context.mjs",
+      "bytes": 23703,
+      "sha256": "e8cea8467d9bb404314006e1f98725d42c851f994fa23a30a30bad58a0ae0d90"
+    },
+    {
+      "path": "plugins/ainvil/core/phase3-entry.mjs",
+      "bytes": 4661,
+      "sha256": "499b49cfbc1804045a216ec5768713420f25ff9c7e2763d32abdb04c7626365d"
+    },
+    {
+      "path": "plugins/ainvil/core/phase3-host.mjs",
+      "bytes": 6268,
+      "sha256": "c192ec5c840189834921ee93955c0bb30ee2f4256a30412f9fa8465a1614104d"
+    },
+    {
+      "path": "plugins/ainvil/core/phase4-runtime.mjs",
+      "bytes": 15259,
+      "sha256": "c38b383d97ccd5e9873d2d478c48d350127b6e134e45f0ce60004ac22a781cb2"
+    },
+    {
+      "path": "plugins/ainvil/core/phase4-session.mjs",
+      "bytes": 9702,
+      "sha256": "0f1ade6093c29658260b81a3fe1b386487873c9409d93ca052f1645bbc943925"
+    },
+    {
+      "path": "plugins/ainvil/core/phase4-tools.mjs",
+      "bytes": 11067,
+      "sha256": "4653a556cc0953d122340bbbd8bb1e7ce9949e5ccd2e92a3d1307afa5ebf699d"
+    },
+    {
+      "path": "plugins/ainvil/core/pixel-rendering-qa.mjs",
+      "bytes": 7848,
+      "sha256": "0a16a0de2b03bd6ca107660214c297411c2c03304e1196bdd111e7dd468465a6"
+    },
+    {
+      "path": "plugins/ainvil/core/platform-freeze.mjs",
+      "bytes": 11714,
+      "sha256": "7309e4ad7daacdd9578ea85e63bacd8669a461ff0f540772cbab86bf7fb023dc"
+    },
+    {
+      "path": "plugins/ainvil/core/playtest-harness.mjs",
+      "bytes": 26791,
+      "sha256": "204f3e211314f2f5b4b1d42d234636c7e804c15149ab42d08212382a5d78a415"
+    },
+    {
+      "path": "plugins/ainvil/core/playtest-knowledge.mjs",
+      "bytes": 19449,
+      "sha256": "cd0123f3edd756e96f810f612191c96b3837183920b46b55773411640451aaf9"
+    },
+    {
+      "path": "plugins/ainvil/core/playtest-publication.mjs",
+      "bytes": 29806,
+      "sha256": "22c34093d61f25be28a6cfc76f7d043d3377845b9c7e12df1815f0d8af4329d2"
+    },
+    {
+      "path": "plugins/ainvil/core/playtest-unity-adapter.mjs",
+      "bytes": 29772,
+      "sha256": "15c43ec57defba95d3e8450600c1843ea63dec026d21de3459fc1fd9cdbf5873"
+    },
+    {
+      "path": "plugins/ainvil/core/product-design.mjs",
+      "bytes": 12568,
+      "sha256": "45c17de89ca95188a1defa1836fb03a2d571459c9229d01bf303ae18c25adc6c"
+    },
+    {
+      "path": "plugins/ainvil/core/product-unity.mjs",
+      "bytes": 18443,
+      "sha256": "43eae5667cf774a3033ab19084c2ba12388404825a75cd4d604b03b18fbe95e4"
+    },
+    {
+      "path": "plugins/ainvil/core/production-core-review.mjs",
+      "bytes": 19845,
+      "sha256": "939a3b8fef6698dbb70393610ea7516050d25e23b20b045750fe4fd177c9a6fe"
+    },
+    {
+      "path": "plugins/ainvil/core/production-guidance.mjs",
+      "bytes": 31070,
+      "sha256": "335449cf949f69b686d3b47efdc690115f83f7c719795ebba514215a22344c7f"
+    },
+    {
+      "path": "plugins/ainvil/core/production-handoff.mjs",
+      "bytes": 2689,
+      "sha256": "532ff11bf2af073eb9f4b9fd4286a0c3d33e81a9ef63aa11e2f5be3fd1a53f51"
+    },
+    {
+      "path": "plugins/ainvil/core/production-index-links.mjs",
+      "bytes": 1399,
+      "sha256": "01b82273ef0ac0e684b2eb041def403ebe8cd96380d1c61a28e75b23255d4b65"
+    },
+    {
+      "path": "plugins/ainvil/core/production-pipeline.mjs",
+      "bytes": 125490,
+      "sha256": "ede6a14e3258da5ed45d811adc96193a7153408cfa2f4d48e3000281b7da6ef3"
+    },
+    {
+      "path": "plugins/ainvil/core/production-qa-shared.mjs",
+      "bytes": 1783,
+      "sha256": "e8d5f3cc6ee90b3fe0c47fc93cedd06169d8684085356cc598f41678151cfe94"
+    },
+    {
+      "path": "plugins/ainvil/core/production-qa.mjs",
+      "bytes": 3791,
+      "sha256": "635eb9421c7d2f60b93d3e944ba6fad871c5193303a32a298d588e81dbb645e4"
+    },
+    {
+      "path": "plugins/ainvil/core/production-sync.mjs",
+      "bytes": 14399,
+      "sha256": "7be18941f2a0cd9ee691d8defa71bd3100ca330899c00913ff28e359a20c0635"
+    },
+    {
+      "path": "plugins/ainvil/core/productization-status.mjs",
+      "bytes": 59686,
+      "sha256": "b63a641b7de3aff20facb5e3114b4b8d9bb08666c6c800d5dacb181660833a87"
+    },
+    {
+      "path": "plugins/ainvil/core/project-dashboard.mjs",
+      "bytes": 6731,
+      "sha256": "e13a2c7289b30804ecb31104a97b5848191d269b12101036bfc923a830ccfedc"
+    },
+    {
+      "path": "plugins/ainvil/core/project-installation.mjs",
+      "bytes": 17503,
+      "sha256": "5b0cb1c6b888e6ecd54194e865cb9dcab0c2f2174b53e5c9a0bd825ab924b163"
+    },
+    {
+      "path": "plugins/ainvil/core/provider-adapter.mjs",
+      "bytes": 1549,
+      "sha256": "957d9750caa9c24411723fbac6323b88fa5c9b4f6816050592de444bafbdfd16"
+    },
+    {
+      "path": "plugins/ainvil/core/public-graph-worker.mjs",
+      "bytes": 4810,
+      "sha256": "8ba6b0e6fb70f995f4ab94f629304e4aaddfeb040e8afa441b520075f66052e2"
+    },
+    {
+      "path": "plugins/ainvil/core/rc-baseline.mjs",
+      "bytes": 15967,
+      "sha256": "729f0f915d0681854981567d48d6728e3849404ff7b25d0df39750f77269f304"
+    },
+    {
+      "path": "plugins/ainvil/core/release-readiness.mjs",
+      "bytes": 14497,
+      "sha256": "cc3bb79d43f0bff144caa7fa3ef2289f5fddea50038de30095d1eb1c3f927bd0"
+    },
+    {
+      "path": "plugins/ainvil/core/retrieval.mjs",
+      "bytes": 12649,
+      "sha256": "1e7cc0382d1a6a1e5332c8fc990dd8f34389031e5dfc9ca5d7fc1e0e557d69d9"
+    },
+    {
+      "path": "plugins/ainvil/core/review-modules.mjs",
+      "bytes": 15323,
+      "sha256": "ed4096071ac6098c1ef000e878b3e1b3e7dd0f38382abcccd14f60511b7af1cf"
+    },
+    {
+      "path": "plugins/ainvil/core/semantic-lifecycle.mjs",
+      "bytes": 16084,
+      "sha256": "98a43abbd47830d130d9ce75d9dba05dcbf821b3a6184d71507570998d1b6dde"
+    },
+    {
+      "path": "plugins/ainvil/core/source-snapshot.mjs",
+      "bytes": 1130,
+      "sha256": "d8bcd50eb92fd41aea7f3060705074899ea18444cda65b7ff703d01656685f1e"
+    },
+    {
+      "path": "plugins/ainvil/core/specialist-router.mjs",
+      "bytes": 13906,
+      "sha256": "809b1402169ae4d9f30c8cbfc30b66df7f75529ca0b8ef2cdedc68cfa17ba7f6"
+    },
+    {
+      "path": "plugins/ainvil/core/strategy-search.mjs",
+      "bytes": 14347,
+      "sha256": "abefb243ff1451799661d32ce211eceb4f83f031668e355e4a60a6fc48929e1c"
+    },
+    {
+      "path": "plugins/ainvil/core/summaries.mjs",
+      "bytes": 7711,
+      "sha256": "a03970bec3395720e4c9f7627b17b4ab1715c02dbd7d2b5ed3e80c31ae204efe"
+    },
+    {
+      "path": "plugins/ainvil/core/sync-report.mjs",
+      "bytes": 3190,
+      "sha256": "7f2150f9133caeec1bf3d79b1de914b1d9463441482dfa4a40f5265b3a8d88e9"
+    },
+    {
+      "path": "plugins/ainvil/core/tool-calling-adapter.mjs",
+      "bytes": 1152,
+      "sha256": "fcbe847fe27180159c57ae1c38fe23b7c4c0afe5b82fe9ab3e2d122eaad0b41c"
+    },
+    {
+      "path": "plugins/ainvil/core/traceability-view.mjs",
+      "bytes": 8044,
+      "sha256": "e4fdc83ee028224b679a6881c4390f64a97bbc0403db3bbeaf3a953bd4003e44"
+    },
+    {
+      "path": "plugins/ainvil/core/ui-authoring-store.mjs",
+      "bytes": 2444,
+      "sha256": "55c6a1157cdb52862550384b3d1c608919bc3e5613c19fba4d0f2690f1a01161"
+    },
+    {
+      "path": "plugins/ainvil/core/ui-design-context.mjs",
+      "bytes": 1791,
+      "sha256": "aeff1d3bb462406d13c2d50028be766c82882b1c0f7c23da23edbcb2c662fb47"
+    },
+    {
+      "path": "plugins/ainvil/core/ui-design-system.mjs",
+      "bytes": 17524,
+      "sha256": "4c236c4f59f2a95cf4b6489f3079d8a09590852e66b32e9c28bfcb242fe444a7"
+    },
+    {
+      "path": "plugins/ainvil/core/ui-roundtrip.mjs",
+      "bytes": 12921,
+      "sha256": "9c35d3a7dc9031c8a99ef6e739564fd5cdbe6c1ffecf1d78afed23fce0420528"
+    },
+    {
+      "path": "plugins/ainvil/core/ui-sha256.mjs",
+      "bytes": 1963,
+      "sha256": "ca9e5f136232b79e0ae2037c6d8f448e1ec076f7ce50033bdf1554ee06cc9e31"
+    },
+    {
+      "path": "plugins/ainvil/core/ui-sync.mjs",
+      "bytes": 10341,
+      "sha256": "105bb885a227c9ae8856c2bada373e42e32de0e2385f329a74768c6ee5caa78f"
+    },
+    {
+      "path": "plugins/ainvil/core/ui-ux.mjs",
+      "bytes": 27696,
+      "sha256": "30498fdf9956c589a66e6bdfd25091ec756d746aaa06e409e0d6fffcfa3efd16"
+    },
+    {
+      "path": "plugins/ainvil/core/unity-compile-gate.mjs",
+      "bytes": 24534,
+      "sha256": "eaf935c5265e457a331bc46b3555c0f2c1db2c5f530dcd9c103e99868f5613f7"
+    },
+    {
+      "path": "plugins/ainvil/core/unity-environment.mjs",
+      "bytes": 5465,
+      "sha256": "4a66a50af9c8cfe7d448d1bbe33f745cc0195b1e43fafe6b3a483166053fe056"
+    },
+    {
+      "path": "plugins/ainvil/core/validation-campaign.mjs",
+      "bytes": 10732,
+      "sha256": "24c001e72760f0deafae5e48865196f571ca4af33518c599a850fb63cf0f4b79"
+    },
+    {
+      "path": "plugins/ainvil/core/validation-coverage.mjs",
+      "bytes": 7123,
+      "sha256": "d3c6d1f592314aa9c98aea7352bf820fa8c3dc693a0c561422cda6dfcb19904c"
+    },
+    {
+      "path": "plugins/ainvil/core/visual-review.mjs",
+      "bytes": 36374,
+      "sha256": "a9cf9e5c2009f812b282591291b4af460d7187c0e79673ba7d553f27759ade2f"
+    },
+    {
+      "path": "plugins/ainvil/core/workflow-approvals.mjs",
+      "bytes": 10790,
+      "sha256": "4c572d7e814f51285ef345b9834fbe99975003a2fd65dd2776d7fdb841be8fb6"
+    },
+    {
+      "path": "plugins/ainvil/core/workflow-executor.mjs",
+      "bytes": 15184,
+      "sha256": "f3cca5b23658723f47bbda42420306b910926ec3bdd31a73ce18f0807c552cdc"
+    },
+    {
+      "path": "plugins/ainvil/core/workflow-policy.mjs",
+      "bytes": 6482,
+      "sha256": "63fd14b31ba5df84dc69e388d68fbaccfa71a6307053870f8f113b85568f5291"
+    },
+    {
+      "path": "plugins/ainvil/core/workflow-report.mjs",
+      "bytes": 13639,
+      "sha256": "943e23c0c7ec8fe31b778a3216d90b55f86a86c3fd8dcc24aa291f21b6f69924"
+    },
+    {
+      "path": "plugins/ainvil/core/workflow-runtime.mjs",
+      "bytes": 13777,
+      "sha256": "553a123054a0b47fd580e95482b043cab75c457ba437c272f673b017048dbfaa"
+    },
+    {
+      "path": "plugins/ainvil/core/workflow-transitions.mjs",
+      "bytes": 12717,
+      "sha256": "18e4fb844240923a75ad563e979d5e964cdcda9ad75c9ffb83ee2d1ed14860c2"
+    },
+    {
+      "path": "plugins/ainvil/core/workspace-isolation.mjs",
+      "bytes": 16720,
+      "sha256": "3e0774320a666ba1602fc9c6d0d27b04c35b1e53172b1874d5776e26f4e5a0ad"
+    },
+    {
+      "path": "plugins/ainvil/core/workspace-manager.mjs",
+      "bytes": 24167,
+      "sha256": "65a4538271794b7cc171c27b775a0173e6734c43d948ef6508d520320b2da062"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Architectural_Principles.md",
+      "bytes": 4008,
+      "sha256": "3cd535e43f183ee671f4c2c2e792e07c23dac883a48e518de5e2fd2a0e84ddf9"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Benchmark.md",
+      "bytes": 5806,
+      "sha256": "2f238a83cfa58ea21b2d89cae08e07acbd272a6ccf53315690f73f6002be07f1"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Benchmark_Dataset_Structure.md",
+      "bytes": 2844,
+      "sha256": "a9cca5f633ceb7100107e7cfa1312e702c89cc9357fcd5ae54814c03ff34486a"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Benchmark_Workflow.md",
+      "bytes": 2447,
+      "sha256": "5d0e580822f63f69141d9316322710b7e60967b1ee3fd74027894d564f389242"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_CLI_Prototype.md",
+      "bytes": 5710,
+      "sha256": "820387c10514b6eb10eac51818ce7e6327c406fb54501b5246f5f486a2189807"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Core_RC_Quickstart.md",
+      "bytes": 6748,
+      "sha256": "f22ec59fc492ba149c0ffadb39ff48b187515f323c7e30382909ac11b9953aa0"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Desktop_App_MVP.md",
+      "bytes": 2702,
+      "sha256": "5de5194b3b46929403eda00ef9be165712061f8a039a9e946bd0596c05690116"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Director_Layer.md",
+      "bytes": 4063,
+      "sha256": "e8aa9ebe8bf023812c55a7b2cf675c34482644bafbc3fdb3491309f6a88966f1"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Dogfooding_Initiative.md",
+      "bytes": 9448,
+      "sha256": "fb5972ed8bd1dbc8da6baaa29f450e12a5ea3549aa401b779e82747b52425250"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Dynamic_UI_Creator.md",
+      "bytes": 10888,
+      "sha256": "9c2a7003f2691df9cff14cd91de49ba63c8fca0481095074c62a4b55cbc0bbc3"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Harness_Engineering.md",
+      "bytes": 4406,
+      "sha256": "5b35f5d755915f1cd13f15fc6625b5a2e8e50dca3a24dcf4c9a6902bf0fe7c49"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Harness_Technical_Design.md",
+      "bytes": 3776,
+      "sha256": "bfcf8433987fbf93ca4eaac2769567f6eca294fa56f7a17d437e20ad0dd5716e"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Manifesto.md",
+      "bytes": 5079,
+      "sha256": "0d6e372c42b71f59010a3b388a66f3a448aa9fe4fc8c4a0e943f0cbecc012475"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Maturity_Model.md",
+      "bytes": 5519,
+      "sha256": "45d178658aa37176fc1dee76f240b9daeea10175cfafbeb425b7ed5e09c90fa5"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Package_Boundaries.md",
+      "bytes": 6716,
+      "sha256": "8a95274c112846855f978f398ab437ed18adb8a965a9e3fb1dadb7dcbad28466"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Planning_Document.md",
+      "bytes": 21757,
+      "sha256": "cf981000da8ba2b3fd02c07e5979d4f00ea17d57af659ea52add3399cec828a4"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Platform_Architecture.md",
+      "bytes": 5741,
+      "sha256": "73ec202b5daef1da7cc2976abfb7c7aaddcb69bf44487b9a4beba49a98d112df"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Platform_Migration_Plan.md",
+      "bytes": 5471,
+      "sha256": "2795c5f0344029e9ca96de5ed43091dc965486795d90cf53034940ec0ec94ef3"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Playability_Validation_Technical_Plan.md",
+      "bytes": 14573,
+      "sha256": "d48f6ebbc92c99dfd9a59285f0a2a92a3da3db71ea3326dbaeb8c050a50217ec"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Product_Architecture.md",
+      "bytes": 14951,
+      "sha256": "f2eedb828b05bd9800fc09c36bf2414b992da06055a2b9f1a8d25beaa5c0b4e3"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Product_Governance.md",
+      "bytes": 3944,
+      "sha256": "d5ca88eac91f824fa2060c0c31c9e732eea56d77a462308dcc8153c5b57bd90f"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Production_Core_Product_Plan.md",
+      "bytes": 17571,
+      "sha256": "ccad64c6b8f90a5a8167c09b5306d469a0e2c6fbba6a210a41f5c2dc99e20a7d"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Production_Core_Technical_Spec.md",
+      "bytes": 16708,
+      "sha256": "6ab0f4fe0f1858942119698a829155dffcd0f47aed6c7743f602fc9c4ee417db"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Production_Intelligence.md",
+      "bytes": 4519,
+      "sha256": "7433709a3fadd459199e63c67e30df3190cbf7cd9204a6339003023ffa7211f4"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Production_State_Graph.md",
+      "bytes": 6805,
+      "sha256": "cafd639067ec6e29653bc581f380d995ac2d99a87e66aabdfa18678e80348fbb"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Production_State_Graph_Migration.md",
+      "bytes": 3755,
+      "sha256": "019007cdbbacbe1598e595a55c10126045f2280ea9e309fec9b021d7cf085759"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_RFC_Process.md",
+      "bytes": 4106,
+      "sha256": "8172bf7983147e767cc4ec9731c737978562bab3aa44bf1b7704cb3086365a3b"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Release_Level_Definitions.md",
+      "bytes": 1828,
+      "sha256": "2976dda7e9800940c2c5c98fa97f080f7b4121775fab35597799175a8a8f1721"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Review_Governance.md",
+      "bytes": 4220,
+      "sha256": "dea8e17aa13ac380ef0b1a11fffdbd4605e6aa143f17d1cac89c58aa301379d5"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Supplemental_Technical_Design.md",
+      "bytes": 1881,
+      "sha256": "33bd95ad7d3293d086c58df41383fa7eac1a815ba084032f06d3f519d002eca4"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Technical_Architecture.md",
+      "bytes": 6334,
+      "sha256": "787ee659237cb9af02883487986266364f024ee6e9a81a4680fc71a73ba2c998"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Technical_Design.md",
+      "bytes": 21826,
+      "sha256": "954de3ca981a9d220937d242e20af475fbef48b37b0dc0d11da7b1725073d653"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Workflow_Runtime_Platform_Plan.md",
+      "bytes": 5116,
+      "sha256": "11c3bab5fb29fdb4eafc71dc8248e6a6af55aeb0214c8ebc9fd4e69c07936cf6"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Workflow_Runtime_Report.md",
+      "bytes": 2263,
+      "sha256": "d72144fcccd3f0e1885b82c4b94bbb24d26dc4c525be13b705a226d37ab3d108"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Workflow_Transition_Approval_Model.md",
+      "bytes": 3046,
+      "sha256": "772b02431e0b4772fb6c18cbf6ae2b6f9d8f6a29560f301115a34ba0273be3a3"
+    },
+    {
+      "path": "plugins/ainvil/docs/AInvil_Workflow_Transition_Planner.md",
+      "bytes": 2381,
+      "sha256": "fefceaa2dd089f9fbc18e8fd2433474f467ccfb25bad46f6b62ac1aebbd78519"
+    },
+    {
+      "path": "plugins/ainvil/docs/Automation_Production_Pipeline.md",
+      "bytes": 18844,
+      "sha256": "d59d39b687f80c65d35b26321ca0585430b5ee866059e03242365b8d5cb6e838"
+    },
+    {
+      "path": "plugins/ainvil/docs/Content_Production_Pipeline.md",
+      "bytes": 6245,
+      "sha256": "57fb553631bbcc33e9c8db8ddccde4f4835b262ec40eca05e6dd3da331ba21b8"
+    },
+    {
+      "path": "plugins/ainvil/docs/Context_Reviews_Goal_Playtests.md",
+      "bytes": 5480,
+      "sha256": "f24e5aee43b200627a814c940183f8685fe28d8d90538d350424eb2338c96d05"
+    },
+    {
+      "path": "plugins/ainvil/docs/Design_Analysis_Validation_Campaign.md",
+      "bytes": 7912,
+      "sha256": "f51d7dec29210b832427e1e9e4dc610401de68714e0bef05100231bb26e242d7"
+    },
+    {
+      "path": "plugins/ainvil/docs/Game_Release_Engineering.md",
+      "bytes": 9892,
+      "sha256": "35627e011f79358e0d6136785310f2c319d38af59814894ffbabad2ffc65c12b"
+    },
+    {
+      "path": "plugins/ainvil/docs/Game_UIUX_Goals.ko.md",
+      "bytes": 8850,
+      "sha256": "aadea896be8081803fbf811c5c277c971bb7197cfa6504119954feca70a643ab"
+    },
+    {
+      "path": "plugins/ainvil/docs/Improvement_Loop.md",
+      "bytes": 6922,
+      "sha256": "10a47f08b18831f027056dfc5903733e649e8743d37e64abc2f17d1c3cbfdab6"
+    },
+    {
+      "path": "plugins/ainvil/docs/Independent_Production_Intelligence.md",
+      "bytes": 4923,
+      "sha256": "eb93a1da4ac2f63020be3bd5e50b1f43a1d3e0ddeb36719a7b21cd3e388d28de"
+    },
+    {
+      "path": "plugins/ainvil/docs/KPI_Collection_Strategy.md",
+      "bytes": 3160,
+      "sha256": "7a7756315cff92cc3782fed47b03f41c672a473074431f9e3114c2b7c360bae4"
+    },
+    {
+      "path": "plugins/ainvil/docs/KPI_Review_Process.md",
+      "bytes": 2926,
+      "sha256": "bd4eb726e2d826c4d80ba71104cd3c41ec4272cd51b57d59e777c59befd2302e"
+    },
+    {
+      "path": "plugins/ainvil/docs/Local_Retrieval_and_Workspaces.md",
+      "bytes": 6366,
+      "sha256": "7973fbde46af3c5ac9810293d2428c243ade17e2ca26a27b778d77793c3954ac"
+    },
+    {
+      "path": "plugins/ainvil/docs/Multi_LLM_Plugin_Strategy.md",
+      "bytes": 1925,
+      "sha256": "1d0724adeede26e1c54f9e990f51241c7a65a1895f8cc8b652e277c9743d41b0"
+    },
+    {
+      "path": "plugins/ainvil/docs/Ownership_Invocation_Receipts.md",
+      "bytes": 3399,
+      "sha256": "2b08ae8165e8cd01a651991d29048d5182c9a7deb7292b4ee9a0939ef43484de"
+    },
+    {
+      "path": "plugins/ainvil/docs/Playtest_Harness.md",
+      "bytes": 4232,
+      "sha256": "ea6363291825dd4dd6161de0cff98b676e38108533cd976d188081453be3ea69"
+    },
+    {
+      "path": "plugins/ainvil/docs/Playtest_Knowledge_Visual_Experiments.md",
+      "bytes": 8520,
+      "sha256": "2981b36255840566e762c95526f34c5eb5346d918d4c2eaee1067fbd5fdaf2dc"
+    },
+    {
+      "path": "plugins/ainvil/docs/Production_Core_Review_Criteria.md",
+      "bytes": 2984,
+      "sha256": "ee726d655abfeb7b35429f26ec3d0f8cb2f8157353023bc13331afb2e0b37ce2"
+    },
+    {
+      "path": "plugins/ainvil/docs/Production_Knowledge_Acquisition.md",
+      "bytes": 4544,
+      "sha256": "b50b0c10ec0b895db477674154bc6c11acee9e977fe542ae18c8d161fd4cc63e"
+    },
+    {
+      "path": "plugins/ainvil/docs/Production_QA_Contracts.md",
+      "bytes": 13592,
+      "sha256": "44d484a8b3fc9b07bff3a6deeef93593bd3a022ddc7f0b98787d1c472ee01896"
+    },
+    {
+      "path": "plugins/ainvil/docs/Prototype_Production_Architecture.md",
+      "bytes": 4366,
+      "sha256": "a2b8d562285fedd5e8a27b9cccc3d370efda662882ccfab2402648cd649e6713"
+    },
+    {
+      "path": "plugins/ainvil/docs/Semantic_Lifecycle_and_Production_Sync.md",
+      "bytes": 4458,
+      "sha256": "a575a49c1092c7096edfc61f2febf9cafeea7a6dca4df1a74525a15f60f6b764"
+    },
+    {
+      "path": "plugins/ainvil/docs/Specialist_Routing_Independent_Review.md",
+      "bytes": 8370,
+      "sha256": "e4eb4c3be2e6841287145dee30f84793a776ac040d061c3c378c63b435e26821"
+    },
+    {
+      "path": "plugins/ainvil/docs/Studio_KPI_Framework.md",
+      "bytes": 6937,
+      "sha256": "39e8a1a4bc2c59a68bf51618eb50365d6f06185921c0c582ffcff958384930a0"
+    },
+    {
+      "path": "plugins/ainvil/docs/Studio_Playbook.md",
+      "bytes": 5565,
+      "sha256": "65988a9c01625afc7ddb768ad1c0e72c205d46966e3ed555bdb872c720c19328"
+    },
+    {
+      "path": "plugins/ainvil/docs/Studio_Playbook_Integration_Guide.md",
+      "bytes": 2856,
+      "sha256": "0f654c911812aed9e46fbfe69b55cfc57502c63a3f89a3622c74bc8f5e66bb50"
+    },
+    {
+      "path": "plugins/ainvil/docs/Studio_Playbook_Validation_Checklist.md",
+      "bytes": 2645,
+      "sha256": "1a109ccfe0018d3c072ac81e25e3f495711c5e0e9c40a08603919f09ca8aee9c"
+    },
+    {
+      "path": "plugins/ainvil/docs/Unity_API_Coverage_Planning.md",
+      "bytes": 10487,
+      "sha256": "174954a9808336e46ca8c816729c0d258a9a37ee13aecaac31b35d3d118e91bc"
+    },
+    {
+      "path": "plugins/ainvil/docs/Unity_API_Coverage_Technical_Design.md",
+      "bytes": 14151,
+      "sha256": "0b0b822fc155e8a2e5fdf6fdfaf04827b3266e1a3bd1d90d18c51daec050be69"
+    },
+    {
+      "path": "plugins/ainvil/docs/Unity_Bridge_Validation_Probe_RPC_Technical_Spec.md",
+      "bytes": 20260,
+      "sha256": "c340565a1945fe8f1ac7c7a869269ab96423d7e03efe13edd2d5d62d5f35e155"
+    },
+    {
+      "path": "plugins/ainvil/docs/Validation_Coverage.md",
+      "bytes": 2600,
+      "sha256": "9315fb606ef627906b7481ed05cf934841720f329b94d1dcca3b32925903104d"
+    },
+    {
+      "path": "plugins/ainvil/docs/Workflow_Rigor_and_Handoffs.md",
+      "bytes": 3650,
+      "sha256": "423247f3206c58167e6a47294584ea8df5cac3707f023d5d7998306d67b950eb"
+    },
+    {
+      "path": "plugins/ainvil/docs/ko/AInvil_기술_기획서.md",
+      "bytes": 17924,
+      "sha256": "715a5fb28e0409387ed54b257dad6bf3078f48af07740fbd7d6ef6c9770e3e8c"
+    },
+    {
+      "path": "plugins/ainvil/docs/ko/AInvil_제품_출시_기획서.md",
+      "bytes": 21182,
+      "sha256": "591243f6f31b914ec814cfa505bfcd2edbe8411cd1db8a264c825efa5f0e48a8"
+    },
+    {
+      "path": "plugins/ainvil/docs/ko/README.md",
+      "bytes": 440,
+      "sha256": "d84989a4c0393e2285a26af6882bdde30ee31a7753427074c51ff302407d435f"
+    },
+    {
+      "path": "plugins/ainvil/docs/production-core/PC1_Evidence_Baseline_Technical_Spec.md",
+      "bytes": 5384,
+      "sha256": "5042d806f75fed8e98d63f060fad442fa4b6daa7ee070dd40ee9af491f97441b"
+    },
+    {
+      "path": "plugins/ainvil/docs/production-core/PC2_Runtime_Execution_Records_Technical_Spec.md",
+      "bytes": 7009,
+      "sha256": "44cab15482e7d8d61205b1af9b191fb7d4c5cefb52e362a7bee1278b30ae5fad"
+    },
+    {
+      "path": "plugins/ainvil/docs/production-core/PC3_Live_Unity_Proof_Technical_Spec.md",
+      "bytes": 7805,
+      "sha256": "3bdabf3aabab54ef2c33520688ef27d16368f328f32d961426da1e07026698f3"
+    },
+    {
+      "path": "plugins/ainvil/docs/production-core/PC4_Sync_And_Resume_Technical_Spec.md",
+      "bytes": 6882,
+      "sha256": "57397367cca8cc6c031c4611dc848f70b91090dfdfdaba4fa0fa8e7a0e6e2842"
+    },
+    {
+      "path": "plugins/ainvil/docs/production-core/PC5_Production_Core_Gate_Technical_Spec.md",
+      "bytes": 6637,
+      "sha256": "bea40508fc0a30db71f37de20486d08585c2de4eb25e762d3b930bf28a5d5a29"
+    },
+    {
+      "path": "plugins/ainvil/docs/skill-contracts/authority.md",
+      "bytes": 7733,
+      "sha256": "b3e0204cc10311d8b0f44f3955cb32f3462202b703de80776bb672e6ffbd7c65"
+    },
+    {
+      "path": "plugins/ainvil/docs/skill-contracts/campaign.md",
+      "bytes": 819,
+      "sha256": "1f83f435b3806edc11fc43823c26756230c28e9c1cb70ebd87c85316d2ae77d9"
+    },
+    {
+      "path": "plugins/ainvil/mcp-server/platform-server.mjs",
+      "bytes": 13502,
+      "sha256": "bc0c5f84c597e4e6d5d1003f032d758760727a5d3c795c08dde687565b3f45a6"
+    },
+    {
+      "path": "plugins/ainvil/mcp-server/server.mjs",
+      "bytes": 37315,
+      "sha256": "ed2e8de36e1d1af940256e17ea17cd95e69b0af9c143f2511dd3f0127d9979b1"
+    },
+    {
+      "path": "plugins/ainvil/schemas/agent_run_log.schema.json",
+      "bytes": 1295,
+      "sha256": "e98f6c649a207fb8b517c1cbb88047edfcf35ef4158cb6746ebd5f3922b4c496"
+    },
+    {
+      "path": "plugins/ainvil/schemas/benchmark_case.schema.json",
+      "bytes": 1804,
+      "sha256": "36f8bd98b55a3c66e5f1598bd9d88bf9a78f1b209cdc89f64275987da36ee216"
+    },
+    {
+      "path": "plugins/ainvil/schemas/code_asset_index.schema.json",
+      "bytes": 1302,
+      "sha256": "bbe16df31f98089fe71d40c70848ddc093d1f8c508e7bfbe64444b8987a01219"
+    },
+    {
+      "path": "plugins/ainvil/schemas/content_plan.schema.json",
+      "bytes": 2182,
+      "sha256": "2308fd76add9b834d4505fd68fcb750a04af84d8d3000a942ee91ed73069810d"
+    },
+    {
+      "path": "plugins/ainvil/schemas/content_spec.schema.json",
+      "bytes": 4716,
+      "sha256": "9e43f3784ab8f1220bfd8a507e32a571253637d7892ba3e5ed4f4e1705ea8ee8"
+    },
+    {
+      "path": "plugins/ainvil/schemas/context_plan_request.schema.json",
+      "bytes": 1486,
+      "sha256": "241035a0f3a893f891ad594681bcb2daad416dbd93d07acee2e2ca5b1491ab62"
+    },
+    {
+      "path": "plugins/ainvil/schemas/design_analysis.schema.json",
+      "bytes": 2818,
+      "sha256": "c5c02590aa59216bc4596033a365d556dc2d0e3245251027cfe2efe300b9a4fa"
+    },
+    {
+      "path": "plugins/ainvil/schemas/evaluation_protocol.schema.json",
+      "bytes": 1494,
+      "sha256": "fdb30146a78e5bbde4f52f736e9917a97078e86ca695b551cf85f04882298c23"
+    },
+    {
+      "path": "plugins/ainvil/schemas/execution_envelope.schema.json",
+      "bytes": 1285,
+      "sha256": "b94810431e2935721e6fbdf2eefb6f3d148026f276143b9c6df55f69ec9f9078"
+    },
+    {
+      "path": "plugins/ainvil/schemas/experiment_result.schema.json",
+      "bytes": 2309,
+      "sha256": "7594fe8c69a204595241547ba87cf2d86c36ce89022c5c28f59b36d3082cb4bd"
+    },
+    {
+      "path": "plugins/ainvil/schemas/goal_playtest_spec.schema.json",
+      "bytes": 3853,
+      "sha256": "089beadbad836df9bc3836e68e7167fd7c9b1a0916a4d2298600dac1144165c5"
+    },
+    {
+      "path": "plugins/ainvil/schemas/harness_scenario.schema.json",
+      "bytes": 4172,
+      "sha256": "05fd23af3a239a83cec0e69e9f6ff93ebaf5a3af506b0f586032ff6326f7052e"
+    },
+    {
+      "path": "plugins/ainvil/schemas/improvement_case.schema.json",
+      "bytes": 3222,
+      "sha256": "4feb68c923885f450e7a30369a9705455a00ac80ff2a6132fb7e9167504d42a7"
+    },
+    {
+      "path": "plugins/ainvil/schemas/independent_review_request.schema.json",
+      "bytes": 2044,
+      "sha256": "2994c7ac0491192587a96e26499690149d65b391dc7e2744ab0fefadad2fa083"
+    },
+    {
+      "path": "plugins/ainvil/schemas/independent_review_submission.schema.json",
+      "bytes": 1612,
+      "sha256": "cdf1b5eaa473624060cfa73b928fbd2e6cb82aadcf1b9beaef80d67dc592f688"
+    },
+    {
+      "path": "plugins/ainvil/schemas/input_validation_result.schema.json",
+      "bytes": 1147,
+      "sha256": "8310e552ec26ff7a86fdd9865e9471d039988b2fd10bf03c489ef69254f3611a"
+    },
+    {
+      "path": "plugins/ainvil/schemas/integrated_execution.schema.json",
+      "bytes": 1826,
+      "sha256": "02816c09486664485d9e5a18877336d49cc76dd4f16a510f8908eefd89db68de"
+    },
+    {
+      "path": "plugins/ainvil/schemas/level_graph.schema.json",
+      "bytes": 1020,
+      "sha256": "662fdcdd9d8ae0e1743d25e118db45fa9f8b3917b0907f84f557263c2fd3564c"
+    },
+    {
+      "path": "plugins/ainvil/schemas/onboarding_doctor_report.schema.json",
+      "bytes": 2029,
+      "sha256": "4704b4e9e71563677100ebf132353b311625fee4d8dce5e81d78db29610b1a17"
+    },
+    {
+      "path": "plugins/ainvil/schemas/playtest_knowledge.schema.json",
+      "bytes": 1427,
+      "sha256": "10ce28ba411bba690dfca545278474a65697ac6147cdcc9c0d1d01cbd6b6b0c6"
+    },
+    {
+      "path": "plugins/ainvil/schemas/playtest_spec.schema.json",
+      "bytes": 3433,
+      "sha256": "1cbfd40370d8e7e8bf85c29542315b39106bae0c536903af57dbfb9c4b8902c9"
+    },
+    {
+      "path": "plugins/ainvil/schemas/production_handoff.schema.json",
+      "bytes": 1740,
+      "sha256": "28d7d83b44b6942b2b401dce91aad229df4a0e8c2fa885c76d19304aec1daac8"
+    },
+    {
+      "path": "plugins/ainvil/schemas/production_intelligence_report.schema.json",
+      "bytes": 4520,
+      "sha256": "06d0648005a27094ecdbfbed586131fca25b7dc98fd386e97fe09cc146b3ec0b"
+    },
+    {
+      "path": "plugins/ainvil/schemas/production_pipeline.schema.json",
+      "bytes": 2057,
+      "sha256": "f432e18641e6bd86f8a21b00ca47f179e70729daf1b1270e315606c7b3b49656"
+    },
+    {
+      "path": "plugins/ainvil/schemas/production_qa_request.schema.json",
+      "bytes": 25374,
+      "sha256": "0ef26c6c9773681a726b78c1076d383ac42ea132f8af8685f31a0de4eb6e7ca5"
+    },
+    {
+      "path": "plugins/ainvil/schemas/production_qa_result.schema.json",
+      "bytes": 4137,
+      "sha256": "f6fe32dd75303f2b37dc9718f9b7cf4edfbc7d53ad428e4a5fa0ea12bf50ed4f"
+    },
+    {
+      "path": "plugins/ainvil/schemas/production_state_graph.schema.json",
+      "bytes": 6225,
+      "sha256": "e826cf90b309bdfba8d58bb1d7395fc81e08ea91e9bf2061d2960a205679932e"
+    },
+    {
+      "path": "plugins/ainvil/schemas/production_sync_report.schema.json",
+      "bytes": 1587,
+      "sha256": "6371dc8dc058a66790216290523c2443d07405efa5767865a6920b7faddc7847"
+    },
+    {
+      "path": "plugins/ainvil/schemas/project_dashboard.schema.json",
+      "bytes": 1951,
+      "sha256": "2c96978ec1c096431b23d60123963287a93ced321c1841143f84587bcbf7f510"
+    },
+    {
+      "path": "plugins/ainvil/schemas/project_state.schema.json",
+      "bytes": 3880,
+      "sha256": "1ad83ed4680fa23694f5f1403d778679ccd58ffd0e6d29c35cde7a75aae90b26"
+    },
+    {
+      "path": "plugins/ainvil/schemas/required_scenario_manifest.schema.json",
+      "bytes": 2495,
+      "sha256": "e3696c4aa378c416382a7a955916a963592e48640d8f292b65c8ea0649a5bbb8"
+    },
+    {
+      "path": "plugins/ainvil/schemas/review_record.schema.json",
+      "bytes": 3069,
+      "sha256": "6451cda1401ab85a9a327aca7796688d3a11ab715f852a520a6142b6f2d021f0"
+    },
+    {
+      "path": "plugins/ainvil/schemas/semantic_lifecycle.schema.json",
+      "bytes": 2765,
+      "sha256": "0054a3d402908f6f2d621bfd8b35f402338de63b187789c68f477805649d7dbe"
+    },
+    {
+      "path": "plugins/ainvil/schemas/semantic_metadata.schema.json",
+      "bytes": 1584,
+      "sha256": "5331cd5da386c797bc526bc927af34d48b741c6e2f030f235e898ccea0474ac4"
+    },
+    {
+      "path": "plugins/ainvil/schemas/specialist_result.schema.json",
+      "bytes": 1244,
+      "sha256": "88f887897ee6f39a99a9c0399d15b11fa177ad73e9b7bd92d30fce2389263b1c"
+    },
+    {
+      "path": "plugins/ainvil/schemas/specialist_review_record.schema.json",
+      "bytes": 1744,
+      "sha256": "78525adf5e070064cc1813e9ee4df4a0fb2f99a468f5a7c7f67b93d8a49c9f06"
+    },
+    {
+      "path": "plugins/ainvil/schemas/specialist_route_request.schema.json",
+      "bytes": 1794,
+      "sha256": "cc442644e60942f628453ad6a44ae534562f8754557ff73b305e6e99cdee38c6"
+    },
+    {
+      "path": "plugins/ainvil/schemas/sync_report.schema.json",
+      "bytes": 1212,
+      "sha256": "594cb4ffa36754b57650567cf4d59294a0e7286ea75f95af066379edc1941ac1"
+    },
+    {
+      "path": "plugins/ainvil/schemas/task_graph.schema.json",
+      "bytes": 2838,
+      "sha256": "c29358c483c3e84a4bab0632932acb308cba0c8cb6b1ce7115879e513896c667"
+    },
+    {
+      "path": "plugins/ainvil/schemas/traceability_matrix.schema.json",
+      "bytes": 2106,
+      "sha256": "046c1f7a5a102f6a31eaad36455ea3399b7701573cb91aab3fda7535feb36a4a"
+    },
+    {
+      "path": "plugins/ainvil/schemas/traceability_view.schema.json",
+      "bytes": 786,
+      "sha256": "792afebd4e039ca682c02e1fd8ff8347bdf8185618e0c4fea30702e62f73a55e"
+    },
+    {
+      "path": "plugins/ainvil/schemas/ui_design_profile.schema.json",
+      "bytes": 1761,
+      "sha256": "c695cd1e175b0e4ef6a6c90982313137e60f1d04e8b6f382db061d8569aca9e4"
+    },
+    {
+      "path": "plugins/ainvil/schemas/ui_design_sidecar.schema.json",
+      "bytes": 3061,
+      "sha256": "1107a6699f04878c2681068b86c8662e4e0920097fe01c2a515ea47447998d37"
+    },
+    {
+      "path": "plugins/ainvil/schemas/ui_design_system.schema.json",
+      "bytes": 3980,
+      "sha256": "1f0ec5e6e4c0af1b75d7869fe317345bae548843c9d84dbb6121753866fb9ae7"
+    },
+    {
+      "path": "plugins/ainvil/schemas/ui_layout.schema.json",
+      "bytes": 6399,
+      "sha256": "b095a9d4746f44eee89c4a8796fd07643555d86845a3c16bb48d7f7fb566af99"
+    },
+    {
+      "path": "plugins/ainvil/schemas/ui_observation.schema.json",
+      "bytes": 4443,
+      "sha256": "c56b2aa0dfd7f145bff5b724728fcd8a8f7ccbe95eb61f7bc0d259a80fb43b26"
+    },
+    {
+      "path": "plugins/ainvil/schemas/ui_patch.schema.json",
+      "bytes": 1280,
+      "sha256": "b7d0883ec1ad7313459312e91e468db83a6c3a57720845698db3a7f42c4f3e79"
+    },
+    {
+      "path": "plugins/ainvil/schemas/ui_ux_sidecar.schema.json",
+      "bytes": 2096,
+      "sha256": "a6521197858cb43aa58cb1c19a2939e7cdc3773946bb05181d340fc5b4ed02cb"
+    },
+    {
+      "path": "plugins/ainvil/schemas/unity_bridge_status.schema.json",
+      "bytes": 861,
+      "sha256": "622d9a7423a348a8003d76ea95efc6a0cfcc3314b884ab7bde7ac6f499bf6c85"
+    },
+    {
+      "path": "plugins/ainvil/schemas/unity_change_set.schema.json",
+      "bytes": 1669,
+      "sha256": "3c963fc7259065d8bced272e370c990cabe38641840150aa47ffdd9eb9af20f9"
+    },
+    {
+      "path": "plugins/ainvil/schemas/validation_coverage.schema.json",
+      "bytes": 1231,
+      "sha256": "d6ef3c48d8af20bdaf6ea6295ece2e78b2e505165f106d0626f3af4e19ed9556"
+    },
+    {
+      "path": "plugins/ainvil/schemas/validation_design.schema.json",
+      "bytes": 2508,
+      "sha256": "a46b16a010bc792cbffa47d191070ca02ab681ea0fadf29ae8303cb63d08217b"
+    },
+    {
+      "path": "plugins/ainvil/schemas/validation_evidence.schema.json",
+      "bytes": 7406,
+      "sha256": "4efe8a963945e9531dfe1096655791ebad2b79e57dd54534afff80769019455b"
+    },
+    {
+      "path": "plugins/ainvil/schemas/visual_observation.schema.json",
+      "bytes": 821,
+      "sha256": "4245ed7abb7412c15ffe91a258893afe528c001414d498ba189186f637a82a85"
+    },
+    {
+      "path": "plugins/ainvil/schemas/workflow_execution_record.schema.json",
+      "bytes": 2136,
+      "sha256": "3708827d21e32ace1f999bf9e4aa090f949873df1185b6b7a17be97cddffbfe8"
+    },
+    {
+      "path": "plugins/ainvil/schemas/workflow_policy.schema.json",
+      "bytes": 580,
+      "sha256": "64f2343eda4d693e691a36e6fdffd50c866c4b9fd9104514335953bddf585ab6"
+    },
+    {
+      "path": "plugins/ainvil/schemas/workflow_runtime_report.schema.json",
+      "bytes": 7955,
+      "sha256": "1f14f00b395925abbca3883148d59c4f35d955c3389e9dcd7d798e6b23b8d4d7"
+    },
+    {
+      "path": "plugins/ainvil/schemas/workflow_transition_approval.schema.json",
+      "bytes": 4942,
+      "sha256": "574e501ff0e5de226cd01898b3193c3d61263ea93fa8551360de5aa6aa2f766b"
+    },
+    {
+      "path": "plugins/ainvil/schemas/workflow_transition_plan.schema.json",
+      "bytes": 4057,
+      "sha256": "101b3250947f2b12bb164a8306825b3c4741a0fb543c99678abd2e43e12e6758"
+    },
+    {
+      "path": "plugins/ainvil/schemas/workspace_manifest.schema.json",
+      "bytes": 1203,
+      "sha256": "0b122accde05774e735710f298c9036347c9d289ebf7794ac60020ed6590d215"
+    },
+    {
+      "path": "plugins/ainvil/scripts/build-ui-creator-contracts.mjs",
+      "bytes": 1321,
+      "sha256": "09dd1f7429833fc4582af969eba77bf6c8354124b3cef554da1d52a80f6128dc"
+    },
+    {
+      "path": "plugins/ainvil/scripts/evaluate-development-workflow.mjs",
+      "bytes": 4984,
+      "sha256": "2bdc70df325535c93b7f13e81fc6a946f87ed3caa0f2aba1224d4b3cd38a7b99"
+    },
+    {
+      "path": "plugins/ainvil/scripts/evaluate-production-core-review.mjs",
+      "bytes": 959,
+      "sha256": "058183d02c794897726574af530c572852ae431190bdfadaff1aead4512f3d5f"
+    },
+    {
+      "path": "plugins/ainvil/scripts/execute-workflow-transition.mjs",
+      "bytes": 829,
+      "sha256": "130564b6a17ed536b0c388b05e09888128faea9534fe189033b3dd6f08ac8ee3"
+    },
+    {
+      "path": "plugins/ainvil/scripts/export-qa-raster.py",
+      "bytes": 909,
+      "sha256": "29a298c9b2d0a1c6c556216df1f5e7384ad5caf55997904ff852c5f455e688d2"
+    },
+    {
+      "path": "plugins/ainvil/scripts/freeze-ainvil-version.mjs",
+      "bytes": 902,
+      "sha256": "6f220366fb6a7a2a85f345ccda203a636719e75f7bb1a737aee8bcb4a7417097"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-benchmark-report.mjs",
+      "bytes": 995,
+      "sha256": "6210bec959aaf1553c056a06a1340cd7e767ec7186f843e6e5832c80f12a087d"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-kpi-dashboard.mjs",
+      "bytes": 2376,
+      "sha256": "d917ddfcb2388fe177032949ad98e65cd234d6f839d9a6148343df49519a0036"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-production-core-gate-artifacts.mjs",
+      "bytes": 4791,
+      "sha256": "436594e2030548a0a60de387bd9f3b0388a20a35d14830f85e51a1a0983590f1"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-production-intelligence-report.mjs",
+      "bytes": 15194,
+      "sha256": "ca46ed6ac2b6aa1a0152f4d12b388459041c6c2802ea4dcd9dfd9be25bf9f0e4"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-productization-status-report.mjs",
+      "bytes": 419,
+      "sha256": "abb17d3ec31e89708af20d49451d657abe45d20f73f06855f8edc309c6860571"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-project-dashboard.mjs",
+      "bytes": 715,
+      "sha256": "dffb8f127e45225270c05bd63f006a21717c680028033e7013e3565e49ab05ea"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-rc-baseline.mjs",
+      "bytes": 462,
+      "sha256": "a8d2229e76d236768079c921cf301c71f98dcb9216fdc9568a8121a161e89cfc"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-release-readiness-report.mjs",
+      "bytes": 309,
+      "sha256": "f152ece39a5635c313174a3b6904524f87ac2a3985067d6d5b07f7955f76de07"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-sync-report.mjs",
+      "bytes": 679,
+      "sha256": "e241076ea2a69391bd8b2cf0d80594c7563593f3f42c5c944f0c988df95243b7"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-traceability-view.mjs",
+      "bytes": 705,
+      "sha256": "d8c1b19e5f479b5c4954d9cbd8e4d18923f6b0b25b1b2342af1ebda732f7f494"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-workflow-runtime-report.mjs",
+      "bytes": 720,
+      "sha256": "0eac60def59e5920c54f5918fb7ab3b5d605e9b63e0ddd48640e03125a83bc27"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-workflow-transition-approval.mjs",
+      "bytes": 755,
+      "sha256": "55794340da270b57130067ae82ea8ea00d8c3d28547a93039944cf1984b2f00b"
+    },
+    {
+      "path": "plugins/ainvil/scripts/generate-workflow-transition-plan.mjs",
+      "bytes": 717,
+      "sha256": "4311b9fcf3d2e86819bcd8de6e676545a7ff6a4dd9594a5f1b8f8fa8823df14b"
+    },
+    {
+      "path": "plugins/ainvil/scripts/initialize-production-graph.mjs",
+      "bytes": 440,
+      "sha256": "542a1845228a6d3d7d9618e8721588b7bc04c75aacd89769ed203a34f1e858bb"
+    },
+    {
+      "path": "plugins/ainvil/scripts/measure-content-roi.py",
+      "bytes": 3258,
+      "sha256": "82ac1757cd1a3544c1c3056c7bd005b4739ea1cb73b7c99b0610ccafd79de751"
+    },
+    {
+      "path": "plugins/ainvil/scripts/prepare-sprite-raster.py",
+      "bytes": 5449,
+      "sha256": "9e681418eb260931e5c9eceb38755236f22feedfa3d5284835700576c53e6c5b"
+    },
+    {
+      "path": "plugins/ainvil/scripts/run-ainvil-live-harness.mjs",
+      "bytes": 143515,
+      "sha256": "33d93f174b5605c3507c44407e4008beba171a40432811ea0f1c435053d759d1"
+    },
+    {
+      "path": "plugins/ainvil/scripts/run-production-qa.mjs",
+      "bytes": 1244,
+      "sha256": "31afea8d0495fe7b53c8d03cbf496a5ac9df580427e030001cc83febe67506a7"
+    },
+    {
+      "path": "plugins/ainvil/scripts/run-workflow-runtime.mjs",
+      "bytes": 434,
+      "sha256": "658419d70dbdb4808b44c410418d98a712cef6b5c213209dc0e28a73a8bb9c87"
+    },
+    {
+      "path": "plugins/ainvil/scripts/serve-ui-creator.mjs",
+      "bytes": 3806,
+      "sha256": "4dceb16044529b2b0b57cb449a95260b6a1623f563d15a4cb59584b1551e238a"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-ainvil-cli.mjs",
+      "bytes": 1759,
+      "sha256": "c1c2f63c25ac5e8b2cef544696cf884491e88d8a022397e2cba493f47e787fe4"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-benchmark-datasets.mjs",
+      "bytes": 4439,
+      "sha256": "f2ebdc8438dfde7b846255f63526ff18ebbcff6e33b0933c31db37830657e3c1"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-benchmark-report.mjs",
+      "bytes": 4495,
+      "sha256": "0fcc8cc1ed1906aacf64523529d3add17a54ba6e8f936e9bd531b9222ccd8f26"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-json-artifact.mjs",
+      "bytes": 1179,
+      "sha256": "2d271eb8137fe70e8867119373d12b609f88776deb13de16c23584bfde7746cb"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-mcp-server.mjs",
+      "bytes": 4180,
+      "sha256": "9a9afc7f5da12b0e80027733be4316076732883349f827c8581367604c59d8f4"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-onboarding-doctor.mjs",
+      "bytes": 2436,
+      "sha256": "7c554093ae1804ba7712dc44e564acf69cbb002f2170bc30a093f55e7d8c5995"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-production-core-gate.mjs",
+      "bytes": 3667,
+      "sha256": "eb585178b1f0fcc1a8599a20ce29c570324f7ad65dd1b1c4dc36d8f9642206c7"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-production-intelligence-report.mjs",
+      "bytes": 4866,
+      "sha256": "6b3ba9a821b26beb905c679715f0c7e8f66b45b98864bcc6590b2f2deea64149"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-production-state-graph.mjs",
+      "bytes": 7744,
+      "sha256": "5628f55353081fccb41066a3541c81dbf3ae8c3ac1d083140451f68d65888839"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-project-dashboard.mjs",
+      "bytes": 1057,
+      "sha256": "80d36254f4e58b9898a082164b3ece76a92cb530b0aa88200b4493364ede58bd"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-release-readiness-report.mjs",
+      "bytes": 1527,
+      "sha256": "f002f90e67789095511f212bc30f4a80a8e5c0483031dcca13e0e8c6da766a08"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-review-records.mjs",
+      "bytes": 5566,
+      "sha256": "49ab19a78b3e0913e4d23d30a93d270604b7480a012736af4a1272a4d8943090"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-sync-report.mjs",
+      "bytes": 1022,
+      "sha256": "e578d29c73da339709c814ca32d00d93a093a7b05d2224ada6e43afce0bb36f0"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-traceability-view.mjs",
+      "bytes": 1287,
+      "sha256": "7a8207f8ea71f4809f8baca216241f8d5cd16e90a96a467ce689e010c517b01d"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-ui-layout.mjs",
+      "bytes": 4542,
+      "sha256": "6348f6536b7aa8495cef494f55d71d73d93c7740a4a437c99b0b164e61b97c47"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-validation-design.mjs",
+      "bytes": 4808,
+      "sha256": "f3d090b985e568eb5f70a7ab86159ffaa10a23062a803a0389b4db66321c8184"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-validation-evidence.mjs",
+      "bytes": 4029,
+      "sha256": "edf36583c94a98eace44466a7acaa6eff1109948bf00a25e658c8886bed4262b"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-workflow-execution-records.mjs",
+      "bytes": 3598,
+      "sha256": "9294973501bf89aac43bed1d1b1e741e8fd95f7c4877656d73c09a88bbc6a86f"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-workflow-runtime-report.mjs",
+      "bytes": 5516,
+      "sha256": "03011750135a2b884f5993d6ff1cba3fb8aba2ee2b658b4c9bed8fb142b2238d"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-workflow-transition-approval.mjs",
+      "bytes": 3836,
+      "sha256": "12cc440dd50294688c6231bddff3bedb7a31c8bfd2fe756a60031675d7da61a4"
+    },
+    {
+      "path": "plugins/ainvil/scripts/validate-workflow-transition-plan.mjs",
+      "bytes": 6077,
+      "sha256": "a6783a6ef2f7f8c2b2988619072819ff18dde22e5b77a83298b2141587e3847d"
+    },
+    {
+      "path": "plugins/ainvil/scripts/verify-fresh-workspace.mjs",
+      "bytes": 19799,
+      "sha256": "8f7a4443fa75d5b0426b4b1fd90c81b2ebe225c272104a78e176fbe59ca09790"
+    },
+    {
+      "path": "plugins/ainvil/skills/deterministic-content-qa/SKILL.md",
+      "bytes": 1794,
+      "sha256": "086ba3411663b3247f6396e9a406e3a65529d1209edd3f15391b785e73407d8a"
+    },
+    {
+      "path": "plugins/ainvil/skills/face-asset-qa/SKILL.md",
+      "bytes": 1375,
+      "sha256": "b9623c3f171081e0ff2c80f888b47e3423d080bc6d9b4643691b20eb8fa1b5ec"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/SKILL.md",
+      "bytes": 5045,
+      "sha256": "2d33e180cdcb389891c068a4b2444757a88b1207e244dc7d9efbeb2fb33de955"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/balance.md",
+      "bytes": 1604,
+      "sha256": "cc5624bd138167e793996af82dd81b8d4ab24c5294565671192e583785483f54"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/critique.md",
+      "bytes": 2581,
+      "sha256": "ce5b0c62cead750d4511064b639ae6e903f4996a226870dd7e849af966b228e3"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/delivery.md",
+      "bytes": 1435,
+      "sha256": "6378db0f6728e49b4a461ec94d93afa134a26898f391ab785f0227509bdd26a1"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/documents.md",
+      "bytes": 1705,
+      "sha256": "fe724fa6dde5454ba7127b6bd893249cb0392691c39b9ea9919d8cbad7b02f96"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/live.md",
+      "bytes": 469,
+      "sha256": "cd99d352ef137630f0270e0081b4f50316c20724a8f350ef62ad148ea7285a18"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/operations.md",
+      "bytes": 1926,
+      "sha256": "3a8e928f4ab64ff08cd3b3fcba6947415b159687e2a38c1a9a61713efc453caa"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/requirements.md",
+      "bytes": 4098,
+      "sha256": "56e7ca21ab8f3764cd1125b053cfa5a4b808cd246c9c0fda6a06d2ee9031ca24"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/research.md",
+      "bytes": 507,
+      "sha256": "3eeb4ad4175c06160e836f66f4fc17fb57216e2686fa1738d5f738bf83374e12"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/state.md",
+      "bytes": 2682,
+      "sha256": "07237e6a14514afbc76e563e1f823bee3b6d5903e784f9ed3310daaae55ca9cd"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/strategy-witness.md",
+      "bytes": 6220,
+      "sha256": "b05e4f05c82e23d744bdcf89e3d6559c32fa4ccfb68a5105d52906a9e6550bc0"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/technical.md",
+      "bytes": 4110,
+      "sha256": "c688f9eba6418e23bf15482fcb1f7934cd655ac581eed4d8f50122fa36c33356"
+    },
+    {
+      "path": "plugins/ainvil/skills/gdd-agent/references/ui.md",
+      "bytes": 2109,
+      "sha256": "28ebb74683fb34d2a9ebbe8422398ecf21e2aafdd5360ad6e10c84047a9a5dde"
+    },
+    {
+      "path": "plugins/ainvil/skills/input-agent/SKILL.md",
+      "bytes": 20161,
+      "sha256": "dd5b6743fd4c9cd9bc726964f9b4741b7168195172f3dbe61dbfc7b1c5ad8a75"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/SKILL.md",
+      "bytes": 5048,
+      "sha256": "e67446ed9c04b2b32b447406596909a49132912060857604c5162a53bc71dd37"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/delivery.md",
+      "bytes": 2303,
+      "sha256": "8a183fe69041f3b94221889599bac4ba47c4097baa2b3b1758aab470e439425a"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/design.md",
+      "bytes": 945,
+      "sha256": "56806a4b5c3f18fb5ce1aab041c9b00434fe261c87d196a6c2f023b56c998884"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/director.md",
+      "bytes": 4575,
+      "sha256": "d1b03ffc022874e25bd2301642f98b3b43575915720e9020b0f70f2dabdcb45f"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/handoff.md",
+      "bytes": 3403,
+      "sha256": "14e80ae5d29bc37c97c23aa666a15a6411a6004c59bc3057265bbf548ebf6024"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/operations.md",
+      "bytes": 2435,
+      "sha256": "0582838521f8c7881fcefd321b82dbbf780c8b6f58916146a3e582614043f07a"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/pipeline.md",
+      "bytes": 2723,
+      "sha256": "81a506d202bc4752c9626a3ca6524c0fe927e4ef7a5a46da132fd9e39a658a0d"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/production.md",
+      "bytes": 6160,
+      "sha256": "2e4bf4daf8a10808ddf161d33bc82c3712f5f19f46078547cbcc8d7f0cad9a9a"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/project.md",
+      "bytes": 3763,
+      "sha256": "a0af49b6097f69ffb58b5542c4eb7608e1bf15e6b635a14ae9ed71979ec8a74f"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/resume.md",
+      "bytes": 3436,
+      "sha256": "be35a648e4bea8894b8fbf878a4d98ae1bb6d20ca374452e959dd2dd6f92c53b"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/reviews.md",
+      "bytes": 1862,
+      "sha256": "21a397599e51906d7494bee0966a6a153de072fc360dbae4cf3beeef555dcf69"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/strategy.md",
+      "bytes": 1119,
+      "sha256": "9242bd56e8890476c07c00dd254b479aacbdde3d58c8531796cad9770a029766"
+    },
+    {
+      "path": "plugins/ainvil/skills/orchestrator/references/ui.md",
+      "bytes": 1078,
+      "sha256": "10b2ab84312ee6615870a3a7c49939d6251f50818c645fb70038cd4bf1b325c4"
+    },
+    {
+      "path": "plugins/ainvil/skills/specialists/game-feel/SKILL.md",
+      "bytes": 2228,
+      "sha256": "383ba03d4d57159e5862454acf432039b8497ed6fb060909de7f1dff40945737"
+    },
+    {
+      "path": "plugins/ainvil/skills/specialists/game-systems/SKILL.md",
+      "bytes": 2511,
+      "sha256": "09545efe883f9cfc2d86f7052696f27868e8ff99b363277e05fabf651ecfe385"
+    },
+    {
+      "path": "plugins/ainvil/skills/specialists/qa-root-cause/SKILL.md",
+      "bytes": 2364,
+      "sha256": "fb28127d1b5cc948fe561e951aa6d2ee2c31a147042cc10d830fe78b680c8fdd"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/SKILL.md",
+      "bytes": 5916,
+      "sha256": "dceb02ca26faf3941befbee41ba35651cc5b36a5456ec93aed8655df689d7b7f"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/animation.md",
+      "bytes": 598,
+      "sha256": "fd22c2e656a52ead1adb545e52164cc1ee84c1bdaf1efa784b815bdbd5876efe"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/backend.md",
+      "bytes": 1245,
+      "sha256": "05e050ab559a26b5f854bc4d463490b704382b26f3d20272ea3195da79dceb3a"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/bridge.md",
+      "bytes": 839,
+      "sha256": "3f3771a85d5ddc708ea4f49790a9a199684afbf19702783c4c4f2c2f533db0eb"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/code.md",
+      "bytes": 2516,
+      "sha256": "34453479ed10db66c3233dbea6a8f3c3c2bf669b4194a6b7400bdf9fa2682050"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/compile.md",
+      "bytes": 532,
+      "sha256": "37528fb1acd12fbe89f2229fb2159e2523b4fb61c3943354b011482d2c4e7726"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/component.md",
+      "bytes": 599,
+      "sha256": "60243f99d094dc0e81dae7443953e6acee7f18671d4e9dea82af27d4a72195ae"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/content.md",
+      "bytes": 2255,
+      "sha256": "cfc71837c02ddb8c9745a40ec691d1c547fabb52fa60cb68bc977c455a7ba6bf"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/delivery.md",
+      "bytes": 1802,
+      "sha256": "45281d9a1daa5adbe5fe386c1bfd45cdc17c86dfaf3f6f1a742eea8ba79f90b9"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/implementation.md",
+      "bytes": 6111,
+      "sha256": "326ba71adae4ffe34610ea834fe7e2d8cd20869e629c9a0ead24999216d8577d"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/input.md",
+      "bytes": 2169,
+      "sha256": "21c9a50ddbd7f4c09288c672ad5ee6bedab5a50cfc30528f97027e395bbe4452"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/modeling.md",
+      "bytes": 684,
+      "sha256": "139c866f67863d03f684d6b05c8cf86424da0a0605e8908100ca0bda0b630522"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/official.md",
+      "bytes": 924,
+      "sha256": "eac622153b2d96629d7f1631e6e77917cc80414f40c1e9257eb5dc138f80f1f1"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/operations.md",
+      "bytes": 1376,
+      "sha256": "259f769e8aa5d17812b5cc7f6860b89c09e0baba2199e6de258ca47733244ac5"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/performance.md",
+      "bytes": 655,
+      "sha256": "a2e137a443b9b1b098811f8641314bd646662604aa3d02c211a18c617d70404b"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/persistence.md",
+      "bytes": 718,
+      "sha256": "f5024e8197f4c88d9e1b64c043ea4650f5a4d05192c7f86a5817ad5aa1e63de2"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/pixel-handoff.md",
+      "bytes": 3120,
+      "sha256": "21c22e7e733b3b855348cb95abbe70f220cf13cd606a7d3f0d8c4738f31e5a1a"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/prefab.md",
+      "bytes": 422,
+      "sha256": "d2360e00f1ddba56bf1038c8e16a15d15edba69b6e6a0a01c7aacd17432980dd"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/rendering.md",
+      "bytes": 821,
+      "sha256": "cc0de4d22782a6101b0bc876e9dbcb2c38e68d2f1557c784f3b60e7af9570628"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/scene.md",
+      "bytes": 681,
+      "sha256": "9af4cf40997877f857271c98c6579c464abca76c89a5d9ac5db34ed60c532157"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/state.md",
+      "bytes": 2323,
+      "sha256": "f1c27b9f03be10e252d5f3ca7ea068097beac09e30ebd22f93ac0dbc171e12d7"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/ui.md",
+      "bytes": 2200,
+      "sha256": "cc78161d541d432788c4cf3c300fb0a6e107f471bb3650769d24852ae48ce821"
+    },
+    {
+      "path": "plugins/ainvil/skills/unity-agent/references/visual-review.md",
+      "bytes": 2957,
+      "sha256": "de220178b3ba23ce4460b87a25e669840a5d1417023b7c7184c210f8675ddc98"
+    },
+    {
+      "path": "plugins/ainvil/templates/Content_Spec.md",
+      "bytes": 1185,
+      "sha256": "3f9aecdec22405ffd4cb91c65e0f95677f436ef4d9e56686eac89e08d4201cc0"
+    },
+    {
+      "path": "plugins/ainvil/templates/architecture_retrospective.md",
+      "bytes": 2367,
+      "sha256": "3fe7b94a3787e4a0c9bbde616cd38266f181508773afd5848c0e5f77eaa5ff4c"
+    },
+    {
+      "path": "plugins/ainvil/templates/balance_spec.md",
+      "bytes": 1313,
+      "sha256": "dffa38941ae2279025b920027547589ca7e3c2eef92d3e0bcbf3674bad12a53a"
+    },
+    {
+      "path": "plugins/ainvil/templates/benchmark_report.md",
+      "bytes": 1571,
+      "sha256": "4baad2ae39689f54dcbd470078d58ce512308640c266d610e9f001d371bc1cd9"
+    },
+    {
+      "path": "plugins/ainvil/templates/component_contract.md",
+      "bytes": 2314,
+      "sha256": "0a3ef62b35b160aa99f5da685fb944ef05bd945c1c6a96c13cbb1a7f982bdb76"
+    },
+    {
+      "path": "plugins/ainvil/templates/design_decision_log.md",
+      "bytes": 1662,
+      "sha256": "783c6264f62bf898351ed96a5028fa4da4cf7bbdfdb93773366e258550f68c0b"
+    },
+    {
+      "path": "plugins/ainvil/templates/design_pattern_library.md",
+      "bytes": 936,
+      "sha256": "b389e8d3c6e0c898bdeac7e0e5243df1826882a1ab0ae5dd0f23d4589db8fc32"
+    },
+    {
+      "path": "plugins/ainvil/templates/design_review.md",
+      "bytes": 1573,
+      "sha256": "75cfc1ef85c07c408f4c6a0302c74b137fd347fa2a82bc079c5063d432467cf4"
+    },
+    {
+      "path": "plugins/ainvil/templates/director_review.md",
+      "bytes": 1478,
+      "sha256": "9107d8a285555a26e5d305376dd759e8f05af4f5ad5ae8fd46436fa44adefb7f"
+    },
+    {
+      "path": "plugins/ainvil/templates/evaluation_protocol.json",
+      "bytes": 1007,
+      "sha256": "7a50b27a584d3e20ce7bb4cf6ea9139ad0d61a7a6e8e285c562e15f0e0fec065"
+    },
+    {
+      "path": "plugins/ainvil/templates/event_flow.md",
+      "bytes": 1444,
+      "sha256": "ea3972f1b82f9749292a1549eee0edbdc68043d13109a9a49c0e662657abd7b3"
+    },
+    {
+      "path": "plugins/ainvil/templates/feature_spec.md",
+      "bytes": 10983,
+      "sha256": "13772ca4cdc451b9a840e620767b62c97efb18c721519e9405199cae40955f94"
+    },
+    {
+      "path": "plugins/ainvil/templates/gameplay_rules.md",
+      "bytes": 1260,
+      "sha256": "6fc2aaac1971264cd816405d8105b6a2d66cd6fe5c6121aecfef01bd16d3f61b"
+    },
+    {
+      "path": "plugins/ainvil/templates/gdd.md",
+      "bytes": 9095,
+      "sha256": "ab4492109c7ac4a6df847b4391c08868f06c8d59f135b92146eff014614b2047"
+    },
+    {
+      "path": "plugins/ainvil/templates/gdd_completeness_report.md",
+      "bytes": 1257,
+      "sha256": "3db9f85fc090af316efb81f174c38f041081b096eafc0f80d10d216b86c47c76"
+    },
+    {
+      "path": "plugins/ainvil/templates/governance_rules.md",
+      "bytes": 1598,
+      "sha256": "b9d92391cee05ff216d01085bdc63a3a492a97e0947fdf29ba46ebef47469d36"
+    },
+    {
+      "path": "plugins/ainvil/templates/input_spec.md",
+      "bytes": 1345,
+      "sha256": "260f515673bfa458e2cfd59d8c2d8e9225e0d82a4ba6534756b152d7ebcdeadd"
+    },
+    {
+      "path": "plugins/ainvil/templates/input_validation_result.md",
+      "bytes": 842,
+      "sha256": "245c8aab41a7ee0f2ad8ef9483477f116975be63c9c85ffd544e4005e0217408"
+    },
+    {
+      "path": "plugins/ainvil/templates/kpi_dashboard.md",
+      "bytes": 2620,
+      "sha256": "13a0469c6691d117ebc977eb24eaf9a8aa23a54a3ca3eaf167d489b3e5d2673b"
+    },
+    {
+      "path": "plugins/ainvil/templates/milestone_review.md",
+      "bytes": 889,
+      "sha256": "228946cb46a9bd908227121c997db0d097a8ef17aad79465ac941ed3aa8d916c"
+    },
+    {
+      "path": "plugins/ainvil/templates/naming_convention.md",
+      "bytes": 2731,
+      "sha256": "3fa01c63b6959718960a348a82b22a7483e7bc3e35fede2d81286ce18040d218"
+    },
+    {
+      "path": "plugins/ainvil/templates/playtest_report.md",
+      "bytes": 1304,
+      "sha256": "11e9816656f1a5da12d859edb9de71197b7c5cc8d8fc30da90ae3791093331cd"
+    },
+    {
+      "path": "plugins/ainvil/templates/playtest_spec.json",
+      "bytes": 1021,
+      "sha256": "024f9aba459db4bc131f3c96b443c281e8309cadf695772ec15c5c57c9795815"
+    },
+    {
+      "path": "plugins/ainvil/templates/prefab_contract.md",
+      "bytes": 1845,
+      "sha256": "eaeb07179cbb3c554c5764cabeb52076fd897cf55a6c625ad9ba4a71aa7c7603"
+    },
+    {
+      "path": "plugins/ainvil/templates/production_handoff.json",
+      "bytes": 571,
+      "sha256": "ecae9adc1e82f50ef582c49d952e65a7d602c982dec68982c7f8ef4604bac2b9"
+    },
+    {
+      "path": "plugins/ainvil/templates/production_health_report.md",
+      "bytes": 1635,
+      "sha256": "7fa28c7a3c5a34e61ec3144c075dac3fa23417628d3679d94dc7dcb320ae5fc1"
+    },
+    {
+      "path": "plugins/ainvil/templates/production_pipeline.json",
+      "bytes": 2564,
+      "sha256": "d603686913da67db0aea3c1d58ca303559801b3ac18021610e5611955aeedd8c"
+    },
+    {
+      "path": "plugins/ainvil/templates/project_dashboard.md",
+      "bytes": 2328,
+      "sha256": "5d9568be52be2ea38f521a6abb0cb0ee83e3bf2866c59b3c701697996c9250a1"
+    },
+    {
+      "path": "plugins/ainvil/templates/project_health_report.md",
+      "bytes": 874,
+      "sha256": "af0b3da4546d7106217d558a0e501d09cb740536a9a551d11672ea4e5a0b3049"
+    },
+    {
+      "path": "plugins/ainvil/templates/project_structure.md",
+      "bytes": 3350,
+      "sha256": "ede95de6671dfa8bf7dcf3cd6796749741d6e0a67eebd8006c4f392ea1925e0d"
+    },
+    {
+      "path": "plugins/ainvil/templates/review_report.md",
+      "bytes": 1020,
+      "sha256": "6d975071199940eb97dbc619723b19a8f7d751cf85598e19d3d5cb2c85017ee0"
+    },
+    {
+      "path": "plugins/ainvil/templates/save_spec.md",
+      "bytes": 1514,
+      "sha256": "c30a07c20eaed78d8ab8220772ad073750013b55fcee51f6bc0af2c6a7cfad72"
+    },
+    {
+      "path": "plugins/ainvil/templates/scene_blueprint.md",
+      "bytes": 1837,
+      "sha256": "93e706066308e0b22004295165d6f9260a52fd22b944123df172077d89b6e66a"
+    },
+    {
+      "path": "plugins/ainvil/templates/scoring_rubric.md",
+      "bytes": 2303,
+      "sha256": "66a313570d0991aaa33ebd90c9eda28a621bf09e71b155e974a9c342abaab6d3"
+    },
+    {
+      "path": "plugins/ainvil/templates/system_design.md",
+      "bytes": 3803,
+      "sha256": "11b7980f3ff0468c66fe5139a1cc015a8827e7d417d961bae6ef8f086d4ad32e"
+    },
+    {
+      "path": "plugins/ainvil/templates/technical_design.md",
+      "bytes": 11011,
+      "sha256": "c349c55a5c5d2eb313c9f9929bbe1084e10808b9c66b14b574836aa0bc2df9f7"
+    },
+    {
+      "path": "plugins/ainvil/templates/traceability_matrix.md",
+      "bytes": 1590,
+      "sha256": "5bea6a5ccdda3e0a5022e078df1c15a99817113a3384ad820b1ff5ff5d3a51fa"
+    },
+    {
+      "path": "plugins/ainvil/templates/ui_art_direction.md",
+      "bytes": 2138,
+      "sha256": "c9eacc72330dcfe671fc85c7c08cd3d7f5fe653bb009ef258d48a62a49083996"
+    },
+    {
+      "path": "plugins/ainvil/templates/ui_grammar.md",
+      "bytes": 2389,
+      "sha256": "8a246dab06c2ca1ebb9d834f492896097ec6fa3e6e796a39df2913746364c77f"
+    },
+    {
+      "path": "plugins/ainvil/templates/ui_spec.md",
+      "bytes": 6326,
+      "sha256": "53299885e68a13f2a9bf642c2161c341a1ffa8a2559f2ac334c1b191e7557d71"
+    },
+    {
+      "path": "plugins/ainvil/templates/workflow_runtime_report.md",
+      "bytes": 934,
+      "sha256": "0b518dcf24f4cc1309bde2a59334e6efa6d67b2f04b9e62e22edd47aee85cb9e"
+    },
+    {
+      "path": "plugins/ainvil/templates/workflow_transition_approval.md",
+      "bytes": 1001,
+      "sha256": "3bffd879dbd1fb44dcc4645c746736542bfd4d23892fad8663f8b91ba0b4ebf6"
+    },
+    {
+      "path": "plugins/ainvil/templates/workflow_transition_plan.md",
+      "bytes": 675,
+      "sha256": "51361c576f5128e18b759d2b54dc82d60661310c8ab686afb78a162aa0b70e25"
+    },
+    {
+      "path": "plugins/ainvil/ui-creator/app.js",
+      "bytes": 52248,
+      "sha256": "158a988470872f69eb1b824461458fe860850fd439a5431faee1b3b884cc6c98"
+    },
+    {
+      "path": "plugins/ainvil/ui-creator/contracts.js",
+      "bytes": 60541,
+      "sha256": "d182a4466659af980c1cd22a52662d6ec3003b58edf2e1c33a96b47046469906"
+    },
+    {
+      "path": "plugins/ainvil/ui-creator/data-tools.js",
+      "bytes": 14742,
+      "sha256": "a19dc54de6d4d45b52cb411b17d58a6dd7e81be6a8f5cf80d326ee78045590e9"
+    },
+    {
+      "path": "plugins/ainvil/ui-creator/index.html",
+      "bytes": 10640,
+      "sha256": "47a0bc516d1c92b726afd8396a5535160a61dc904b8309801bbe06fbcea65157"
+    },
+    {
+      "path": "plugins/ainvil/ui-creator/styles.css",
+      "bytes": 10457,
+      "sha256": "5534a7907b88a9bf3595d02ba930d95034b842966f5f844970b0e6818265b443"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor.meta",
+      "bytes": 172,
+      "sha256": "54f90f8a8a88af45130a5928d6b1a6badf0810def3cd0d80009200b08b5c721f"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/AInvilReleaseSceneCheck.cs",
+      "bytes": 1224,
+      "sha256": "143001d89046a5b560f1117abc3a750903e9a643f76fd67c46d1e4a802b2072c"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/AInvilReleaseSceneCheck.cs.meta",
+      "bytes": 60,
+      "sha256": "8465f1d72453081aa755015aeccbd55bd0a1cb7afe904a9af87c6878ed77073d"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/AInvilWindowsBuild.cs",
+      "bytes": 5824,
+      "sha256": "6aca9ad210e5c30a3fd7a095bbebdf74c9dbe595561d43b827d67815d488f9de"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/AInvilWindowsBuild.cs.meta",
+      "bytes": 60,
+      "sha256": "da537dec6415e8e5c0968ae745092a821ef2b12dd8b9d08ee0e31008098380a6"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/Codex.UnityBridge.Editor.asmdef",
+      "bytes": 457,
+      "sha256": "7709cb710c283b475df4adc782353bcdf4fbd76d75ea506be077d62e74812a86"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/Codex.UnityBridge.Editor.asmdef.meta",
+      "bytes": 164,
+      "sha256": "402e17145009df58998c95e29393499056563e3f17916c63b5d7fc7a0d0165ea"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/CodexUnityBridgeContent.cs",
+      "bytes": 21847,
+      "sha256": "4a6f035071798a4fb4a328d58eca5bed142509d33c77f8dc103f3c7e7a6534be"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/CodexUnityBridgeContent.cs.meta",
+      "bytes": 59,
+      "sha256": "fe19f85344fda75233892a68a9dcd3b53558647bfc8e9103b950d015f7cd7ab6"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/CodexUnityBridgeOwnership.cs",
+      "bytes": 45484,
+      "sha256": "95db04130b2f947845a2eba56d5cdc1403eb4d84c66d3741368cec44d7726073"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/CodexUnityBridgeOwnership.cs.meta",
+      "bytes": 240,
+      "sha256": "9fd90d81aec4876f6dc283ca99e10b99f5b59e5ab101b67f09478f3607d0ddca"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/CodexUnityBridgeServer.cs",
+      "bytes": 185260,
+      "sha256": "7ddbe10e764ba2bb4a39c12b7c2cddf87c93af75f0711994501cff142f1288bc"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/CodexUnityBridgeServer.cs.meta",
+      "bytes": 59,
+      "sha256": "eea936db652e1587e57236c4e67a3cf224e2695a5f5eeba6fb8f844718a03c52"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/CodexUnityBridgeUiDesign.cs",
+      "bytes": 33958,
+      "sha256": "0d933857e4af73612217e1f9354134d970bbd7321fabbbafbee558c2ba8adb89"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Editor/CodexUnityBridgeUiDesign.cs.meta",
+      "bytes": 59,
+      "sha256": "4b7a87b5e1ec56074743d8726213b8f0641a34f4d17f869404ae64e0749cdf86"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/README.md",
+      "bytes": 2080,
+      "sha256": "4594727640d89a4caec2d6f84328ea942c65b50aadd2522653af2abfd8371c0e"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/README.md.meta",
+      "bytes": 158,
+      "sha256": "b8199d83c38334555d6db753e175384bf7ebf51f58b8f6cd4320c21da1bb530a"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime.meta",
+      "bytes": 172,
+      "sha256": "cc97d58e5526df7817fd13232c63ab9948a8491b7ae63e2764f9152a7785c1e6"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilContentMetadata.cs",
+      "bytes": 380,
+      "sha256": "1612cec9aec4323c153fe7a398c49303520eb03a2dc8ec47d5bd0ff843444c26"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilContentMetadata.cs.meta",
+      "bytes": 59,
+      "sha256": "1e681259dc013731797725c0aeff8717f539290f6467c256929147dc0961a9fb"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilGeneratedUiController.cs",
+      "bytes": 7849,
+      "sha256": "a35a91937a6d0dcdb0b524c264f63ce1a22812367fce16e15a86f055fd3abdaa"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilGeneratedUiController.cs.meta",
+      "bytes": 241,
+      "sha256": "82034e8e50a0bd100c975a7355d29174088fcd0d4067bb9a04c96633080b7952"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilInputTestBridge.cs",
+      "bytes": 4632,
+      "sha256": "f85d253775576f3355170ab023ac0ec68f26a004daf2cd2e16f075acfed8dc3a"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilInputTestBridge.cs.meta",
+      "bytes": 243,
+      "sha256": "7ff508dc23531a14803fcd4f35ce8d7a4ab1026e014bcb68b8a03071ce1fbb0d"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilRuntimeInputTestBridge.cs",
+      "bytes": 4489,
+      "sha256": "3220a3a242577070ba8aacd013d4c264ec4deeb511c54d0b3978cc222bff0840"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilRuntimeInputTestBridge.cs.meta",
+      "bytes": 243,
+      "sha256": "e2172b63751ae024f2e1cd081f51c0647edcffff49b772e01a8a5535d677f2ce"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilSafeAreaFitter.cs",
+      "bytes": 1101,
+      "sha256": "d4a22317b7ef7b796f30eb4697efbf2c876b869411777072adc659a5d8e6ea76"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilSafeAreaFitter.cs.meta",
+      "bytes": 60,
+      "sha256": "4ecad1e655db22631eab1b4eada48f0680579fb4e5d9d28e67391d278db2f0f2"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilUiInteractionRelay.cs",
+      "bytes": 1563,
+      "sha256": "3b91bd151a3f23fa7e5d3900711d96a2b7ac71d7abd3c0e55832b438826c76aa"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilUiInteractionRelay.cs.meta",
+      "bytes": 60,
+      "sha256": "fbd63a2ada6b75c92b7368ac472aa0bc50039961bd8b7361a08637e950abd533"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilUiPresentation.cs",
+      "bytes": 3740,
+      "sha256": "a47e6fc4eb764da7448a757c22f043cce7c60dbcceec51681be380be70b7c2da"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/AInvilUiPresentation.cs.meta",
+      "bytes": 59,
+      "sha256": "90d9f99bd573122452dd9a6ef590b2bc8b052a626f360bf6f6ce7e82932732a8"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/Codex.UnityBridge.Runtime.asmdef",
+      "bytes": 373,
+      "sha256": "f722fb2686e5f2ce6697f584447b09e6fd0f94c45e491f5f92796de75420b76a"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/Codex.UnityBridge.Runtime.asmdef.meta",
+      "bytes": 164,
+      "sha256": "378ab7ca8490578097ad4f01262053cb689844ec6b547b6f950c0d76e9d7299d"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/InputSystem.meta",
+      "bytes": 172,
+      "sha256": "47093c512518f15e381b30547ab865ead56fab603d9fc85b0e0b5dc203bded22"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/InputSystem/AInvilVirtualInputDriver.cs",
+      "bytes": 7804,
+      "sha256": "21b8b4af1600b637a9b08d79f9af3920f9e89c9b7b904bc63a8505ec64c3e207"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/InputSystem/AInvilVirtualInputDriver.cs.meta",
+      "bytes": 59,
+      "sha256": "af386f29b98259cc713dc155d82ae1edf2f05631a2e55f93d696d2058307a880"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/InputSystem/Codex.UnityBridge.InputSystem.asmdef",
+      "bytes": 334,
+      "sha256": "a5e35a9ffb4e6238c1e75ab279fca7c725e015db535dbf4db356a9fff1f1ec77"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/InputSystem/Codex.UnityBridge.InputSystem.asmdef.meta",
+      "bytes": 166,
+      "sha256": "1a5ce1581ec495e93e3aad2b015d3771040927c8a33929fd52c65728ea467a0e"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/PlayerController.cs",
+      "bytes": 1320,
+      "sha256": "084c7f050b33c2116984a30b3095c22f0371e8bd1a9d3282de4e5144f7c6aec7"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/Runtime/PlayerController.cs.meta",
+      "bytes": 243,
+      "sha256": "b6f2955f6ad6148eb2e9c7b804860f27ef102be144e18dd00617a90470d4465e"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/package.json",
+      "bytes": 490,
+      "sha256": "41853b63feb447700a44784c342c535abf61848e2979bba88a98d7858f8e2894"
+    },
+    {
+      "path": "plugins/ainvil/unity-package/Packages/com.codex.unity-bridge/package.json.meta",
+      "bytes": 163,
+      "sha256": "29e01aa6535f266f2e36d190610ac938f0a73e98c1f312942caa43d2264db4c8"
+    },
+    {
+      "path": "portable.py",
+      "bytes": 6770,
+      "sha256": "152e9be762bccb4b8afec5d49e16e1698cf5faa5fead656211897c4109db2838"
+    }
+  ],
+  "sourceDigest": "67695fc4f7f8a31cb8cb1f6e76ea0ed3a81b4b315b6ed842d0c91908e76308f7"
+}

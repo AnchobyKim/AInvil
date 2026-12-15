@@ -1,0 +1,27 @@
+{
+  "objective": "Replace with the confirmed feature objective and source-of-truth references",
+  "requirementIds": ["REQ-REPLACE"],
+  "requireIndependentReview": true,
+  "policy": { "mode": "standard" },
+  "task": { "risk": "medium", "impact": "medium", "dependency": "medium", "uncertainty": "medium", "requiresInput": true, "domains": ["ux"],
+    "acceptanceIds": ["AC-REPLACE"], "requireSpecialists": true,
+    "requiredContext": [
+      { "ref": "workspace:project-docs/confirmed-intent.md", "kind": "ConfirmedIntent" },
+      { "ref": "workspace:project-docs/acceptance.md", "kind": "AcceptanceCriteria" }
+    ] },
+  "stages": [
+    { "id": "design", "type": "Design", "dependsOn": [], "instructions": "Confirm requirements, acceptance, implementation contract and impact analysis in the project graph/documents.", "outputs": [{ "root": "workspace", "path": "project-docs/feature.md" }] },
+    { "id": "implement", "type": "Implement", "dependsOn": ["design"], "instructions": "Implement the confirmed feature and author production input/effect probes. Replace expected output path before creating this run.", "outputs": [{ "root": "project", "path": "Assets/REPLACE.cs" }] },
+    { "id": "semantic", "type": "Semantic", "dependsOn": ["implement"] },
+    { "id": "graph", "type": "Graph", "dependsOn": ["semantic"] },
+    { "id": "compile", "type": "Compile", "dependsOn": ["graph"] },
+    { "id": "input", "type": "Playtest", "dependsOn": ["compile"], "requirePlayerInput": true,
+      "spec": { "schemaVersion": "1.0.0", "scenarioId": "REPLACE", "track": "PlayerInput", "requirementIds": ["REQ-REPLACE"], "acceptanceIds": ["AC-REPLACE"], "timeoutMs": 30000, "stallMs": 3000, "pollMs": 50,
+        "observations": [
+          { "name": "consumed", "role": "ProductionInput", "probe": { "type": "debugStateJson", "target": "/REPLACE", "component": "ProjectOwnedInputProbe", "methodName": "GetValidationState" }, "valuePath": "consumptionCount" },
+          { "name": "effect", "role": "Gameplay", "probe": { "type": "debugStateJson", "target": "/REPLACE", "component": "ProjectOwnedGameplayProbe", "methodName": "GetValidationState" }, "valuePath": "effectCount" }
+        ], "steps": [{ "id": "act", "action": { "type": "keyDown", "key": "E" }, "consumption": [{ "observation": "consumed", "operator": "deltaGte", "value": 1 }], "effects": [{ "observation": "effect", "operator": "deltaGte", "value": 1 }] }] }
+    },
+    { "id": "review", "type": "Review", "dependsOn": ["input"], "outputs": [{ "root": "workspace", "path": "reviews/feature.md" }] }
+  ]
+}

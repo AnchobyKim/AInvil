@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil source-bound independent review preparation",
+  "type": "object",
+  "required": ["projectRoot", "workspaceRoot", "author", "acceptanceOwner", "profile", "requirementIds", "acceptanceIds", "subjectRefs", "contextRefs"],
+  "properties": {
+    "projectRoot": {"type": "string"}, "workspaceRoot": {"type": "string"},
+    "author": {"$ref": "#/$defs/actor"}, "acceptanceOwner": {"type": "object", "required": ["role"], "properties": {"role": {"enum": ["GDD", "Unity", "Input", "User"]}, "id": {"type": "string"}}},
+    "profile": {"enum": ["design", "code", "gameplay", "visual"]},
+    "requirementIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^REQ-[A-Za-z0-9-]+$"}},
+    "acceptanceIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^AC-[A-Za-z0-9-]+$"}},
+    "subjectRefs": {"type": "array", "minItems": 1, "maxItems": 100, "items": {"$ref": "#/$defs/source"}},
+    "contextRefs": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/source"}},
+    "excludedAuthorHistoryRefs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "permissions": {"type": "array", "items": {"enum": ["Read", "SubmitFinding"]}},
+    "maxChars": {"type": "integer", "minimum": 1024, "maximum": 100000}
+  },
+  "$defs": {
+    "actor": {"type": "object", "required": ["id", "sessionId"], "properties": {"id": {"type": "string", "minLength": 1}, "sessionId": {"type": "string", "minLength": 1}, "model": {"type": "string"}}},
+    "source": {"type": "object", "required": ["ref", "role"], "properties": {"ref": {"type": "string", "pattern": "^(project|workspace):.+$"}, "role": {"enum": ["intent", "acceptance", "diff", "artifact", "observation", "constraints", "reference"]}}}
+  },
+  "$comment": "Actual local source is read and hashed with root/symlink containment. Intent and acceptance source text are mandatory. No caller JSON can attest separation. Default permissions are Read + SubmitFinding."
+}

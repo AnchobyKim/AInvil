@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ainvil.local/schemas/validation_coverage.schema.json",
+  "title": "AInvil structural validation coverage assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assessmentVersion", "scope", "inputRoutes", "hookUsed", "playModeEntered", "runtimeObserved", "runtimeVerified", "playerInputVerified", "mutationAudit", "projectMatch", "sourceStateVerified", "limitations"],
+  "properties": {
+    "assessmentVersion": { "const": "1.0.0" },
+    "scope": { "enum": ["Unverified", "Compile", "RuntimeState"] },
+    "inputRoutes": { "type": "array", "uniqueItems": true, "items": { "enum": ["DirectMethod", "EditorEvent", "UiEvent", "BridgeCallback"] } },
+    "hookUsed": { "type": "boolean" },
+    "playModeEntered": { "type": "boolean" },
+    "runtimeObserved": { "type": "boolean" },
+    "runtimeVerified": { "type": "boolean" },
+    "playerInputVerified": { "const": false },
+    "mutationAudit": { "const": "NotRecorded" },
+    "projectMatch": { "enum": ["NotChecked", "Unknown", "Matched", "Mismatch"] },
+    "sourceStateVerified": { "const": false },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

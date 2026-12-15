@@ -1,0 +1,22 @@
+# Semantic work lifecycle and production synchronization
+
+The active Codex session supplies meanings; these modules never start a local model or call a model API. Begin a work session before editing, refresh or watch while editing, claim semantic jobs, submit concise records after reading the indexed source, then finish the work. Finishing rebuilds the source index and returns `complete:false` with `missingJobs` while required current-hash records are absent. This gate concerns search annotations only and does not certify compilation or gameplay.
+
+All functions take explicit `{projectRoot, workspaceRoot, storePath?}`. Initialize the workspace first. The default store is `workspaceRoot/index/project-index.json`; source identity, workspace binding and physical store containment are checked. Index builders exclude the operational workspace. Durable state lives in `memory/semantic-lifecycle.json`; exclusive claim/finish operations use workspace locks and atomic artifact writes. A dead process lock is recovered only after confirming that its process no longer exists.
+
+Exports from `core/semantic-lifecycle.mjs`:
+
+- `beginSemanticWork({...scope,workId?,requirementIds?})`: captures source hashes and returns an `InProgress` session. Existing untouched files do not become mandatory annotation work.
+- `refreshSemanticLifecycle({...scope,requirementIds?})`: refreshes the index, records stale/removed descriptions, supersedes obsolete jobs, and returns active jobs. Changed named types, public methods, relevant Unity objects and previously annotated symbols require fresh meanings. Existing annotation requirement links carry forward. Missing scope produces `NeedsRequirements`, which blocks work completion until a real requirement link is supplied.
+- `claimSemanticJobs({...scope,claimant,workId?,limit?,leaseMs?})`: exclusively claims pending jobs; expired leases become available again. The default lease is five minutes.
+- `completeSemanticJob({...scope,jobId,claimant?,record})`: checks claim ownership, exact queued symbol/file/hash and requirement preservation, then verifies current on-disk source through the semantic record API. `record` contains `symbolId,file,sourceHash,purpose,searchTerms,requirementIds,sourceKind,evidenceRefs?`.
+- `finishSemanticWork({...scope,workId})`: returns `{complete,status,missingJobs,changedFiles}`. Status is `NeedsSemanticUpdates` or `Complete`.
+- `readSemanticLifecycle(scope)` reads durable state. `watchSemanticLifecycle({...scope,intervalMs?,signal?,onRefresh?,once?})` runs bounded polling until aborted.
+
+`syncProductionGraph(scope)` from `core/production-sync.mjs` rebuilds the index and adds typed `UnityTarget`, `ValidationEvidence` and `NextAction` nodes. Fresh semantic links map existing requirements and their implementation tasks to saved symbols/assets. Known resolved relationships become `depends_on` edges. Existing acceptance IDs in project-matching primary `*-latest.json` evidence are connected through `validates` edges. Missing requirement IDs produce warnings rather than invented requirements. Generated nodes have deterministic IDs and `metadata.producer:ProductionIndexSync`; repeated synchronization does not duplicate nodes or edges.
+
+The report and journal are `reports/production_index_sync.json` and `memory/production-sync.json`. Changed source and package/version manifests generate revalidation tasks when they intersect a known tested snapshot or a known static dependency of its files. A partial snapshot covers only its explicit keys; missing dependencies remain explicitly incomplete. Unversioned evidence receives a warning and a revalidation candidate when linked source changes. Physical snapshot references must remain inside the workspace. Historical evidence files, requirement authority and existing acceptance/task statuses remain unchanged.
+
+The relationship graph is incomplete for reflection, runtime-generated assets, external package internals and dynamic dependencies. The synchronizer imports primary latest evidence records rather than rewriting historical snapshots. An absent candidate is not proof that no acceptance check needs rerunning. Run actual compilation, Play Mode, visual and input checks separately when authorized.
+
+Code-level fixtures: `node --test plugins/ainvil/tests/semantic-production-sync.test.mjs`. These tests use temporary fake project markers and an injected index builder; they never open Unity or validate a real game.

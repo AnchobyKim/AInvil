@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ainvil.local/schemas/code_asset_index.schema.json",
+  "title": "AInvil local code and Unity asset index",
+  "type": "object",
+  "required": ["schemaVersion", "projectRoot", "generatedAt", "files", "nodes", "edges", "analysis", "limitations", "skipped"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "projectRoot": {"type": "string"},
+    "generatedAt": {"type": "string"},
+    "files": {"type": "object", "additionalProperties": {"type": "object", "required": ["hash", "size", "kind"], "properties": {"hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "size": {"type": "integer", "minimum": 0}, "kind": {"type": "string"}}}},
+    "nodes": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "name", "file", "line", "sourceHash"]}},
+    "edges": {"type": "array", "items": {"type": "object", "required": ["from", "to", "type", "resolution", "file", "line"], "properties": {"resolution": {"enum": ["Resolved", "Candidate", "Unresolved"]}}}},
+    "analysis": {"type": "object", "required": ["symbols", "edges", "diagnostics", "analyzer"]},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "skipped": {"type": "array"}
+  },
+  "additionalProperties": false
+}

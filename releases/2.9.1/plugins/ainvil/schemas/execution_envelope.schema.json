@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "AInvil common execution result",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "executionStatus", "applicationStatus", "validationOutcome"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "projectId": { "type": ["string", "null"] }, "workspaceInstanceId": { "type": ["string", "null"] },
+    "runId": { "type": ["string", "null"] }, "stageId": { "type": ["string", "null"] }, "attemptId": { "type": ["string", "null"] }, "taskId": { "type": ["string", "null"] },
+    "requirementIds": { "type": "array", "items": { "type": "string" } }, "acceptanceIds": { "type": "array", "items": { "type": "string" } },
+    "inputSnapshot": { "type": ["object", "null"] },
+    "executionStatus": { "enum": ["Planned", "Running", "Succeeded", "Failed", "Blocked", "Cancelled", "Unknown"] },
+    "applicationStatus": { "enum": ["NotApplied", "Applied", "PartiallyApplied", "Unknown"] },
+    "validationOutcome": { "enum": ["Passed", "Failed", "Blocked", "Inconclusive", "NotChecked"] },
+    "artifactRefs": { "type": "array", "items": { "type": "string" } }, "evidenceRefs": { "type": "array", "items": { "type": "string" } }, "error": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil I1 integrated contract (reservation only, execution disabled)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "planVersion", "manifestRef", "manifestSha256", "budget"],
+  "properties": {
+    "contractVersion": {"const": "1.0.0"},
+    "planVersion": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,100}$"},
+    "manifestRef": {"type": "string", "pattern": "^workspace:[A-Za-z0-9_./-]+$"},
+    "manifestSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "budget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["maxAttemptsPerOperation", "maxTotalAttempts", "maxSameFailure", "maxReadRetries", "maxExecutionWallMs", "maxStageMs", "cleanupReserveMs", "collectionReserveMs", "reportReserveMs"],
+      "properties": {
+        "maxAttemptsPerOperation": {"type": "integer", "minimum": 1, "maximum": 100},
+        "maxTotalAttempts": {"type": "integer", "minimum": 1, "maximum": 100},
+        "maxSameFailure": {"type": "integer", "minimum": 1, "maximum": 100},
+        "maxReadRetries": {"type": "integer", "minimum": 0, "maximum": 10},
+        "maxExecutionWallMs": {"type": "integer", "minimum": 1, "maximum": 3600000},
+        "maxStageMs": {"type": "integer", "minimum": 1, "maximum": 300000},
+        "cleanupReserveMs": {"type": "integer", "minimum": 1, "maximum": 300000},
+        "collectionReserveMs": {"type": "integer", "minimum": 1, "maximum": 300000},
+        "reportReserveMs": {"type": "integer", "minimum": 1, "maximum": 300000}
+      }
+    }
+  },
+  "$comment": "Runtime validation also enforces safe workspace references, SHA256 bytes, manifest stage/REQ/AC/phase scope, and phase reserve < stage <= wall time. This schema is not execution support."
+}

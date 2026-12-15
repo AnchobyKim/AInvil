@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ainvil.local/schemas/improvement_case.schema.json",
+  "title": "Source-bound improvement investigation case",
+  "type": "object",
+  "required": ["schemaVersion", "caseId", "projectRoot", "projectId", "workspaceInstanceId", "initialSourceVersion", "recordHash", "revision", "objective", "requirementIds", "acceptanceIds", "budget", "observations", "hypotheses", "experiments", "changes", "events"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "caseId": {"type": "string", "pattern": "^IMPROVE-[A-Za-z0-9-]+$"},
+    "projectRoot": {"type": "string", "minLength": 1},
+    "projectId": {"type": ["string", "null"]},
+    "workspaceInstanceId": {"type": ["string", "null"]},
+    "initialSourceVersion": {"$ref": "#/$defs/hash"},
+    "recordHash": {"$ref": "#/$defs/hash"},
+    "revision": {"type": "integer", "minimum": 1},
+    "objective": {"type": "string", "minLength": 1},
+    "status": {"enum": ["Investigating", "InProgress", "Revalidated", "NeedsRevalidation"]},
+    "requirementIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^REQ-"}},
+    "acceptanceIds": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^AC-"}},
+    "budget": {"type": "object", "required": ["maxObservations", "maxHypotheses", "maxExperiments", "maxExperimentAttempts", "maxChanges"], "additionalProperties": {"type": "integer", "minimum": 1, "maximum": 256}},
+    "observations": {"type": "array", "maxItems": 256, "items": {"type": "object", "required": ["id", "sourceKind", "sourceVersion", "facts", "evidence", "producer", "contentHash"], "properties": {"sourceKind": {"const": "SourceReferencedObservation"}, "contentHash": {"$ref": "#/$defs/hash"}, "facts": {"type": "array", "minItems": 1}, "evidence": {"type": "array", "minItems": 1}}}},
+    "hypotheses": {"type": "array", "maxItems": 256, "items": {"type": "object", "required": ["id", "sourceKind", "claim", "mechanism", "observationIds", "refutationConditions", "status", "assessments"], "properties": {"sourceKind": {"const": "Hypothesis"}, "status": {"enum": ["Open", "Investigating", "Supported", "Refuted", "Inconclusive"]}, "refutationConditions": {"type": "array", "minItems": 1}, "assessments": {"type": "array"}}}},
+    "experiments": {"type": "array", "maxItems": 256, "items": {"type": "object", "required": ["id", "hypothesisId", "sourceVersion", "kind", "supportWhen", "refuteWhen", "results"], "properties": {"kind": {"enum": ["StaticInvestigation", "Simulation", "Playtest", "HumanReview"]}, "results": {"type": "array", "maxItems": 256}}}},
+    "changes": {"type": "array", "maxItems": 256, "items": {"type": "object", "required": ["id", "hypothesisIds", "proposalHash", "sourceVersion", "sourceFiles", "expectedArtifacts", "status", "taskId", "validations"], "properties": {"proposalHash": {"$ref": "#/$defs/hash"}, "status": {"enum": ["Proposed", "Approved", "Implemented", "Revalidated", "NeedsRevalidation"]}, "taskId": {"type": ["string", "null"]}, "validations": {"type": "array"}}}},
+    "events": {"type": "array", "maxItems": 2048}
+  },
+  "$defs": {"hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+}

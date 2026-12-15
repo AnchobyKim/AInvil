@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ui_observation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "projectPath": {
+      "type": "string"
+    },
+    "documentId": {
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "authoringHash": {
+      "type": "string"
+    },
+    "observedAt": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "Editor",
+        "PlayMode"
+      ]
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ]
+    },
+    "scaleFactor": {
+      "type": "number"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "activeInHierarchy": {
+            "type": "boolean"
+          },
+          "interactable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "bounds": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clipBounds": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "navigation": {
+            "type": "object"
+          },
+          "displayedState": {
+            "type": "string"
+          },
+          "backgroundColor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "states": {
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "activeInHierarchy",
+          "bounds"
+        ]
+      }
+    },
+    "capabilities": {
+      "type": "object"
+    },
+    "imageInputs": {
+      "const": 0
+    },
+    "safeArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "projectPath",
+    "documentId",
+    "sessionId",
+    "revision",
+    "authoringHash",
+    "viewport",
+    "elements"
+  ]
+}

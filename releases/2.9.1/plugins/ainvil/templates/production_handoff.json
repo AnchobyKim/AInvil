@@ -1,0 +1,17 @@
+{
+  "objective": "Describe the exact requirement-backed work to perform",
+  "currentOwner": "Orchestrator",
+  "nextOwner": "Unity Agent",
+  "featureIds": ["FEAT-REPLACE"],
+  "requirementIds": ["REQ-REPLACE"],
+  "taskIds": ["TASK-REPLACE"],
+  "acceptanceIds": ["AC-REPLACE"],
+  "relevantDocuments": ["docs/feature-spec.md#replace-with-exact-section"],
+  "expectedOutputs": ["Replace with exact implementation and evidence outputs"],
+  "reviewIds": [],
+  "openQuestions": [],
+  "risks": [],
+  "validationLevel": "Not Checked",
+  "confidence": "Low",
+  "evidenceRefs": []
+}

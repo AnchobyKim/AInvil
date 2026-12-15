@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0.0", "protocolId": "AUTHOR-BEFORE-TRIALS",
+  "comparisonAxis": "platformVersion", "treatments": ["control", "candidate"], "baselineTreatment": "control",
+  "fixedFactors": { "instruction": "Declare equal model/effort/tool access/initial checkout/assets/time budget; name treatment differences explicitly" },
+  "coldWarmDefinitions": { "cold": "Fresh host history, declared reset of generated retrieval caches, equal initial game source", "warm": "Declare retained host/history/retrieval state; equal initial game source" },
+  "rubric": { "functional": "Evidence-backed passed AC / total AC", "quality": "Predeclared human rubric with blinded treatment labels where feasible", "efficiency": "Source-referenced actual usage/time/interventions/defects; missing stays unknown; never mix measured and estimated kinds" },
+  "tasks": [{ "id": "REPLACE-WITH-LATER-GDD-TASK", "objective": "Replace from independently prepared GDD after platform freeze", "acceptanceIds": ["AC-REPLACE"] }]
+}

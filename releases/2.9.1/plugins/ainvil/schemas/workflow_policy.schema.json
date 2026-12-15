@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ainvil.local/schemas/workflow_policy.schema.json",
+  "title": "AInvil workflow rigor configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mode": { "enum": ["lightweight", "standard", "strict"] },
+    "systemOverrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["mode"],
+        "properties": { "mode": { "enum": ["lightweight", "standard", "strict"] } }
+      }
+    }
+  }
+}

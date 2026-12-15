@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil UI token, component-state and navigation sidecar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "documentId",
+    "designSystemId",
+    "designSystemVersion",
+    "bindings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "documentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designSystemId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "designSystemVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/property"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/property"
+        },
+        "additionalProperties": {
+          "$ref": "ui_design_system.schema.json#/$defs/token"
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "enum": [
+            "normal",
+            "hover",
+            "pressed",
+            "focused",
+            "selected",
+            "disabled"
+          ]
+        },
+        "additionalProperties": {
+          "$ref": "ui_design_system.schema.json#/$defs/state"
+        }
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "enum": [
+              "Automatic",
+              "Explicit",
+              "None",
+              "Horizontal",
+              "Vertical"
+            ]
+          },
+          "up": {
+            "type": "string"
+          },
+          "down": {
+            "type": "string"
+          },
+          "left": {
+            "type": "string"
+          },
+          "right": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "property": {
+      "enum": [
+        "style.backgroundColor",
+        "style.textColor",
+        "style.fontSize",
+        "style.opacity",
+        "style.borderRadius",
+        "style.spriteAssetPath",
+        "rect.x",
+        "rect.y",
+        "rect.width",
+        "rect.height",
+        "style.fontAssetPath",
+        "style.materialAssetPath"
+      ]
+    }
+  },
+  "$comment": "V1.0 normal-state readers remain supported. Advanced component/state/font/material/navigation fields require matching designSystem and sidecar version 1.1.0; runtime validation enforces this boundary."
+}

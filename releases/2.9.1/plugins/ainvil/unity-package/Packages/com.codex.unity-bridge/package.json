@@ -1,0 +1,16 @@
+{
+  "name": "com.codex.unity-bridge",
+  "version": "0.7.0",
+  "displayName": "Codex Unity Bridge",
+  "description": "Local Unity Editor bridge for AInvil/Codex MCP tools with Play Mode reconnect and input validation support.",
+  "unity": "2021.3",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.ugui": "1.0.0"
+  },
+  "author": {
+    "name": "Unity Bridge"
+  }
+}

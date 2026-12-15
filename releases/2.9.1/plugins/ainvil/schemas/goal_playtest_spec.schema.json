@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil bounded goal-driven or exploratory playtest",
+  "type": "object",
+  "required": ["schemaVersion", "scenarioId", "mode", "requirementIds", "acceptanceIds", "observations", "goal", "options"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" }, "scenarioId": { "type": "string", "minLength": 1 }, "mode": { "enum": ["GoalDriven", "Exploratory"] },
+    "requirementIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^REQ-[A-Za-z0-9-]+$" } },
+    "acceptanceIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^AC-[A-Za-z0-9-]+$" } },
+    "observations": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string", "minLength": 1 } } } },
+    "goal": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/predicate" } },
+    "diagnostic": {
+      "type": "object", "required": ["hypotheses"],
+      "properties": { "hypotheses": { "type": "array", "minItems": 2, "maxItems": 8, "uniqueItems": true,
+        "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$" } } }
+    },
+    "failurePredicates": { "type": "array", "items": { "$ref": "#/$defs/predicate" } },
+    "options": { "type": "array", "minItems": 1, "maxItems": 100, "items": {
+      "type": "object", "required": ["id", "actions", "effects"],
+      "properties": { "id": { "type": "string", "minLength": 1 }, "label": { "type": "string" }, "priority": { "type": "number" },
+        "maxAttempts": { "type": "integer", "minimum": 1, "maximum": 100 }, "effectTimeoutMs": { "type": "number", "minimum": 1, "maximum": 30000 },
+        "when": { "type": "array", "items": { "$ref": "#/$defs/predicate" } },
+        "diagnostic": { "type": "object", "required": ["risk", "predictions"], "properties": {
+          "risk": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "predictions": { "type": "object", "additionalProperties": { "enum": ["Route", "Consumption", "RuleGuard", "Application", "Effect", "Observed", "Observation", "Environment", "Invalidated"] } },
+          "ruleGuard": { "$ref": "#/$defs/predicate" }
+        } },
+        "actions": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "type": "object", "required": ["type"] } },
+        "effects": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/predicate" } }
+      }
+    } },
+    "timeoutMs": { "type": "number", "minimum": 1, "maximum": 300000 }, "stallMs": { "type": "number", "minimum": 1, "maximum": 300000 },
+    "actionTimeoutMs": { "type": "number", "minimum": 1, "maximum": 60000 }, "cleanupTimeoutMs": { "type": "number", "minimum": 1, "maximum": 30000 },
+    "pollMs": { "type": "number", "minimum": 0, "maximum": 1000 }, "effectTimeoutMs": { "type": "number", "minimum": 1, "maximum": 30000 },
+    "maxSteps": { "type": "integer", "minimum": 1, "maximum": 10000 }, "maxActions": { "type": "integer", "minimum": 1, "maximum": 100000 },
+    "maxReplans": { "type": "integer", "minimum": 1, "maximum": 1000 }, "maxTraceEntries": { "type": "integer", "minimum": 1, "maximum": 10000 },
+    "maxDecisionCalls": { "type": "integer", "minimum": 0, "maximum": 1000 }, "maxModelCalls": { "type": "integer", "minimum": 0, "maximum": 1000 }
+  },
+  "$defs": { "predicate": { "type": "object", "required": ["observation", "operator"], "properties": {
+    "observation": { "type": "string" }, "operator": { "enum": ["equals", "notEquals", "gt", "gte", "lt", "lte", "changed", "deltaGte", "deltaEquals"] }, "value": {}
+  } } },
+  "$comment": "Goal observation never satisfies deterministic regression or player-input proof by itself. Default chooser is local. Host-supplied model choice needs explicit decision and model-call budgets."
+}

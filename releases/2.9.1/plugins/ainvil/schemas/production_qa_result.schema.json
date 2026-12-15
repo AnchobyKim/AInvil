@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil production QA result",
+  "type": "object",
+  "required": ["schemaVersion","action","inputFingerprint","validationLevel","runtimeVerified"],
+  "properties": {
+    "schemaVersion": {"const":"1.0.0"},
+    "action": {
+      "enum": [
+        "production-qa-route",
+        "design-sample-assess",
+        "qa-content-verify",
+        "design-exact-balance",
+        "qa-face-verify",
+        "qa-pixel-verify",
+        "qa-platform-verify",
+        "qa-content-draft"
+      ]
+    },
+    "inputFingerprint": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "validationLevel": {"const":"Static Analysis"},
+    "runtimeVerified": {"const":false},
+    "status": {"enum":["Pass","Fail","Incomplete","Ready","MissingInputs","UseCoreOwner","Draft"]},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity","code"],
+        "properties": {"severity":{"enum":["fail","missing"]},"code":{"type":"string","minLength":1}}
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "findingCount": {"type":"integer","minimum":0,"maximum":9007199254740991},
+    "limitation": {"type":"string","minLength":1},
+    "packet": {"type":"object"},
+    "projectId": {"type":["string","null"]},
+    "workspaceInstanceId": {"type":["string","null"]},
+    "method": {"enum":["exact-finite-horizon","paired-sample-hoeffding"]},
+    "policyKind": {"enum":["fixed","full-information-upper-bound"]},
+    "operations": {"type":"integer","minimum":1,"maximum":1000000},
+    "scenarios": {"type":"array","items":{"type":"object"},"minItems":1,"maxItems":32},
+    "expectationDifferences": {"type":"array","items":{"type":"object"},"minItems":0,"maxItems":31},
+    "manifest": {"type":"object"},
+    "evaluatedCells": {"type":"array","items":{"type":"object"},"minItems":0,"maxItems":256},
+    "inspectedPixels": {"type":"integer","minimum":0,"maximum":8000000}
+  },
+  "allOf": [
+    {
+      "if": {"properties":{"action":{"const":"design-sample-assess"}}},
+      "then": {
+        "required": ["method","confidence","estimates","limitation"],
+        "properties": {
+          "method": {"const":"paired-sample-hoeffding"},
+          "confidence": {"type":"number"},
+          "estimates": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 33,
+            "items": {"type":"object","required":["count","meanDifference","halfWidth","interval"]}
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties":{"action":{"const":"production-qa-route"}}},
+      "then": {"required":["status","nextAction"]}
+    },
+    {
+      "if": {"properties":{"action":{"const":"qa-content-verify"}}},
+      "then": {
+        "required": ["status","findings","findingCount","coveredContentIds","contentCount","limitation"]
+      }
+    },
+    {
+      "if": {"properties":{"action":{"const":"design-exact-balance"}}},
+      "then": {
+        "required": [
+          "method",
+          "policyKind",
+          "operations",
+          "scenarios",
+          "expectationDifferences",
+          "baselineId",
+          "limitation"
+        ]
+      }
+    },
+    {
+      "if": {"properties":{"action":{"const":"qa-face-verify"}}},
+      "then": {
+        "required": [
+          "status",
+          "findings",
+          "findingCount",
+          "manifest",
+          "checkedSymmetries",
+          "observedFaceIds",
+          "limitation"
+        ]
+      }
+    },
+    {
+      "if": {"properties":{"action":{"const":"qa-pixel-verify"}}},
+      "then": {"required":["status","findings","findingCount","logicalHash","imageComparisons","limitation"]}
+    },
+    {
+      "if": {"properties":{"action":{"const":"qa-platform-verify"}}},
+      "then": {"required":["status","findings","findingCount","evaluatedCells","expectedCells","limitation"]}
+    },
+    {
+      "if": {"properties":{"action":{"const":"qa-content-draft"}}},
+      "then": {
+        "required": ["status","draft","findings","limitation"],
+        "properties": {"status":{"enum":["Draft","Fail"]},"draft":{"type":"object"}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,522 @@
+{
+  "O:entry": {
+    "path": "skills/orchestrator/SKILL.md",
+    "sha256": "e67446ed9c04b2b32b447406596909a49132912060857604c5162a53bc71dd37",
+    "revision": "S2/M07-B-v1:e67446ed9c04b2b3",
+    "category": "professional",
+    "firstUse": "Any orchestrator task, before its first action",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:operations": {
+    "path": "skills/orchestrator/references/operations.md",
+    "sha256": "0582838521f8c7881fcefd321b82dbbf780c8b6f58916146a3e582614043f07a",
+    "revision": "S2/M07-B-v1:0582838521f8c788",
+    "category": "preflight",
+    "firstUse": "Routing, specialist, content, analysis, improvement, campaign or independent review operation",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:production": {
+    "path": "skills/orchestrator/references/production.md",
+    "sha256": "2e4bf4daf8a10808ddf161d33bc82c3712f5f19f46078547cbcc8d7f0cad9a9a",
+    "revision": "S2/M07-B-v1:2e4bf4daf8a10808",
+    "category": "professional",
+    "firstUse": "Unity delivery, first playable, compile, playtest, discovery, fixes, sprite production, interrupted work or handoff",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:director": {
+    "path": "skills/orchestrator/references/director.md",
+    "sha256": "d1b03ffc022874e25bd2301642f98b3b43575915720e9020b0f70f2dabdcb45f",
+    "revision": "S2/M07-B-v1:d1b03ffc022874e2",
+    "category": "professional",
+    "firstUse": "Weak design, idea critique, major decision, major implementation, milestone completion or Director direction",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:project": {
+    "path": "skills/orchestrator/references/project.md",
+    "sha256": "a0af49b6097f69ffb58b5542c4eb7608e1bf15e6b635a14ae9ed71979ec8a74f",
+    "revision": "S2/M07-B-v1:a0af49b6097f69ff",
+    "category": "professional",
+    "firstUse": "Starting or changing project work, routing or choosing context; read before source edits",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:strategy": {
+    "path": "skills/orchestrator/references/strategy.md",
+    "sha256": "9242bd56e8890476c07c00dd254b479aacbdde3d58c8531796cad9770a029766",
+    "revision": "S2/M07-B-v1:9242bd56e8890476",
+    "category": "professional",
+    "firstUse": "Extending AInvil itself or comparing workflow capabilities",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:design": {
+    "path": "skills/orchestrator/references/design.md",
+    "sha256": "56806a4b5c3f18fb5ce1aab041c9b00434fe261c87d196a6c2f023b56c998884",
+    "revision": "S2/M07-B-v1:56806a4b5c3f18fb",
+    "category": "professional",
+    "firstUse": "Idea, partial or conflicting design, missing gameplay or production details",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:handoff": {
+    "path": "skills/orchestrator/references/handoff.md",
+    "sha256": "14e80ae5d29bc37c97c23aa666a15a6411a6004c59bc3057265bbf548ebf6024",
+    "revision": "S2/M07-B-v1:14e80ae5d29bc37c",
+    "category": "preflight",
+    "firstUse": "Selecting owners, delegating, handing off or tracing implemented or validated work",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:resume": {
+    "path": "skills/orchestrator/references/resume.md",
+    "sha256": "be35a648e4bea8894b8fbf878a4d98ae1bb6d20ca374452e959dd2dd6f92c53b",
+    "revision": "S2/M07-B-v1:be35a648e4bea889",
+    "category": "professional",
+    "firstUse": "Long-running or cross-owner work, graph updates, major implementation, milestone or resume",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:reviews": {
+    "path": "skills/orchestrator/references/reviews.md",
+    "sha256": "21a397599e51906d7494bee0966a6a153de072fc360dbae4cf3beeef555dcf69",
+    "revision": "S2/M07-B-v1:21a397599e51906d",
+    "category": "preflight",
+    "firstUse": "Important, risky, disputed or reviewed work, major change or milestone",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:ui": {
+    "path": "skills/orchestrator/references/ui.md",
+    "sha256": "10b2ab84312ee6615870a3a7c49939d6251f50818c645fb70038cd4bf1b325c4",
+    "revision": "S2/M07-B-v1:10b2ab84312ee661",
+    "category": "professional",
+    "firstUse": "Detailed game UI production or synchronization",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:delivery": {
+    "path": "skills/orchestrator/references/delivery.md",
+    "sha256": "8a183fe69041f3b94221889599bac4ba47c4097baa2b3b1758aab470e439425a",
+    "revision": "S2/M07-B-v1:8a183fe69041f3b9",
+    "category": "preflight",
+    "firstUse": "Any handoff, blocked task, final report, risk or NFR decision",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "O:pipeline": {
+    "path": "skills/orchestrator/references/pipeline.md",
+    "sha256": "81a506d202bc4752c9626a3ca6524c0fe927e4ef7a5a46da132fd9e39a658a0d",
+    "revision": "S2/M07-B-v1:81a506d202bc4752",
+    "category": "preflight",
+    "firstUse": "Production request, source change, persistent automation, recovery, evidence or validation",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:entry": {
+    "path": "skills/gdd-agent/SKILL.md",
+    "sha256": "2d33e180cdcb389891c068a4b2444757a88b1207e244dc7d9efbeb2fb33de955",
+    "revision": "S2/M07-B-v1:2d33e180cdcb3898",
+    "category": "professional",
+    "firstUse": "Any gdd-agent task, before its first action",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:operations": {
+    "path": "skills/gdd-agent/references/operations.md",
+    "sha256": "3a8e928f4ab64ff08cd3b3fcba6947415b159687e2a38c1a9a61713efc453caa",
+    "revision": "S2/M07-B-v1:3a8e928f4ab64ff0",
+    "category": "preflight",
+    "firstUse": "Automation, specialist expertise, modeled design, content, independent review or improvement",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:balance": {
+    "path": "skills/gdd-agent/references/balance.md",
+    "sha256": "cc5624bd138167e793996af82dd81b8d4ab24c5294565671192e583785483f54",
+    "revision": "S2/P55QA:cc5624bd138167e7",
+    "category": "professional",
+    "firstUse": "Rules, balance, economy, RNG, progression, content effects, simulation or save contract",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:state": {
+    "path": "skills/gdd-agent/references/state.md",
+    "sha256": "07237e6a14514afbc76e563e1f823bee3b6d5903e784f9ed3310daaae55ca9cd",
+    "revision": "S2/M07-B-v1:07237e6a14514afb",
+    "category": "professional",
+    "firstUse": "Project records, recommendations, review, graph updates or synchronization",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:requirements": {
+    "path": "skills/gdd-agent/references/requirements.md",
+    "sha256": "56e7ca21ab8f3764cd1125b053cfa5a4b808cd246c9c0fda6a06d2ee9031ca24",
+    "revision": "S2/M07-B-v1:56e7ca21ab8f3764",
+    "category": "professional",
+    "firstUse": "Game design, change, critique, requirements or acceptance handoff",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:critique": {
+    "path": "skills/gdd-agent/references/critique.md",
+    "sha256": "ce5b0c62cead750d4511064b639ae6e903f4996a226870dd7e849af966b228e3",
+    "revision": "S2/M07-B-v1:ce5b0c62cead750d",
+    "category": "professional",
+    "firstUse": "Design feedback, unclear player value, idea or incomplete GDD before technical conversion",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:documents": {
+    "path": "skills/gdd-agent/references/documents.md",
+    "sha256": "fe724fa6dde5454ba7127b6bd893249cb0392691c39b9ea9919d8cbad7b02f96",
+    "revision": "S2/M07-B-v1:fe724fa6dde5454b",
+    "category": "professional",
+    "firstUse": "Creating or changing design, supporting docs, specifications, reports or handoff",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:research": {
+    "path": "skills/gdd-agent/references/research.md",
+    "sha256": "3eeb4ad4175c06160e836f66f4fc17fb57216e2686fa1738d5f738bf83374e12",
+    "revision": "S2/M07-B-v1:3eeb4ad4175c0616",
+    "category": "professional",
+    "firstUse": "External comparisons or time-sensitive references",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:technical": {
+    "path": "skills/gdd-agent/references/technical.md",
+    "sha256": "c688f9eba6418e23bf15482fcb1f7934cd655ac581eed4d8f50122fa36c33356",
+    "revision": "S2/M07-B-v1:c688f9eba6418e23",
+    "category": "professional",
+    "firstUse": "Implementation planning, data, prototype, technical design, NFRs or Unity handoff",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:live": {
+    "path": "skills/gdd-agent/references/live.md",
+    "sha256": "cd99d352ef137630f0270e0081b4f50316c20724a8f350ef62ad148ea7285a18",
+    "revision": "S2/M07-B-v1:cd99d352ef137630",
+    "category": "professional",
+    "firstUse": "Live-service scope, events, PvP, remote configuration, rotating or scaling content",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:ui": {
+    "path": "skills/gdd-agent/references/ui.md",
+    "sha256": "28ebb74683fb34d2a9ebbe8422398ecf21e2aafdd5360ad6e10c84047a9a5dde",
+    "revision": "S2/M07-B-v1:28ebb74683fb34d2",
+    "category": "professional",
+    "firstUse": "UI planning, layout, interactions, first-use comprehension or accessibility",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "G:delivery": {
+    "path": "skills/gdd-agent/references/delivery.md",
+    "sha256": "6378db0f6728e49b4a461ec94d93afa134a26898f391ab785f0227509bdd26a1",
+    "revision": "S2/M07-B-v1:6378db0f6728e49b",
+    "category": "preflight",
+    "firstUse": "Any design output, handoff or final claim",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:entry": {
+    "path": "skills/unity-agent/SKILL.md",
+    "sha256": "dceb02ca26faf3941befbee41ba35651cc5b36a5456ec93aed8655df689d7b7f",
+    "revision": "S2/M07-B-v1:dceb02ca26faf394",
+    "category": "professional",
+    "firstUse": "Any unity-agent task, before its first action",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:content": {
+    "path": "skills/unity-agent/references/content.md",
+    "sha256": "cfc71837c02ddb8c9745a40ec691d1c547fabb52fa60cb68bc977c455a7ba6bf",
+    "revision": "S2/M07-B-v1:cfc71837c02ddb8c",
+    "category": "professional",
+    "firstUse": "Asset, import, mesh, rendering, prototype content or headless project",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:operations": {
+    "path": "skills/unity-agent/references/operations.md",
+    "sha256": "259f769e8aa5d17812b5cc7f6860b89c09e0baba2199e6de258ca47733244ac5",
+    "revision": "S2/M07-B-v1:259f769e8aa5d178",
+    "category": "preflight",
+    "firstUse": "Specialist expertise, improvements, independent review or analysis",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:state": {
+    "path": "skills/unity-agent/references/state.md",
+    "sha256": "f1c27b9f03be10e252d5f3ca7ea068097beac09e30ebd22f93ac0dbc171e12d7",
+    "revision": "S2/M07-B-v1:f1c27b9f03be10e2",
+    "category": "professional",
+    "firstUse": "Project records, technical recommendation, inspection, implementation, review or graph update",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:implementation": {
+    "path": "skills/unity-agent/references/implementation.md",
+    "sha256": "326ba71adae4ffe34610ea834fe7e2d8cd20869e629c9a0ead24999216d8577d",
+    "revision": "S2/M07-B-v1:326ba71adae4ffe3",
+    "category": "professional",
+    "firstUse": "Any project inspection, implementation, modification or handoff",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:scene": {
+    "path": "skills/unity-agent/references/scene.md",
+    "sha256": "9af4cf40997877f857271c98c6579c464abca76c89a5d9ac5db34ed60c532157",
+    "revision": "S2/M07-B-v1:9af4cf40997877f8",
+    "category": "professional",
+    "firstUse": "Scene creation, major scene change or hierarchy contract",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:component": {
+    "path": "skills/unity-agent/references/component.md",
+    "sha256": "60243f99d094dc0e81dae7443953e6acee7f18671d4e9dea82af27d4a72195ae",
+    "revision": "S2/M07-B-v1:60243f99d094dc0e",
+    "category": "professional",
+    "firstUse": "Creating, expanding or reviewing a component",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:prefab": {
+    "path": "skills/unity-agent/references/prefab.md",
+    "sha256": "d2360e00f1ddba56bf1038c8e16a15d15edba69b6e6a0a01c7aacd17432980dd",
+    "revision": "S2/M07-B-v1:d2360e00f1ddba56",
+    "category": "professional",
+    "firstUse": "Creating or changing a prefab or variant",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:code": {
+    "path": "skills/unity-agent/references/code.md",
+    "sha256": "34453479ed10db66c3233dbea6a8f3c3c2bf669b4194a6b7400bdf9fa2682050",
+    "revision": "S2/M07-B-v1:34453479ed10db66",
+    "category": "professional",
+    "firstUse": "Code, assembly, runtime wiring, authoring data or a playable slice",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:animation": {
+    "path": "skills/unity-agent/references/animation.md",
+    "sha256": "fd22c2e656a52ead1adb545e52164cc1ee84c1bdaf1efa784b815bdbd5876efe",
+    "revision": "S2/M07-B-v1:fd22c2e656a52ead",
+    "category": "professional",
+    "firstUse": "Animation, avatar, animated interaction or controller",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:ui": {
+    "path": "skills/unity-agent/references/ui.md",
+    "sha256": "cc78161d541d432788c4cf3c300fb0a6e107f471bb3650769d24852ae48ce821",
+    "revision": "S2/M07-B-v1:cc78161d541d4327",
+    "category": "professional",
+    "firstUse": "UI, UI layout, responsive controls or authoring round-trip",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:backend": {
+    "path": "skills/unity-agent/references/backend.md",
+    "sha256": "05e050ab559a26b5f854bc4d463490b704382b26f3d20272ea3195da79dceb3a",
+    "revision": "S2/M07-B-v1:05e050ab559a26b5",
+    "category": "preflight",
+    "firstUse": "Every Unity task, including offline inspection; resolve capabilities before use",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:bridge": {
+    "path": "skills/unity-agent/references/bridge.md",
+    "sha256": "3f3771a85d5ddc708ea4f49790a9a199684afbf19702783c4c4f2c2f533db0eb",
+    "revision": "S2/M07-B-v1:3f3771a85d5ddc70",
+    "category": "preflight",
+    "firstUse": "Canonical Bridge available or requested for authorized work",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:official": {
+    "path": "skills/unity-agent/references/official.md",
+    "sha256": "eac622153b2d96629d7f1631e6e77917cc80414f40c1e9257eb5dc138f80f1f1",
+    "revision": "S2/M07-B-v1:eac622153b2d9662",
+    "category": "preflight",
+    "firstUse": "Optional official MCP sidecar available or requested",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:input": {
+    "path": "skills/unity-agent/references/input.md",
+    "sha256": "21c9a50ddbd7f4c09288c672ad5ee6bedab5a50cfc30528f97027e395bbe4452",
+    "revision": "S2/M07-B-v1:21c9a50ddbd7f4c0",
+    "category": "preflight",
+    "firstUse": "Player path, timing, physics, input, recovery or playability handoff",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:compile": {
+    "path": "skills/unity-agent/references/compile.md",
+    "sha256": "37528fb1acd12fbe89f2229fb2159e2523b4fb61c3943354b011482d2c4e7726",
+    "revision": "S2/M07-B-v1:37528fb1acd12fbe",
+    "category": "preflight",
+    "firstUse": "Scripts, packages, compile or recovery",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:delivery": {
+    "path": "skills/unity-agent/references/delivery.md",
+    "sha256": "45281d9a1daa5adbe5fe386c1bfd45cdc17c86dfaf3f6f1a742eea8ba79f90b9",
+    "revision": "S2/M07-B-v1:45281d9a1daa5adb",
+    "category": "preflight",
+    "firstUse": "Any handoff, implementation, blocked work or completion claim",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:rendering": {
+    "path": "skills/unity-agent/references/rendering.md",
+    "sha256": "cc0de4d22782a6101b0bc876e9dbcb2c38e68d2f1557c784f3b60e7af9570628",
+    "revision": "S2/M07-B-v1:cc0de4d22782a610",
+    "category": "professional",
+    "firstUse": "Lighting, material, shader, camera, visual quality or pixel-grid review",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:modeling": {
+    "path": "skills/unity-agent/references/modeling.md",
+    "sha256": "139c866f67863d03f684d6b05c8cf86424da0a0605e8908100ca0bda0b630522",
+    "revision": "S2/M07-B-v1:139c866f67863d03",
+    "category": "professional",
+    "firstUse": "Model, geometry, mesh, rig, asset orientation or import",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:persistence": {
+    "path": "skills/unity-agent/references/persistence.md",
+    "sha256": "f5024e8197f4c88d9e1b64c043ea4650f5a4d05192c7f86a5817ad5aa1e63de2",
+    "revision": "S2/M07-B-v1:f5024e8197f4c88d",
+    "category": "preflight",
+    "firstUse": "Save, load, migration, persistence, replay, checkpoint or deterministic state",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:performance": {
+    "path": "skills/unity-agent/references/performance.md",
+    "sha256": "a2e137a443b9b1b098811f8641314bd646662604aa3d02c211a18c617d70404b",
+    "revision": "S2/M07-B-v1:a2e137a443b9b1b0",
+    "category": "preflight",
+    "firstUse": "Optimization, NFR performance or any frame, cost or memory claim",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "authority": {
+    "path": "docs/skill-contracts/authority.md",
+    "sha256": "b3e0204cc10311d8b0f44f3955cb32f3462202b703de80776bb672e6ffbd7c65",
+    "revision": "S2/M07-B-v1:b3e0204cc10311d8",
+    "category": "authority",
+    "firstUse": "Every packet before any action",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "campaign": {
+    "path": "docs/skill-contracts/campaign.md",
+    "sha256": "1f83f435b3806edc11fc43823c26756230c28e9c1cb70ebd87c85316d2ae77d9",
+    "revision": "S2/M07-B-v1:1f83f435b3806edc",
+    "category": "preflight",
+    "firstUse": "Independent evaluation, campaign, external comparison",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "I:entry": {
+    "path": "skills/input-agent/SKILL.md",
+    "sha256": "dd5b6743fd4c9cd9bc726964f9b4741b7168195172f3dbe61dbfc7b1c5ad8a75",
+    "revision": "S2/M07-B-v1:dd5b6743fd4c9cd9",
+    "category": "preflight",
+    "firstUse": "Before a Play Mode/input acceptance attempt",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "game-systems": {
+    "path": "skills/specialists/game-systems/SKILL.md",
+    "sha256": "09545efe883f9cfc2d86f7052696f27868e8ff99b363277e05fabf651ecfe385",
+    "revision": "S2/P55QA:09545efe883f9cfc",
+    "category": "professional",
+    "firstUse": "Before selected specialist task",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "game-feel": {
+    "path": "skills/specialists/game-feel/SKILL.md",
+    "sha256": "383ba03d4d57159e5862454acf432039b8497ed6fb060909de7f1dff40945737",
+    "revision": "S2/M07-B-v1:383ba03d4d57159e",
+    "category": "professional",
+    "firstUse": "Before selected specialist task",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "qa-root-cause": {
+    "path": "skills/specialists/qa-root-cause/SKILL.md",
+    "sha256": "fb28127d1b5cc948fe561e951aa6d2ee2c31a147042cc10d830fe78b680c8fdd",
+    "revision": "S2/M07-B-v1:fb28127d1b5cc948",
+    "category": "professional",
+    "firstUse": "Before selected specialist task",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "face-asset-qa": {
+    "path": "skills/face-asset-qa/SKILL.md",
+    "sha256": "b9623c3f171081e0ff2c80f888b47e3423d080bc6d9b4643691b20eb8fa1b5ec",
+    "revision": "S2/M07-B-v1:b9623c3f171081e0",
+    "category": "preflight",
+    "firstUse": "Before face-asset-qa checks",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "deterministic-content-qa": {
+    "path": "skills/deterministic-content-qa/SKILL.md",
+    "sha256": "086ba3411663b3247f6396e9a406e3a65529d1209edd3f15391b785e73407d8a",
+    "revision": "S2/P55QA:086ba3411663b324",
+    "category": "preflight",
+    "firstUse": "Before deterministic-content-qa checks",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "routing": {
+    "path": "docs/Specialist_Routing_Independent_Review.md",
+    "sha256": "e4eb4c3be2e6841287145dee30f84793a776ac040d061c3c378c63b435e26821",
+    "revision": "S2/M07-B-v1:e4eb4c3be2e68412",
+    "category": "preflight",
+    "firstUse": "Before specialist handling or independent review",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "records": {
+    "path": "docs/Ownership_Invocation_Receipts.md",
+    "sha256": "2b08ae8165e8cd01a651991d29048d5182c9a7deb7292b4ee9a0939ef43484de",
+    "revision": "S2/M07-B-v1:2b08ae8165e8cd01",
+    "category": "preflight",
+    "firstUse": "Before live effects and recoveries",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "pipeline": {
+    "path": "docs/Automation_Production_Pipeline.md",
+    "sha256": "d59d39b687f80c65d35b26321ca0585430b5ee866059e03242365b8d5cb6e838",
+    "revision": "S2/M07-B-v1:d59d39b687f80c65",
+    "category": "preflight",
+    "firstUse": "Before a multi-stage production pipeline",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "playbook": {
+    "path": "docs/Studio_Playbook.md",
+    "sha256": "65988a9c01625afc7ddb768ad1c0e72c205d46966e3ed555bdb872c720c19328",
+    "revision": "S2/M07-B-v1:65988a9c01625afc",
+    "category": "professional",
+    "firstUse": "Important project decisions",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "asset-contract": {
+    "path": "docs/Content_Production_Pipeline.md",
+    "sha256": "57fb553631bbcc33e9c8db8ddccde4f4835b262ec40eca05e6dd3da331ba21b8",
+    "revision": "S2/M07-B-v1:57fb553631bbcc33",
+    "category": "preflight",
+    "firstUse": "Before governed content inspection or application",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "pixel-contract": {
+    "path": "docs/Production_QA_Contracts.md",
+    "sha256": "44d484a8b3fc9b07bff3a6deeef93593bd3a022ddc7f0b98787d1c472ee01896",
+    "revision": "S2/M07-B-v1:44d484a8b3fc9b07",
+    "category": "preflight",
+    "firstUse": "Before pixel-grid or QA verification",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "quality": {
+    "path": "docs/Production_Core_Review_Criteria.md",
+    "sha256": "ee726d655abfeb7b35429f26ec3d0f8cb2f8157353023bc13331afb2e0b37ce2",
+    "revision": "S2/M07-B-v1:ee726d655abfeb7b",
+    "category": "detail",
+    "firstUse": "On-demand review criteria",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "playbook-index": {
+    "path": "docs/Studio_Playbook_Integration_Guide.md",
+    "sha256": "0f654c911812aed9e46fbfe69b55cfc57502c63a3f89a3622c74bc8f5e66bb50",
+    "revision": "S2/M07-B-v1:0f654c911812aed9",
+    "category": "search",
+    "firstUse": "Searchable integration guidance",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "planning": {
+    "inline": "Plan proposal only. Identify the confirmed player decision and known rules, distinguish UI intent from implementation, surface missing requirements, and propose a reversible plan with checks. No edit, host tool, approval, completion or runtime claim. Before game design or authoring, obtain the applicable GDD, Unity, Input or coordination scope and all required sources.",
+    "category": "professional",
+    "revision": "M07-B/1",
+    "firstUse": "Before a no-effect plan proposal",
+    "reuse": "Re-read on each revision",
+    "sha256": "11613881599119275109841d0f50a65560bc182ccad12c3cf34be3a6ad27bef8"
+  },
+  "U:visual-review": {
+    "path": "skills/unity-agent/references/visual-review.md",
+    "sha256": "de220178b3ba23ce4460b87a25e669840a5d1417023b7c7184c210f8675ddc98",
+    "revision": "S2/P55QA:de220178b3ba23ce",
+    "category": "professional",
+    "firstUse": "Only on an explicit request to critique observed gameplay visuals or compare candidate captures.",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  },
+  "U:pixel-handoff": {
+    "path": "skills/unity-agent/references/pixel-handoff.md",
+    "sha256": "21c22e7e733b3b855348cb95abbe70f220cf13cd606a7d3f0d8c4738f31e5a1a",
+    "revision": "S2/P55QA:21c22e7e733b3b85",
+    "category": "professional",
+    "firstUse": "Only on an explicit pixel-art, sprite sampling, or stylized render handoff.",
+    "reuse": "Read and verify before each matching action, resume or change of authority/source; no cross-request cache."
+  }
+}

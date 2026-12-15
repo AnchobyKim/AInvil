@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AInvil UI design system",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "designSystemId",
+    "version",
+    "tokens"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "designSystemId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "directionRef": {
+      "type": "string"
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/token"
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "guid",
+          "assetPath"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "Sprite",
+              "Font",
+              "Material"
+            ]
+          },
+          "guid": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{32}$"
+          },
+          "assetPath": {
+            "type": "string",
+            "pattern": "^Assets/"
+          },
+          "sourceRef": {
+            "type": "string"
+          },
+          "licenseStatus": {
+            "type": "string"
+          },
+          "border": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "pixelsPerUnit": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "filterMode": {
+            "enum": [
+              "Point",
+              "Bilinear",
+              "Trilinear"
+            ]
+          },
+          "fallbackAssetIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requiredCharacters": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "states"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "states": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "normal",
+                "hover",
+                "pressed",
+                "focused",
+                "selected",
+                "disabled"
+              ]
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/state"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "color",
+            "dimension",
+            "number",
+            "string",
+            "asset"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "unit": {
+          "const": "ui"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "$comment": "Runtime checks enforce aliases, color syntax, finite numbers, typed values and units. Dimension aliases may inherit ui from their referenced token."
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bindings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/token"
+          }
+        }
+      }
+    }
+  }
+}
