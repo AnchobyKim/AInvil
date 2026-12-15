@@ -27,7 +27,7 @@
 
 ### Unity · Can the player actually get there?
 
-| Spawn view | View after turning |
+| First layout: spawn view | Second layout: after looking around |
 |:---:|:---:|
 | ![First-person view from spawn looking into a narrow passage](plugins/ainvil/reports/visual_review/screenshots/procedural_1226226135_spawn_initial.png) | ![Open room with yellow markers in view](plugins/ainvil/reports/visual_review/screenshots/procedural_1296144439_after_mouse_look.png) |
 

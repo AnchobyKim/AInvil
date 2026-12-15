@@ -27,11 +27,11 @@
 
 ### Unity · 플레이어가 정말 도달할 수 있을까?
 
-| 시작 화면 | 시선을 돌린 뒤 |
+| 첫 번째 맵: 시작 화면 | 두 번째 맵: 시선을 돌린 뒤 |
 |:---:|:---:|
 | ![시작 지점에서 좁은 통로를 바라보는 1인칭 화면](plugins/ainvil/reports/visual_review/screenshots/procedural_1226226135_spawn_initial.png) | ![노란 표시가 보이는 넓은 공간](plugins/ainvil/reports/visual_review/screenshots/procedural_1296144439_after_mouse_look.png) |
 
-이전 **[Dungeon Recovery 사례](docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md)**에서는 고정 시드 3개마다 회수 대상 3곳에 모두 도달할 수 있었습니다. 위 Unity 화면은 **서로 다른 생성 맵**을 찍은 것으로, 수정 전후 비교나 2.9.1 회귀 시험이 아닙니다. 길이 있어도 처음 하는 사람이 그 길을 알아보기 어려울 수 있습니다.
+이전 [Dungeon Recovery 사례](docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md)에서는 고정 시드 3개마다 회수 대상 3곳에 모두 도달할 수 있었습니다. 위 Unity 화면은 **서로 다른 생성 맵**을 찍은 것으로, 수정 전후 비교나 2.9.1 회귀 시험이 아닙니다. 길이 있어도 처음 하는 사람이 그 길을 알아보기 어려울 수 있습니다.
 
 ### 전략 분석 · 예보를 보여 줄 가치가 있을까?
 
