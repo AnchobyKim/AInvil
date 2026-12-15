@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="432" viewBox="0 0 1040 432" role="img" aria-labelledby="title desc">
+<title id="title">AInvil default Codex path and optional Model-Led Core</title>
+<desc id="desc">Codex hosts the model. Default: skills, platform MCP, Unity Bridge to local Editor. Optional: a supplied host and adapter run scoped plans and review evidence; this is not the default Codex path.</desc>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" viewBox="0 0 7 7"><path d="M0 0l7 3.5L0 7z" fill="#86cef1"/></marker></defs>
+<rect width="1040" height="432" rx="18" fill="#111c2c"/>
+<g font-family="system-ui,sans-serif"><text x="29" y="37" font-size="22" font-weight="700" fill="#f4f8ff">Where AInvil fits</text>
+<rect x="29" y="55" width="983" height="48" rx="9" fill="#28435c"/><text x="520" y="85" text-anchor="middle" font-size="17" font-weight="700" fill="#f4f8ff">Codex host · model, user and host permissions</text>
+<text x="29" y="129" font-size="13" font-weight="700" fill="#8bd4f9">DEFAULT CODEX PATH</text>
+<g fill="#1e3047" stroke="#486282"><rect x="29" y="143" width="304" height="77" rx="9"/><rect x="367" y="143" width="305" height="77" rx="9"/><rect x="707" y="143" width="305" height="77" rx="9"/></g>
+<g fill="#f3f7fe" font-size="16" font-weight="700" text-anchor="middle"><text x="181" y="174">Specialist skills</text><text x="520" y="174">Platform MCP</text><text x="859" y="174">Unity Bridge MCP</text></g>
+<g fill="#b9cce4" font-size="13" text-anchor="middle"><text x="181" y="198">Domain guidance and references</text><text x="520" y="198">Automation, context, strategy worker</text><text x="859" y="198">Local HTTP RPC to project Editor</text></g>
+<g stroke="#86cef1" stroke-width="2" marker-end="url(#a)"><path d="M181 105v31"/><path d="M520 105v31"/><path d="M859 105v31"/></g>
+<rect x="29" y="251" width="983" height="151" rx="12" fill="#18263b" stroke="#7793b3" stroke-dasharray="6 4"/>
+<text x="48" y="278" font-size="13" font-weight="700" fill="#f3d394">EXPLICIT OPT-IN · compatible host or profile required</text>
+<g fill="#f3f7fe" font-size="14" font-weight="700" text-anchor="middle"><text x="155" y="322">Task contract + plan</text><text x="405" y="322">Validation + context</text><text x="650" y="322">Scoped host adapter</text><text x="885" y="322">Receipt + review</text></g>
+<g stroke="#86cef1" stroke-width="2" marker-end="url(#a)"><path d="M242 317h68"/><path d="M505 317h63"/><path d="M746 317h65"/></g>
+<text x="520" y="363" text-anchor="middle" font-size="13" fill="#b9cce4">Review may lead to a new plan. Unity execution needs a supplied host callback.</text>
+<text x="520" y="383" text-anchor="middle" font-size="13" fill="#b9cce4">Tool discovery, actual connection and observed results are separate checks.</text></g></svg>

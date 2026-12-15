@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="258" viewBox="0 0 1000 258" role="img" aria-labelledby="title desc">
+<title id="title">AInvil game development workflow</title><desc id="desc">Understand the request, select relevant expertise, plan and scope, act and observe, then review evidence. If evidence requires a change, revise the plan. Not all tasks need every stage.</desc>
+<rect width="1000" height="258" rx="18" fill="#111c2c"/>
+<text x="38" y="41" fill="#eef5ff" font-size="21" font-family="system-ui,sans-serif" font-weight="700">From request to evidence</text>
+<text x="38" y="64" fill="#a9bdd8" font-size="14" font-family="system-ui,sans-serif">Choose only the steps the job needs.</text>
+<g fill="#1c2e45" stroke="#38516f">
+<rect x="38" y="88" width="158" height="70" rx="10"/><rect x="228" y="88" width="158" height="70" rx="10"/><rect x="418" y="88" width="158" height="70" rx="10"/><rect x="608" y="88" width="158" height="70" rx="10"/><rect x="798" y="88" width="164" height="70" rx="10"/>
+</g>
+<g font-family="system-ui,sans-serif" text-anchor="middle"><g font-size="15" font-weight="700" fill="#f0f7ff"><text x="117" y="117">Understand</text><text x="307" y="117">Select knowledge</text><text x="497" y="117">Set boundaries</text><text x="687" y="117">Act and observe</text><text x="880" y="117">Review evidence</text></g><g fill="#b5c8e0" font-size="12"><text x="117" y="139">Goal and project</text><text x="307" y="139">Only what is relevant</text><text x="497" y="139">Plan and permissions</text><text x="687" y="139">Approved tool, real result</text><text x="880" y="139">Deliver or revise</text></g></g>
+<g fill="none" stroke="#74bce6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M201 123h20m-6-5 6 5-6 5 M391 123h20m-6-5 6 5-6 5 M581 123h20m-6-5 6 5-6 5 M771 123h20m-6-5 6 5-6 5"/><path d="M880 164v52H497v-52m-5 6 5-6 5 6" stroke-dasharray="4 4"/></g>
+<text x="687" y="240" fill="#b5c8e0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Revise when evidence changes the plan</text></svg>

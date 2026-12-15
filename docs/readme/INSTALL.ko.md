@@ -2,6 +2,8 @@
 
 [AInvil로 돌아가기](../../README.ko.md) · [English](INSTALL.md) · [첫 실행과 문제 해결](FIRST_RUN.ko.md)
 
+설치에는 릴리스 ZIP을 사용하세요. Git 작업 트리에서 LF가 CRLF로 변환되면 참조 파일의 고정 지문이 달라질 수 있습니다. 압축을 푼 플러그인의 줄바꿈을 일괄 변환하지 마세요.
+
 ## 1. 배포 파일 받고 확인하기
 
 신뢰할 수 있는 [2.9.1 릴리스](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1)에서 받으세요. 릴리스는 **Windows x64와 Node.js v24.15.0**에서 확인했습니다. 아래 CLI 확인에는 Git, Codex, Unity가 필요하지 않습니다.

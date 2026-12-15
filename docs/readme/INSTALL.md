@@ -2,6 +2,8 @@
 
 [Back to AInvil](../../README.md) · [한국어](INSTALL.ko.md) · [First run and troubleshooting](FIRST_RUN.md)
 
+Use the release ZIP for installation. A Git checkout can convert LF to CRLF and invalidate pinned reference digests. Do not normalize line endings in the extracted plugin.
+
 ## 1. Download and verify
 
 Use a trusted [2.9.1 release](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) download. The release was checked on **Windows x64 with Node.js v24.15.0**. Git, Codex and Unity are not needed for this CLI check.
