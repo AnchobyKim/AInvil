@@ -1,156 +1,106 @@
-# AInvil
+<h1 align="center"><img src="docs/readme/overview.svg" alt="AInvil" width="1080"></h1>
 
-**English** · [한국어](README.ko.md) · [Get 2.9.1](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) · [Quick start](#quick-start) · [Examples](#example-requests) · [Architecture](#architecture)
+<p align="center"><strong>Design the mechanic. Test the decision. Check it in Unity.</strong></p>
 
-**A game development harness for Codex that connects design decisions to playable results in Unity.**
+<p align="center">
+  <a href="https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1"><img alt="Release v2.9.1" src="https://img.shields.io/badge/Release-v2.9.1-2563eb"></a>
+  <a href="#quick-start"><img alt="Codex local plugin" src="https://img.shields.io/badge/Codex-local_plugin-334155"></a>
+  <a href="docs/readme/FIRST_RUN.md#unity-compatibility-and-connections"><img alt="Unity Bridge 0.7.0" src="https://img.shields.io/badge/Unity_Bridge-0.7.0-334155"></a>
+  <a href="#what-was-verified"><img alt="MCP over stdio" src="https://img.shields.io/badge/MCP-stdio-334155"></a>
+</p>
 
-Does a forecast change the best move? Did the button respond, or did the input request merely succeed? AInvil helps game developers answer these questions with game rules, code and observations from a running project.
+<p align="center">
+  <a href="README.ko.md">한국어</a> ·
+  <a href="https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1">Download 2.9.1</a> ·
+  <a href="#see-it-in-action">Showcase</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-you-can-do">Workflows</a> ·
+  <a href="docs/readme/INSTALL.md">Install guide</a>
+</p>
 
-![AInvil connects design intent, implementation and verification](docs/readme/overview.svg)
 
-**Latest release: [AInvil 2.9.1](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1).** Start with the release ZIP or browse the [versioned source snapshot](releases/2.9.1). The older root-level `plugins/ainvil` and `UnityPackage` are legacy reference material, not installation sources for 2.9.1.
+**AInvil is a Codex toolkit for game design, strategy analysis and Unity development.** Ask whether a mechanic creates a real choice, try a change in a project copy, then check what the game actually did. Start with a design question; connect Unity when you need the Editor.
 
-| Capability | What you can do |
-|---|---|
-| **Game design and specialist guidance** | Use nine skills to review design, systems, game feel, art assets, implementation, input and QA. The 65 catalog entries include selective references and verification requirements, not 65 agents. |
-| **Strategy analysis** | Compare fixed and adaptive policies over a bounded graph of public game states. The platform MCP exposes three tools for automation, context and strategy search. |
-| **Unity integration** | Inspect projects and scenes, work on approved assets and components, and check compilation or Play Mode. Unity Bridge 0.7.0 exposes 55 tool definitions and accepts both `Content-Length` and newline-delimited JSON-RPC. |
-| **Evidence before completion** | Keep a model's plan, an action request and a verified result distinct. Model-led edit and playtest workflows require the appropriate host, project setup and permissions. |
+> **Try it first:** “Without editing files, tell me whether this repair-shop rule always makes the same choice best. Give me a counterexample or one playtest.”
+
+## See it in action
+
+### Unity · Can the player actually get there?
+
+| Spawn view | View after turning |
+|:---:|:---:|
+| ![First-person view from spawn looking into a narrow passage](plugins/ainvil/reports/visual_review/screenshots/procedural_1226226135_spawn_initial.png) | ![Open room with yellow markers in view](plugins/ainvil/reports/visual_review/screenshots/procedural_1296144439_after_mouse_look.png) |
+
+In the earlier **[Dungeon Recovery case study](docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md)**, all three recovery targets were reachable on each of three fixed seeds. These real Unity captures are from **different generated layouts**, not a before/after pair or a 2.9.1 regression. A route can exist and still be hard for a new player to spot.
+
+### Strategy · Is the forecast worth showing?
+
+> Dry or wet, each equally likely. Opening wins in dry weather; covering wins in wet weather. The forecast is visible before the choice.
+
+| Always open | Respond to the forecast |
+|:---:|:---:|
+| **1/2** chance to win | **1/1** chance to win |
+
+The published **2.9.1 strategy tool** reproduced these exact results on a five-state graph without launching Unity. [Try the same example](docs/readme/FIRST_RUN.md#try-strategy-search-without-unity). It checks the declared rules, not whether real players understand or enjoy the choice.
 
 ## Quick start
 
-### 1. Check the download before extracting
+1. **Download** [AInvil-2.9.1.zip](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-2.9.1.zip). [Check the SHA-256](docs/readme/INSTALL.md#1-download-and-verify), extract to a new folder and run the command below from that folder. Expect `"version":"2.9.1"`.
 
-Use a trusted [2.9.1 release](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) download. The release was checked on **Windows x64 with Node.js v24.15.0**. Git, Codex and Unity are not needed for this CLI check.
+   ```powershell
+   node .\plugins\ainvil\cli\ainvil-cli.mjs --version
+   ```
 
-Download [AInvil-2.9.1.zip](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-2.9.1.zip) and [SHA256SUMS.txt](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/SHA256SUMS.txt) to the same folder. In PowerShell, from that folder:
+2. **Enable in Codex.** In a trusted test repository, [register the extracted plugin in a local marketplace](docs/readme/INSTALL.md#2-enable-the-plugin-in-codex). Restart the desktop app and select **ainvil** from that local marketplace. In a new chat, check version **2.9.1** and the **nine skills**.
+3. **Connect Unity when needed.** Embed the included Bridge in a new or copied project's `Packages` folder. After compilation, choose **Tools → Codex Unity Bridge → Start Server**. Ask for the project path, active scene and compile status before permitting edits. [Exact files, menu and read checks →](docs/readme/INSTALL.md#3-connect-a-unity-project-copy)
 
-```powershell
-$expected = @(Get-Content -LiteralPath .\SHA256SUMS.txt | Where-Object {
-  $_ -match '^[0-9a-fA-F]{64}\s+AInvil-2\.9\.1\.zip$'
-})
-if ($expected.Count -ne 1) { throw 'Expected one AInvil-2.9.1.zip checksum' }
-$actual = (Get-FileHash -LiteralPath .\AInvil-2.9.1.zip -Algorithm SHA256).Hash
-if ($actual -ne ($expected[0] -split '\s+')[0]) { throw 'SHA-256 mismatch. Do not extract.' }
-'Checksum matches: AInvil-2.9.1.zip'
-```
+Checked on **Windows x64 / Node.js v24.15.0**. The [2.9.1 release](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) and [versioned source](releases/2.9.1) are current; the root `plugins/ainvil` and `UnityPackage` are legacy reference material.
 
-If the check passes, extract the named ZIP into a new folder. Open PowerShell in its root and run:
+## What you can do
 
-```powershell
-node .\plugins\ainvil\cli\ainvil-cli.mjs --version
-node .\plugins\ainvil\cli\ainvil-cli.mjs help
-```
+| Workflow | Start with a request like this |
+|---|---|
+| **Design and systems** | “Review this GDD without editing it. Which choice is always best? Find a counterexample or propose a playtest.” |
+| **Balance and strategy** | “Compare a fixed action sequence with a policy that uses only what the player can see. Show an exact losing branch if there is one.” |
+| **Unity production** | “In this scene copy, add a cooldown to the switch. Leave scoring alone. Save, reopen and check the value.” |
+| **Playability and presentation** | “The click was sent but the button didn't react. Trace input, UI and game state separately.” Or: “Can a new player tell from this capture why production stopped?” |
+| **3D and pixel art** | “Compare this prop in Blender and Unity at gameplay distance.” Or: “Check pixel-art import and UI scale before redrawing these blurry icons.” |
 
-The version command returns JSON with `"name":"ainvil"` and `"version":"2.9.1"`. This checks the CLI files you extracted, not the plugin loaded by any Codex session. The checksum is not for GitHub's automatically generated source archive.
-
-### 2. Use the 2.9.1 skills in Codex
-
-Use a Codex host with local plugin support. Start in a **trusted test repository** and copy the intact `plugins/ainvil` directory **from the extracted ZIP** to `plugins/ainvil` in that test repository. In the test repository's `.agents/plugins/marketplace.json`, set `source.path` relative to the **repository root**, not the directory containing the marketplace file. Follow [OpenAI's local marketplace setup](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually).
+**How the pieces fit:** Codex chooses the work, the [skills](releases/2.9.1/plugins/ainvil/skills) supply relevant expertise, and the task contract can specify permissions and evidence. The [plugin configuration](releases/2.9.1/plugins/ainvil/.mcp.json) connects two MCP servers: `ainvil-platform` for automation, context and bounded strategy search; `unity-bridge` for local Editor operations. A simple design review does not need a running Editor or a production pipeline.
 
 <details>
-<summary><b>Example marketplace file</b></summary>
+<summary><strong>Nine specialist skills and their roles</strong></summary>
 
-```json
-{
-  "name": "ainvil-local",
-  "plugins": [{
-    "name": "ainvil",
-    "source": { "source": "local", "path": "./plugins/ainvil" },
-    "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-    "category": "Productivity"
-  }]
-}
-```
+| Skills | Role |
+|---|---|
+| `orchestrator`, `gdd-agent` | Coordinate work and review the game loop, progression and economy. |
+| `game-systems`, `game-feel`, `qa-root-cause` | Check rules and state transitions, tune timing and feedback, and distinguish failure causes. |
+| `unity-agent`, `input-agent` | Work in the Editor and trace input through to the game. |
+| `deterministic-content-qa`, `face-asset-qa` | Check reproducible game traces and map physical asset faces to logical values. |
 
-Merge the entry if the marketplace file already exists. Keep a single intended registration for AInvil. Do not overwrite the host's plugin cache or run the old root installers.
+The knowledge catalog has **65 entries**, including optional references and verification requirements, not 65 agents. Use the references that fit the work.
 
 </details>
 
-Fully quit and restart the desktop app. In the Plugins directory, choose the local **ainvil-local** marketplace and install or enable **ainvil**. Start a fresh Codex chat in the trusted test repository. Check for **2.9.1** and the nine skills below. If you see the old four-skill list, check which marketplace and plugin copy are selected rather than editing the cache.
+## What was verified
 
-The plugin configures two MCP servers: **`ainvil-platform`** exposes three platform tools and **`unity-bridge`** exposes 55 Editor tool definitions. Plugin discovery is not a live connection. For a first test without running Unity, try the [fully public strategy example](docs/readme/FIRST_RUN.md#try-strategy-search-without-unity).
-
-### 3. Connect Unity only when you need it
-
-1. In a **new or copied** Unity project, copy `com.codex.unity-bridge` from the extracted package's `plugins/ainvil/unity-package/Packages` into the project's `Packages` directory. The package file should be at `Packages/com.codex.unity-bridge/package.json`. The [separate Bridge ZIP](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-Bridge-2.9.1.zip) contains the same implementation; use one source, not both. Do not replace a pre-existing project package without checking its version and compatibility.
-2. After compilation finishes, choose **Tools → Codex Unity Bridge → Start Server** in the intended Editor. The default listener is `http://127.0.0.1:17777/rpc`. Run one intended Editor listener on that port.
-3. Ask Codex for `unity_get_status` and `unity_compile_status` with **no changes**. Check the returned project path, scene and compile state. If the wrong project or Bridge answers, stop before allowing writes. Use **Stop Server** when finished.
-
-Unity Bridge **0.7.0** declares **Unity 2021.3** as its package minimum; the active read connection was verified on **Unity 6000.6.8f1**. An earlier dedicated input fixture used **Input System 1.20.1**, not every input path. See the [compatibility and troubleshooting guide](docs/readme/FIRST_RUN.md#unity-compatibility-and-connections) to check the Editor endpoint independently and diagnose transport, port or version mismatches.
-
-## Example requests
-
-Provide the rules, files or screenshots the model needs. Use a live Editor only for tasks that require it.
-
-| Task | Try asking |
+| Check | Evidence |
 |---|---|
-| System design | “Design a repair shop where spending now competes with saving for the next stage. Show two turns where the better choice changes.” |
-| Balance | “From these public rules, compare the expected payout with and without a reroll. Show the assumptions, probabilities and any cases where the answer changes.” |
-| Unity implementation | “In this scene copy, add a cooldown to the switch. Leave scoring alone. Save, reopen and verify the value.” |
-| Playtesting | “I clicked Start but nothing happened. Trace the input, the button event and the game state separately. Tell me what you actually observed.” |
-| UI | “Compare these captures. Can a new player tell why production stopped? Point to the part of the screen that supports your answer.” |
-| 3D art | “Compare this prop in Blender and Unity at gameplay distance. Check scale, material response and silhouette before suggesting more geometry.” |
-| Pixel art | “The icons shimmer when the camera moves. Inspect the source pixels, import settings and UI scale. Suggest the smallest change to test.” |
+| **2.9.1 in Codex** | The active plugin matched its **432-file** manifest, and all **nine skills** were selected. |
+| **Platform and Bridge tool discovery** | In a standalone test of the published snapshot, the platform listed **three** tools and the Bridge listed **55** using both `Content-Length` and newline-delimited JSON-RPC. This did not launch Unity. |
+| **Live Unity read connection** | The installed Bridge queried project and compile status in an isolated **Unity 6000.6.8f1** project. The package declares 2021.3 as the minimum; other versions were not all tested. |
 
-A text prompt does not grant tools, permissions or an automatic Blender connection. Exact strategy results require a supported, bounded model of the game.
+<details>
+<summary><strong>Limits and conditions</strong></summary>
 
-## Architecture
+- Editor changes require the correct project, the right Bridge and explicit permission. The **55 definitions** are not 55 live operation tests. Earlier virtual-input work was scoped to an **Input System 1.20.1** fixture, not universal input.
+- The earlier active strategy tool call was verified on 2.9.0. The 2.9.1 example above ran against standalone platform MCP, not the active Codex installation. Direct process-to-script attribution for the active platform MCP and rollback of the final active installation were not verified.
+- Model-led edit, build, replay and checkpoint continuation were explored with specific hosts and projects. The default release does not provide native model linkage, automatic cloud-agent dispatch, general automatic resume or universal autonomous game production. No measured token savings or statistically established model-performance gain is claimed.
 
-The model chooses whether to investigate, propose changes or revise a plan. A task contract can specify scope, permissions and required checks. A text edit may stop at a diff. An input fix needs evidence that the game responded.
-
-```mermaid
-flowchart TB
-  H["Codex / model host"] --> C["Model-led Core · task contract"]
-  C <--> S["Skills and selected references"]
-  C --> P["Platform MCP"]
-  P --> A["Strategy search"]
-  C --> U["Unity Bridge"]
-  U --> E["Unity Editor"]
-  H -.-> X["External tools · Blender, build host"]
-  E --> R["Evidence and review"]
-  A --> R
-  X -.-> R
-  R --> H
-```
-
-This is a map of responsibilities, not a mandatory sequence. Dotted paths require external tools. Some development trials relayed requests and results manually between the model and the host. Native model linkage and automatic cloud-agent dispatch are not part of the standard setup.
-
-| Specialist skills | Role |
-|---|---|
-| `orchestrator`, `gdd-agent` | Coordinate dependencies and review loops, growth and economy. |
-| `unity-agent`, `input-agent` | Work in the Editor and trace the path from an input action to a game response. |
-| `game-systems`, `game-feel`, `qa-root-cause` | Review state transitions, timing and feedback; test competing explanations for a failure. |
-| `deterministic-content-qa`, `face-asset-qa` | Compare reproducible event traces and verify that an asset's physical faces map to the right game values. |
-
-## From a rule to a playable check
-
-| Spawn view | After looking around |
-|:---:|:---:|
-| ![First-person view into a narrow passage at spawn](plugins/ainvil/reports/visual_review/screenshots/procedural_1226226135_spawn_initial.png) | ![An open room with yellow markers in view](plugins/ainvil/reports/visual_review/screenshots/procedural_1296144439_after_mouse_look.png) |
-
-“Can the player reach every recovery target?” In the earlier [Dungeon Recovery case study](docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md), checks found all three targets reachable on each of three fixed seeds. The Unity captures above show **different procedural layouts**, not a before/after comparison or a 2.9.1 regression. Reachability still does not tell you whether a new player can *see where to go*.
-
-- **Forecasts can change score more than survival.** In the *Night Shift* prototype, a policy without future forecasts won 719 of 720 modeled cases. With forecasts it won 720, but expected shipments rose from 95.07 to 98.88. These are calculations checked against game rules, not a player study or a comparison of AI models.
-- **An asset needs two checks.** The K-17 meter was revised using Blender renders, then separately checked for materials, level of detail and collision in Unity. Blender authoring was done with external tools, not by the default Unity Bridge.
-
-## Support and evidence
-
-| Status | Scope |
-|---|---|
-| **Supported** | The released CLI and skills, platform MCP, and the active Bridge read path. In the final installation, the 432 plugin files matched the manifest, nine skills were selected, 55 Bridge tools appeared, and the active Bridge returned project and compile status. |
-| **Conditional** | Live edits and playtesting depend on host, project identity and permissions. Dedicated virtual input used Input System 1.20.1; it does not certify every input setup. Exact strategy analysis requires trusted public-state inputs within the tool's supported scope. |
-| **Experimental** | Model-led edit, build and replay cycles, independent review, and checkpoint continuation with specific hosts and projects. |
-| **Not yet supported** | Native model/automatic cloud-agent connections, universal input, automatic continuation in arbitrary projects, or general fully autonomous game production. |
-
-Strategy calls were independently checked in the active 2.9.0 setup, not rerun in the active installation after switching to 2.9.1. The [toy strategy example](docs/readme/FIRST_RUN.md#try-strategy-search-without-unity) was run separately against the published 2.9.1 snapshot, without Codex or Unity. Direct linkage from the responding platform MCP process to its script path and rollback of the final active installation were not verified. No measured model token savings or statistically established model performance gains are claimed.
+</details>
 
 ## Documentation
 
-[Release and downloads](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) · [2.9.1 source](releases/2.9.1) · [2.9.1 skills](releases/2.9.1/plugins/ainvil/skills) · [2.9.1 MCP configuration](releases/2.9.1/plugins/ainvil/.mcp.json) · [First run and troubleshooting](docs/readme/FIRST_RUN.md) · [Earlier validation notes](docs/ainvil/VALIDATION.md)
+[Install and verify](docs/readme/INSTALL.md) · [First run and troubleshooting](docs/readme/FIRST_RUN.md) · [Release notes](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) · [Earlier validation notes](docs/ainvil/VALIDATION.md)
 
-Potential next steps include lighter workflows and more selective context, shader and source discovery, independent review, broader input and runtime compatibility, and reproducible evaluation.
-
-**Contributing:** Include the version, host and Editor versions, reproduction steps, expected behavior and observed result. Remove private paths and project data from logs or screenshots.
-
-**License:** The [2.9.1 plugin manifest](releases/2.9.1/plugins/ainvil/.codex-plugin/plugin.json) lists MIT. This repository has no repository-wide LICENSE file. Check applicable terms before redistributing code or assets.
+When reporting an issue, include AInvil, host and Unity versions, the smallest steps to reproduce, and what you expected versus what happened. Remove private paths and project data. The [plugin manifest](releases/2.9.1/plugins/ainvil/.codex-plugin/plugin.json) lists MIT; there is no repository-wide LICENSE file.
