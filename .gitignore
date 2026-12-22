@@ -27,6 +27,7 @@ Desktop.ini
 
 # Node.js dependencies and package-manager caches
 node_modules/
+.ainvil/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -65,8 +66,9 @@ Recordings/
 *.exe
 *.dll
 
-# AInvil generated playable builds
-plugins/ainvil/reports/builds/
+# Retired root-level AInvil copies
+/plugins/ainvil/
+/UnityPackage/
 
 # Local repair/install leftovers
 .claude-plugin/

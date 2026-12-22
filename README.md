@@ -57,7 +57,7 @@ These are two matched Windows renders from the **same scripted power-shortage st
 
 The industrial meter was modeled in Blender, reviewed from actual renders, revised and separately checked after import in Unity. The tested mesh levels were **11,486 triangles** at LOD0 and **2,446** at LOD1, about **78.7% fewer triangles** at the lower level. Unity checks covered materials, body collision and LOD selection at fixed near and far test positions. [See the separate Unity view and exact LOD distances](docs/readme/CASE_STUDIES.md). Triangle count is not a frame-rate result. Blender authoring used external tools, not a Blender service bundled with AInvil.
 
-In the earlier [Dungeon Recovery case study](docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md), all three targets were reachable on each of three fixed seeds. A route existing and a route being easy to spot are different checks.
+In the earlier [Dungeon Recovery case study](https://github.com/AnchobyKim/AInvil/blob/f802abddcf2f753e4d202a2a44d9f56f9da9e3fb/docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md), all three targets were reachable on each of three fixed seeds. A route existing and a route being easy to spot are different checks.
 
 [Case notes, methods and evidence boundaries](docs/readme/CASE_STUDIES.md)
 
@@ -71,7 +71,7 @@ In the earlier [Dungeon Recovery case study](docs/ainvil/CASE_STUDY_DUNGEON_RECO
 
    Expect `"version":"2.9.1"`. This checks the extracted CLI, not the host's loaded plugin. The separate [Bridge ZIP](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-Bridge-2.9.1.zip) contains the same Bridge implementation as the basic release; do not install both.
 
-2. **Enable in Codex.** In a trusted test repository, [register the extracted plugin in a local marketplace](docs/readme/INSTALL.md#2-enable-the-plugin-in-codex). Fully restart the desktop app, enable **ainvil** from the intended local marketplace, then check **2.9.1** and the **nine skills** in a fresh chat. Do not overwrite a plugin cache or run a legacy root installer.
+2. **Enable in Codex.** In a trusted test repository, [register the extracted plugin in a local marketplace](docs/readme/INSTALL.md#2-enable-the-plugin-in-codex). Fully restart the desktop app, enable **ainvil** from the intended local marketplace, then check **2.9.1** and the **nine skills** in a fresh chat. Keep existing plugin caches intact when installing.
 3. **Try the forecast example.** In Codex with AInvil enabled, paste this request. It does not need Unity or project files.
 
    ```text
@@ -197,7 +197,8 @@ The active strategy call was independently checked on **2.9.0** and was not repe
 | Start here | Contents |
 |---|---|
 | [Release v2.9.1](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) | Named ZIPs and published checksums. |
-| [`releases/2.9.1`](releases/2.9.1) | Versioned source: [Core](releases/2.9.1/plugins/ainvil/core), [skills](releases/2.9.1/plugins/ainvil/skills), [MCP](releases/2.9.1/plugins/ainvil/mcp-server) and [Unity package](releases/2.9.1/plugins/ainvil/unity-package). Root `plugins/ainvil` and `UnityPackage` are older reference material, not 2.9.1 installation sources. |
+| [`releases/2.9.1`](releases/2.9.1) | Versioned source: [Core](releases/2.9.1/plugins/ainvil/core), [skills](releases/2.9.1/plugins/ainvil/skills), [MCP](releases/2.9.1/plugins/ainvil/mcp-server) and [Unity package](releases/2.9.1/plugins/ainvil/unity-package). The [legacy source and guides](https://github.com/AnchobyKim/AInvil/tree/f802abddcf2f753e4d202a2a44d9f56f9da9e3fb) are available in the repository history. |
+| [Regression tests](tests/ainvil) | Run the checks against the published source with `node --test tests/ainvil/*.test.mjs`. |
 | [Install](docs/readme/INSTALL.md) · [First run](docs/readme/FIRST_RUN.md) | Set up a trusted copy, confirm CLI/MCP/Editor independently and troubleshoot. |
 | [Architecture](docs/readme/ARCHITECTURE.md) · [Skill catalog](docs/readme/SKILL_CATALOG.md) | Product boundaries, task contracts and selectable references. |
 | [Strategy analysis](docs/readme/STRATEGY_ANALYSIS.md) · [Unity tools](docs/readme/UNITY_TOOLS.md) | Supported inputs, actions, limits and verification expectations. |

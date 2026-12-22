@@ -57,7 +57,7 @@
 
 산업용 측정기를 Blender에서 만들고 실제 렌더를 보고 수정한 뒤, Unity에 임포트해 따로 검증했습니다. LOD0의 **11,486개** 삼각형을 LOD1에서는 **2,446개**로 줄였습니다. 약 **78.7% 감소**입니다. Unity에서는 재질, 가까운 위치와 먼 고정 위치에서 선택된 LOD, 본체 충돌을 확인했습니다. [별도의 Unity 화면과 정확한 LOD 검증 거리](docs/readme/CASE_STUDIES.ko.md)를 볼 수 있습니다. 삼각형 수 감소가 곧 FPS 개선을 뜻하지는 않습니다. Blender는 별도 제작 도구였으며 기본 AInvil에 내장돼 있지 않습니다.
 
-이전 [Dungeon Recovery 사례](docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md)에서는 고정 시드 3개 각각에서 회수 대상 3곳에 도달할 수 있었습니다. 길이 있다는 것과 처음 하는 사람이 길을 찾을 수 있다는 것은 다른 검증입니다.
+이전 [Dungeon Recovery 사례](https://github.com/AnchobyKim/AInvil/blob/f802abddcf2f753e4d202a2a44d9f56f9da9e3fb/docs/ainvil/CASE_STUDY_DUNGEON_RECOVERY.md)에서는 고정 시드 3개 각각에서 회수 대상 3곳에 도달할 수 있었습니다. 길이 있다는 것과 처음 하는 사람이 길을 찾을 수 있다는 것은 다른 검증입니다.
 
 [사례별 과정과 검증 범위](docs/readme/CASE_STUDIES.ko.md)
 
@@ -71,7 +71,7 @@
 
    `"version":"2.9.1"`이 표시되어야 합니다. 이 명령은 압축을 푼 CLI만 확인하며, Codex에 로딩된 제품까지 확인하지는 않습니다. [별도 Bridge ZIP](https://github.com/AnchobyKim/AInvil/releases/download/v2.9.1/AInvil-Bridge-2.9.1.zip)은 기본 제품과 동일 구현을 담으므로 둘 다 설치하지 마세요.
 
-2. **Codex에서 켜기.** 신뢰하는 시험용 저장소에서 [압축을 푼 플러그인을 로컬 마켓에 등록](docs/readme/INSTALL.ko.md#2-codex에서-플러그인-켜기)합니다. 데스크톱 앱을 완전히 종료한 뒤 다시 열고, 원하는 로컬 마켓에서 **ainvil**을 활성화합니다. 새 채팅에서 **2.9.1**과 **스킬 9개**를 확인하세요. 구버전 설치기를 실행하거나 캐시를 직접 덮어쓰지 마세요.
+2. **Codex에서 켜기.** 신뢰하는 시험용 저장소에서 [압축을 푼 플러그인을 로컬 마켓에 등록](docs/readme/INSTALL.ko.md#2-codex에서-플러그인-켜기)합니다. 데스크톱 앱을 완전히 종료한 뒤 다시 열고, 원하는 로컬 마켓에서 **ainvil**을 활성화합니다. 새 채팅에서 **2.9.1**과 **스킬 9개**를 확인하세요. 설치할 때 기존 플러그인 캐시는 그대로 두세요.
 3. **예보 예제 시도하기.** AInvil을 켠 Codex에 아래 요청을 붙여넣으세요. Unity나 프로젝트 파일은 필요하지 않습니다.
 
    ```text
@@ -198,7 +198,8 @@
 | 위치 | 내용 |
 |---|---|
 | [릴리스 v2.9.1](https://github.com/AnchobyKim/AInvil/releases/tag/v2.9.1) | 배포 ZIP과 공개 체크섬. |
-| [`releases/2.9.1`](releases/2.9.1) | 버전별 소스: [Core](releases/2.9.1/plugins/ainvil/core), [스킬](releases/2.9.1/plugins/ainvil/skills), [MCP](releases/2.9.1/plugins/ainvil/mcp-server), [Unity 패키지](releases/2.9.1/plugins/ainvil/unity-package). 루트의 `plugins/ainvil`과 `UnityPackage`는 이전 버전의 참고 자료이며 2.9.1 설치 경로가 아닙니다. |
+| [`releases/2.9.1`](releases/2.9.1) | 버전별 소스: [Core](releases/2.9.1/plugins/ainvil/core), [스킬](releases/2.9.1/plugins/ainvil/skills), [MCP](releases/2.9.1/plugins/ainvil/mcp-server), [Unity 패키지](releases/2.9.1/plugins/ainvil/unity-package). 이전 소스와 안내서는 [Git 기록](https://github.com/AnchobyKim/AInvil/tree/f802abddcf2f753e4d202a2a44d9f56f9da9e3fb)에서 확인할 수 있습니다. |
+| [회귀 테스트](tests/ainvil) | `node --test tests/ainvil/*.test.mjs`로 공개 소스를 검사합니다. |
 | [설치](docs/readme/INSTALL.ko.md) · [첫 실행](docs/readme/FIRST_RUN.ko.md) | 신뢰하는 작업본 준비, CLI/MCP/Editor 단계별 확인과 문제 해결. |
 | [아키텍처](docs/readme/ARCHITECTURE.ko.md) · [스킬 카탈로그](docs/readme/SKILL_CATALOG.md) | 기본 제품과 선택형 경로, 작업 계약과 전문 참조 자료. |
 | [전략 분석](docs/readme/STRATEGY_ANALYSIS.ko.md) · [Unity 도구](docs/readme/UNITY_TOOLS.md) | 지원 입력, 동작, 제한 및 결과 확인 방법. |
